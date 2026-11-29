@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rayan House · Espace hôte</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css?v=2">
+</head>
+<body>
+  <header class="a-entete">
+    <p class="a-marque">Rayan House <span>· espace hôte</span></p>
+    <button class="a-btn a-btn--discret" id="deconnexion" type="button" hidden>Se déconnecter</button>
+  </header>
+
+  <main class="a-main">
+    <p class="a-message" id="message" role="status" aria-live="polite"></p>
+
+    <!-- Connexion -->
+    <section id="connexion" class="a-carte a-connexion" hidden aria-labelledby="titre-connexion">
+      <h1 id="titre-connexion">Connexion</h1>
+      <form id="form-connexion">
+        <label for="c-email">E-mail</label>
+        <input id="c-email" type="email" autocomplete="username" required>
+        <label for="c-mdp">Mot de passe</label>
+        <input id="c-mdp" type="password" autocomplete="current-password" required>
+        <button class="a-btn" type="submit">Se connecter</button>
+      </form>
+    </section>
+
+    <!-- Tableau de bord -->
+    <div id="tableau" hidden>
+      <nav class="a-onglets" aria-label="Sections">
+        <a href="#demandes">Demandes <span class="a-pastille" id="nb-demandes">0</span></a>
+        <a href="#avenir">À venir</a>
+        <a href="#bloquer">Bloquer des dates</a>
+        <a href="#tarifs">Tarifs</a>
+      </nav>
+
+      <section id="demandes" aria-labelledby="t-demandes">
+        <h2 id="t-demandes">Demandes à traiter</h2>
+        <div id="liste-demandes" class="a-liste"></div>
+      </section>
+
+      <section id="avenir" aria-labelledby="t-avenir">
+        <h2 id="t-avenir">Réservations et dates bloquées à venir</h2>
+        <div class="a-tableau-defile">
+          <table class="a-table">
+            <thead><tr><th scope="col">Chambre</th><th scope="col">Arrivée</th><th scope="col">Départ</th><th scope="col">Client</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+            <tbody id="liste-avenir"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="bloquer" class="a-carte" aria-labelledby="t-bloquer">
+        <h2 id="t-bloquer">Bloquer des dates</h2>
+        <p class="a-aide">Pour une réservation prise par téléphone, des travaux ou une fermeture. Ces nuits apparaîtront complètes sur le site.</p>
+        <form id="form-bloquer" class="a-grille">
+          <div><label for="b-chambre">Chambre</label><select id="b-chambre" required></select></div>
+          <div><label for="b-du">Du (arrivée)</label><input id="b-du" type="date" required></div>
+          <div><label for="b-au">Au (départ)</label><input id="b-au" type="date" required></div>
+          <div class="a-large"><label for="b-note">Note (visible par vous seul)</label><input id="b-note" type="text" maxlength="200"></div>
+          <div><button class="a-btn" type="submit">Bloquer</button></div>
+        </form>
+      </section>
+
+      <section id="tarifs" class="a-carte" aria-labelledby="t-tarifs">
+        <h2 id="t-tarifs">Tarifs par nuit (MAD)</h2>
+        <p class="a-aide">Laisser vide pour ne pas afficher de prix sur le site.</p>
+        <form id="form-tarifs">
+          <div id="liste-tarifs" class="a-tarifs"></div>
+          <button class="a-btn" type="submit">Enregistrer les tarifs</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="data.js?v=5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>
