@@ -871,7 +871,7 @@ body.menu-ouvert .site-header { background: var(--nuit); transform: none; }
 .cal__nav button:disabled { box-shadow: none; }
 
 /* Reflet du texte (btn-shine) lisible sur les boutons bruns */
-.site-header .btn-shine, .hero .btn-shine, .menu .btn-shine, .pied .btn-shine {
+.site-header .btn-shine, .hero .btn-shine, .menu .btn-shine, .pied .btn-shine, .resa-flottant .btn-shine {
   --shine-a: var(--sable);
   --shine-b: #FFFFFF;
   --shine-c: var(--sable);
@@ -881,36 +881,32 @@ body.menu-ouvert .site-header { background: var(--nuit); transform: none; }
    BOUTON FLOTTANT « RÉSERVER »
    Visible après le hero, caché quand le formulaire est à l'écran.
    ========================================================== */
+/* Même design que le bouton « Réserver » de l'en-tête : relief brun (neumorphisme), texte sable à reflet */
 .resa-flottant {
+  --neu-fond: var(--brun);
+  --neu-ombre: #161412;
+  --neu-lumiere: #524B44;
+  --neu-texte: var(--lin);
+  --neu-survol: var(--sable);
   position: fixed;
   right: 16px;
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   z-index: 35;
-  display: inline-flex; align-items: center; gap: 10px;
-  min-height: 56px;
-  padding: 0 22px 0 18px;
-  background: var(--sable);
-  color: var(--nuit);
-  font: 700 1rem/1 var(--f-texte);
-  text-decoration: none;
-  border: 2px solid var(--nuit);
-  border-radius: 999px;
-  box-shadow: 0 10px 24px rgba(21, 18, 15, .28), 0 2px 6px rgba(21, 18, 15, .18);
+  gap: 10px;
+  font-size: 16px;
   /* caché par défaut */
   opacity: 0;
   visibility: hidden;
-  transform: translateY(24px) scale(.92);
-  transition: opacity .35s ease, transform .45s var(--ease), visibility 0s linear .45s, background-color .2s ease;
+  translate: 0 24px;
+  transition: opacity .35s ease, translate .45s var(--ease), visibility 0s linear .45s, border-color .3s, box-shadow .3s;
 }
 .resa-flottant.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: none;
-  transition: opacity .35s ease, transform .45s var(--ease), visibility 0s, background-color .2s ease;
+  translate: 0 0;
+  transition: opacity .35s ease, translate .45s var(--ease), visibility 0s, border-color .3s, box-shadow .3s;
 }
-.resa-flottant:hover { background: var(--lin); }
-.resa-flottant:active { transform: scale(.95); }
-.resa-flottant__icone { width: 24px; height: 24px; flex: none; }
+.resa-flottant__icone { width: 22px; height: 22px; flex: none; color: var(--sable); }
 body.menu-ouvert .resa-flottant { opacity: 0; visibility: hidden; }
 @media (min-width: 1200px) {
   .resa-flottant { right: 28px; bottom: 28px; }
