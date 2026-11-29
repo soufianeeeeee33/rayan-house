@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/young-serif-400.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/karla-variable.woff2" crossorigin>
   <link rel="preload" as="image" href="img/toit-terrasse.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -400,6 +400,16 @@
     </section>
   </main>
 
+  <!-- ============ BOUTON FLOTTANT « RÉSERVER » ============ -->
+  <a class="resa-flottant" href="#reserver" id="resa-flottant">
+    <svg class="resa-flottant__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M8.5 14.5l2.2 2.2 4.3-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="resa-flottant__texte">Réserver</span>
+  </a>
+
   <!-- ============ PIED DE PAGE ============ -->
   <footer class="pied" id="pied">
     <div class="grid">
@@ -433,6 +443,6 @@
   </footer>
 
   <script src="data.js?v=5" defer></script>
-  <script src="main.js?v=8" defer></script>
+  <script src="main.js?v=9" defer></script>
 </body>
 </html>

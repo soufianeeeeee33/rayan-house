@@ -125,6 +125,20 @@
   surDefilement();
 
   /* ======================================================
+     Bouton flottant « Réserver » : après le hero, hors de la section réservation
+     ====================================================== */
+  var flottant = document.getElementById('resa-flottant');
+  var sectionResa = document.getElementById('reserver');
+  if (flottant && hero && sectionResa && 'IntersectionObserver' in window) {
+    var heroVisible = true, resaVisible = false;
+    var majFlottant = function () { flottant.classList.toggle('is-visible', !heroVisible && !resaVisible); };
+    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; majFlottant(); }, { rootMargin: '0px 0px -40% 0px' }).observe(hero);
+    new IntersectionObserver(function (e) { resaVisible = e[0].isIntersecting; majFlottant(); }, { threshold: 0.15 }).observe(sectionResa);
+  } else if (flottant) {
+    flottant.classList.add('is-visible');
+  }
+
+  /* ======================================================
      5. Menu plein écran
      ====================================================== */
   var toggle = document.querySelector('.menu-toggle');
