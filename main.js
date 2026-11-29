@@ -5,6 +5,9 @@
   var DATA = window.RAYAN || { chambres: [], reservations: [], envoi: {}, devise: 'MAD' };
 
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Langue (gérée par i18n.js) : T('texte FR', 'English text') */
+  function EN() { return root.lang === 'en'; }
+  function T(fr, en) { return EN() ? en : fr; }
 
   /* ======================================================
      1. Ouverture : démarre quand la photo du hero est prête
@@ -25,6 +28,10 @@
     }).join(' ');
   }
   if (!calme) document.querySelectorAll('[data-split]').forEach(decouperMots);
+  // Changement de langue (i18n.js a remis le texte brut) : on redécoupe les titres en mots
+  document.addEventListener('rh:langue', function () {
+    if (!calme) document.querySelectorAll('[data-split]').forEach(decouperMots);
+  });
 
   var nomPied = document.querySelector('[data-lettres]');
   if (nomPied && !calme) {
@@ -146,7 +153,7 @@
   if (toggle && menu) {
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? 'Fermer' : 'Menu';
+      toggle.textContent = open ? T('Fermer', 'Close') : 'Menu';
       menu.hidden = !open;
       document.body.classList.toggle('menu-ouvert', open);
       if (open) {
@@ -157,6 +164,9 @@
         menu.classList.remove('is-open');
       }
     };
+    document.addEventListener('rh:langue', function () {
+      toggle.textContent = toggle.getAttribute('aria-expanded') === 'true' ? T('Fermer', 'Close') : 'Menu';
+    });
     toggle.addEventListener('click', function () {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');
     });
@@ -182,10 +192,16 @@
   function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
   function nightsBetween(a, b) { return Math.round((b - a) / 86400000); }
-  var fmtLong = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  var fmtMois = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+  var FMT = {
+    fr: { long: new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+          mois: new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }), nb: new Intl.NumberFormat('fr-FR') },
+    en: { long: new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+          mois: new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }), nb: new Intl.NumberFormat('en-GB') }
+  };
+  var fmtLong = { format: function (d) { return FMT[EN() ? 'en' : 'fr'].long.format(d); } };
+  var fmtMois = { format: function (d) { return FMT[EN() ? 'en' : 'fr'].mois.format(d); } };
   function money(n) {
-    return new Intl.NumberFormat('fr-FR').format(n) + ' ' + (DATA.devise || 'MAD');
+    return FMT[EN() ? 'en' : 'fr'].nb.format(n) + ' ' + (DATA.devise || 'MAD');
   }
   function chambre(id) {
     for (var i = 0; i < DATA.chambres.length; i++) if (String(DATA.chambres[i].id) === String(id)) return DATA.chambres[i];
@@ -261,7 +277,8 @@
   var vue = new Date(premierMois);
   var debut = null, fin = null;
   var focusDate = new Date(today);
-  var JOURS = [['L', 'lundi'], ['M', 'mardi'], ['M', 'mercredi'], ['J', 'jeudi'], ['V', 'vendredi'], ['S', 'samedi'], ['D', 'dimanche']];
+  var JOURS_FR = [['L', 'lundi'], ['M', 'mardi'], ['M', 'mercredi'], ['J', 'jeudi'], ['V', 'vendredi'], ['S', 'samedi'], ['D', 'dimanche']];
+  var JOURS_EN = [['M', 'Monday'], ['T', 'Tuesday'], ['W', 'Wednesday'], ['T', 'Thursday'], ['F', 'Friday'], ['S', 'Saturday'], ['S', 'Sunday']];
   var mq = window.matchMedia('(min-width: 768px)');
 
   function plageLibre(a, b) { // nuits de a à b-1
@@ -284,8 +301,8 @@
   function render(garderFocus) {
     var n = mq.matches ? 2 : 1;
     var html = '<div class="cal__nav">' +
-      '<button type="button" data-nav="-1"' + (vue <= premierMois ? ' disabled' : '') + '>Mois précédent</button>' +
-      '<button type="button" data-nav="1"' + (vue >= dernierMois ? ' disabled' : '') + '>Mois suivant</button>' +
+      '<button type="button" data-nav="-1"' + (vue <= premierMois ? ' disabled' : '') + '>' + T('Mois précédent', 'Previous month') + '</button>' +
+      '<button type="button" data-nav="1"' + (vue >= dernierMois ? ' disabled' : '') + '>' + T('Mois suivant', 'Next month') + '</button>' +
       '</div><div class="cal__mois-wrap">';
 
     for (var m = 0; m < 2; m++) {
@@ -294,7 +311,7 @@
       html += '<div class="cal__mois"' + (m >= n ? ' aria-hidden="true"' : '') + '>' +
         '<p class="cal__nom" id="' + idTitre + '">' + fmtMois.format(mois) + '</p>' +
         '<table role="grid" aria-labelledby="' + idTitre + '"><thead><tr>';
-      JOURS.forEach(function (j) { html += '<th scope="col"><abbr title="' + j[1] + '">' + j[0] + '</abbr></th>'; });
+      (EN() ? JOURS_EN : JOURS_FR).forEach(function (j) { html += '<th scope="col"><abbr title="' + j[1] + '">' + j[0] + '</abbr></th>'; });
       html += '</tr></thead><tbody><tr>';
       var decal = (mois.getDay() + 6) % 7; // lundi = 0
       for (var i = 0; i < decal; i++) html += '<td></td>';
@@ -304,17 +321,17 @@
         var s = iso(d), e = etat(d);
         var cls = ['cal__jour'];
         var info = '';
-        if (e.prise && !e.passe) { cls.push('is-pris'); info = ', complet'; }
+        if (e.prise && !e.passe) { cls.push('is-pris'); info = T(', complet', ', fully booked'); }
         if (iso(today) === s) cls.push('is-aujourdhui');
-        if (debut && s === iso(debut)) { cls.push('is-debut'); info += ', arrivée'; }
-        if (fin && s === iso(fin)) { cls.push('is-fin'); info += ', départ'; }
+        if (debut && s === iso(debut)) { cls.push('is-debut'); info += T(', arrivée', ', check-in'); }
+        if (fin && s === iso(fin)) { cls.push('is-fin'); info += T(', départ', ', check-out'); }
         if (debut && fin && d > debut && d < fin) cls.push('is-dedans');
         var focusable = m < n && s === iso(focusDate);
         html += '<td><button type="button" class="' + cls.join(' ') + '" data-date="' + s + '"' +
           ' tabindex="' + (focusable ? '0' : '-1') + '"' +
           (e.possible ? '' : ' aria-disabled="true"') +
           ((debut && s === iso(debut)) || (fin && s === iso(fin)) ? ' aria-pressed="true"' : '') +
-          ' aria-label="' + fmtLong.format(d) + info + (e.possible ? '' : ', indisponible') + '">' + j + '</button></td>';
+          ' aria-label="' + fmtLong.format(d) + info + (e.possible ? '' : T(', indisponible', ', unavailable')) + '">' + j + '</button></td>';
         if ((decal + j) % 7 === 0 && j < nbJours) html += '</tr><tr>';
       }
       html += '</tr></tbody></table></div>';
@@ -357,11 +374,11 @@
   function majChamps() {
     inArrivee.value = debut ? iso(debut) : '';
     inDepart.value = fin ? iso(fin) : '';
-    if (!debut) resume.textContent = 'Aucune date choisie.';
-    else if (!fin) resume.textContent = 'Arrivée le ' + fmtLong.format(debut) + '. Choisissez maintenant le jour de départ.';
+    if (!debut) resume.textContent = T('Aucune date choisie.', 'No dates selected.');
+    else if (!fin) resume.textContent = T('Arrivée le ', 'Check-in on ') + fmtLong.format(debut) + T('. Choisissez maintenant le jour de départ.', '. Now choose your check-out day.');
     else {
       var n = nightsBetween(debut, fin);
-      resume.textContent = 'Du ' + fmtLong.format(debut) + ' au ' + fmtLong.format(fin) + ', ' + n + (n > 1 ? ' nuits.' : ' nuit.');
+      resume.textContent = T('Du ', 'From ') + fmtLong.format(debut) + T(' au ', ' to ') + fmtLong.format(fin) + ', ' + n + (n > 1 ? T(' nuits.', ' nights.') : T(' nuit.', ' night.'));
       document.getElementById('err-dates').hidden = true;
     }
     majTotal();
@@ -373,13 +390,13 @@
     var c = chambre(selChambre.value);
     var lignes = '';
     if (!c) {
-      lignes = '<dt>Prix</dt><dd>selon la chambre attribuée</dd>';
+      lignes = '<dt>' + T('Prix', 'Price') + '</dt><dd>' + T('selon la chambre attribuée', 'depends on the room assigned') + '</dd>';
     } else if (typeof c.prix !== 'number') {
-      lignes = '<dt>Prix par nuit</dt><dd>[À COMPLÉTER]</dd>';
+      lignes = '<dt>' + T('Prix par nuit', 'Price per night') + '</dt><dd>[À COMPLÉTER]</dd>';
     } else {
-      lignes = '<dt>' + n + (n > 1 ? ' nuits' : ' nuit') + ' × ' + money(c.prix) + '</dt><dd>' + money(n * c.prix) + '</dd>';
+      lignes = '<dt>' + n + (n > 1 ? T(' nuits', ' nights') : T(' nuit', ' night')) + ' × ' + money(c.prix) + '</dt><dd>' + money(n * c.prix) + '</dd>';
     }
-    lignes += '<dt>Taxe de séjour, en plus</dt><dd>env. 1,01 à 1,02 € / pers. / nuit</dd>';
+    lignes += '<dt>' + T('Taxe de séjour, en plus', 'Tourist tax, extra') + '</dt><dd>' + T('env. 1,01 à 1,02 € / pers. / nuit', 'approx. €1.01–1.02 / person / night') + '</dd>';
     totalBox.innerHTML = '<dl>' + lignes + '</dl>';
   }
 
@@ -415,7 +432,7 @@
     if (debut && (nuitPrise(iso(debut), selChambre.value) || (fin && !plageLibre(debut, fin)))) {
       debut = fin = null;
       majChamps();
-      resume.textContent = 'Ces dates ne sont pas libres pour cette chambre. Choisissez d\'autres dates.';
+      resume.textContent = T('Ces dates ne sont pas libres pour cette chambre. Choisissez d\'autres dates.', 'These dates are not available for this room. Please choose other dates.');
     }
     majTotal();
     render(false);
@@ -423,6 +440,8 @@
 
   if (mq.addEventListener) mq.addEventListener('change', function () { render(false); });
   render(false);
+  // Changement de langue : calendrier, résumé des dates et total dans la nouvelle langue
+  document.addEventListener('rh:langue', function () { render(false); majChamps(); });
 
   /* Tarifs et nuits occupées depuis la base (remplacent ceux de data.js) */
   function chargerBase() {
@@ -483,6 +502,15 @@
 
   function texteWhatsApp(d) {
     var a = parse(d.arrivee), b = parse(d.depart);
+    if (EN()) return 'Hello, I would like to book at Rayan House.\n' +
+      'Room: ' + d.chambre + '\n' +
+      'Check-in: ' + fmtLong.format(a) + '\n' +
+      'Check-out: ' + fmtLong.format(b) + ' (' + d.nuits + ' night' + (d.nuits > 1 ? 's' : '') + ')\n' +
+      'Guests: ' + d.personnes + '\n' +
+      'Name: ' + d.nom + '\nPhone: ' + d.telephone +
+      (d.email ? '\nEmail: ' + d.email : '') +
+      (d.heure_arrivee ? '\nExpected arrival: ' + d.heure_arrivee : '') +
+      (d.message ? '\n\n' + d.message : '');
     return 'Bonjour, je souhaite réserver à Rayan House.\n' +
       'Chambre : ' + d.chambre + '\n' +
       'Arrivée : ' + fmtLong.format(a) + '\n' +
@@ -519,7 +547,7 @@
 
     var c = chambre(selChambre.value);
     var demande = {
-      chambre: c ? c.nom : 'Peu importe',
+      chambre: selChambre.options[selChambre.selectedIndex].text,
       arrivee: iso(debut),
       depart: iso(fin),
       nuits: nightsBetween(debut, fin),
@@ -536,7 +564,7 @@
     var texteBouton = bouton.querySelector('span') || bouton;
     function occupe(oui) {
       bouton.disabled = oui;
-      texteBouton.textContent = oui ? 'Envoi…' : 'Envoyer ma demande';
+      texteBouton.textContent = oui ? T('Envoi…', 'Sending…') : T('Envoyer ma demande', 'Send my request');
     }
     function apresSucces() {
       form.reset(); debut = fin = null; majChamps(); render(false);
@@ -544,14 +572,14 @@
 
     // Piège à robots : champ invisible pour les humains
     var piege = form.querySelector('[name="site_web"]');
-    if (piege && piege.value) { statut.textContent = 'Merci, votre demande est envoyée.'; return; }
+    if (piege && piege.value) { statut.textContent = T('Merci, votre demande est envoyée.', 'Thank you, your request has been sent.'); return; }
 
     /* 1. Backend Supabase */
     if (SB.url && SB.cleAnon) {
       occupe(true);
       quandBasePrete(function () {
         if (!base) {
-          statut.textContent = 'L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.';
+          statut.textContent = T('L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.', 'Sending failed. Please check your connection and try again.');
           occupe(false);
           return;
         }
@@ -567,7 +595,7 @@
           p_message: demande.message || null
         }).then(function (r) {
           if (r.error) throw r.error;
-          statut.textContent = 'Merci ' + demande.nom + ', votre demande est bien enregistrée. Nous vous recontactons pour confirmer la réservation.';
+          statut.textContent = T('Merci ' + demande.nom + ', votre demande est bien enregistrée. Nous vous recontactons pour confirmer la réservation.', 'Thank you ' + demande.nom + ', your request has been received. We will get back to you to confirm your booking.');
           // Bouton pour prévenir aussi l'hôte sur WhatsApp (utile tant que l'e-mail d'alerte n'est pas installé)
           if (envoi.whatsapp) {
             var lienWa = document.createElement('a');
@@ -575,7 +603,7 @@
             lienWa.href = 'https://wa.me/' + envoi.whatsapp + '?text=' + encodeURIComponent(texteWhatsApp(demande));
             lienWa.target = '_blank';
             lienWa.rel = 'noopener';
-            lienWa.innerHTML = '<span>Prévenir aussi sur WhatsApp</span><span class="sr-only"> (nouvel onglet)</span>';
+            lienWa.innerHTML = T('<span>Prévenir aussi sur WhatsApp</span><span class="sr-only"> (nouvel onglet)</span>', '<span>Also notify us on WhatsApp</span><span class="sr-only"> (new tab)</span>');
             statut.appendChild(document.createElement('br'));
             statut.appendChild(lienWa);
           }
@@ -583,14 +611,14 @@
         }).catch(function (err) {
           var m = (err && err.message) || '';
           if (m.indexOf('INDISPONIBLE') > -1) {
-            statut.textContent = 'Ces dates viennent d\'être réservées pour cette chambre. Choisissez d\'autres dates, ou « Peu importe ».';
+            statut.textContent = T('Ces dates viennent d\'être réservées pour cette chambre. Choisissez d\'autres dates, ou « Peu importe ».', 'These dates have just been booked for this room. Please choose other dates, or "Any room".');
             chargerBase();
           } else if (m.indexOf('TROP_DE_DEMANDES') > -1) {
-            statut.textContent = 'Nous avons déjà reçu plusieurs demandes de votre part aujourd\'hui. Nous revenons vers vous.';
+            statut.textContent = T('Nous avons déjà reçu plusieurs demandes de votre part aujourd\'hui. Nous revenons vers vous.', 'We have already received several requests from you today. We will get back to you.');
           } else if (m.indexOf('_INVALIDE') > -1 || m.indexOf('SEJOUR_TROP_LONG') > -1) {
-            statut.textContent = 'Une information semble incorrecte (dates, nom ou téléphone). Vérifiez le formulaire. Séjour de 60 nuits au maximum.';
+            statut.textContent = T('Une information semble incorrecte (dates, nom ou téléphone). Vérifiez le formulaire. Séjour de 60 nuits au maximum.', 'Some information looks incorrect (dates, name or phone). Please check the form. Maximum stay: 60 nights.');
           } else {
-            statut.textContent = 'L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.';
+            statut.textContent = T('L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.', 'Sending failed. Please check your connection and try again.');
           }
         }).then(function () { occupe(false); });
       });
@@ -606,10 +634,10 @@
         body: JSON.stringify(demande)
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        statut.textContent = 'Merci ' + demande.nom + ', votre demande est envoyée. Nous vous recontactons pour confirmer la réservation.';
+        statut.textContent = T('Merci ' + demande.nom + ', votre demande est envoyée. Nous vous recontactons pour confirmer la réservation.', 'Thank you ' + demande.nom + ', your request has been sent. We will get back to you to confirm your booking.');
         apresSucces();
       }).catch(function () {
-        statut.textContent = 'L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.';
+        statut.textContent = T('L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.', 'Sending failed. Please check your connection and try again.');
       }).then(function () { occupe(false); });
       return;
     }
@@ -617,7 +645,7 @@
     /* 3. WhatsApp */
     if (envoi.whatsapp) {
       window.open('https://wa.me/' + envoi.whatsapp + '?text=' + encodeURIComponent(texteWhatsApp(demande)), '_blank', 'noopener');
-      statut.textContent = 'WhatsApp s\'ouvre avec votre demande. Il ne reste qu\'à l\'envoyer.';
+      statut.textContent = T('WhatsApp s\'ouvre avec votre demande. Il ne reste qu\'à l\'envoyer.', 'WhatsApp opens with your request. Just press send.');
       return;
     }
 

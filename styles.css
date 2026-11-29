@@ -164,7 +164,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .site-header.is-solid { background: var(--nuit); }
 .site-header__inner {
-  display: flex; align-items: center; gap: 28px;
+  display: flex; align-items: center; gap: 12px;
   height: var(--header-h);
   max-width: var(--max);
   margin-inline: auto;
@@ -175,6 +175,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: 1.5rem;
   text-decoration: none;
   margin-right: auto;
+  white-space: nowrap;
 }
 .nav { display: none; }
 .nav__list { display: flex; gap: 32px; }
@@ -191,6 +192,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .nav__list a:hover::after { transform: scaleX(1); transform-origin: left; }
 .header-cta { display: none; }
+
+/* Bouton de langue FR / EN */
+.langue {
+  font: 700 .9375rem/1 var(--f-texte);
+  letter-spacing: .04em;
+  color: inherit;
+  background: none;
+  border: 1.5px solid currentColor;
+  border-radius: .5em;
+  min-width: 44px; min-height: 44px;
+  padding: 0 10px;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.langue:hover { background: var(--sable); color: var(--nuit); border-color: var(--sable); }
+.langue:active { transform: scale(.95); }
 .menu-toggle {
   font: 700 1rem/1 var(--f-texte);
   color: inherit;
@@ -982,3 +999,6 @@ html:not(.js) .resa-flottant { opacity: 1; visibility: visible; transform: none;
   .journee__progression { display: none !important; }
   .panneau--titre, .panneau--mer { width: auto !important; height: auto !important; }
 }
+
+/* En-tête : plus d'espace entre les éléments à partir de la tablette */
+@media (min-width: 768px) { .site-header__inner { gap: 28px; } }
