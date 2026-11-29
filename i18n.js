@@ -73,7 +73,7 @@
 
     // Accès
     ['#acces-titre', 'html', 'Where to find us'],
-    ['.acces__adresse', 'html', 'Tamraght 80023, Agadir region, Morocco. Street: [À COMPLÉTER]'],
+    ['.acces__adresse', 'html', 'Tamraght 80023, Morocco'],
     ['.distances dt', 'html', ['Imourane Beach', 'Devil’s Rock', 'Agadir Marina', 'Al Massira Airport']],
     ['.distances dd', 'html', ['≈ 15 min on foot', '≈ 1.3 km', '15 to 17 min by car', '[À COMPLÉTER]']],
     ['.acces__restos', 'html', 'Restaurants within walking distance: Machi Mouchkil (4 min), Daydream (8 min), Tifawin (10 min), Timam Du Chef and Merlan (11 min).'],
@@ -122,7 +122,7 @@
     // Bouton flottant et pied de page
     ['.resa-flottant .btn-shine', 'html', 'Book'],
     ['.pied__titre', 'html', ['Address', 'Contact', 'On this page']],
-    ['.pied__col:first-child p', 'html', 'Tamraght 80023<br>Agadir region, Morocco<br>Street: [À COMPLÉTER]'],
+    ['.pied__col:first-child p', 'html', 'Tamraght 80023<br>Morocco'],
     ['.pied__col:nth-child(2) p', 'html', 'Bookings: <a href="tel:+212682094620">' + TEL_EN + '</a><br>\n           <a href="' + WA + '" target="_blank" rel="noopener">Message us on WhatsApp<span class="sr-only"> (new tab)</span></a><br>\n           Email: [À COMPLÉTER]<br>Social media: [À COMPLÉTER]'],
     ['.pied nav', 'aria-label', 'Page sections'],
     ['.pied nav a', 'html', ['The house', 'Rooms', 'Getting here', 'Practical info']],
