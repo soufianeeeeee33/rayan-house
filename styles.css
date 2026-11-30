@@ -270,32 +270,50 @@ body.menu-ouvert .site-header { background: var(--nuit); transform: none; }
   position: absolute; inset: auto 0 0 0;
   max-width: var(--max);
   margin-inline: auto;
-  padding: 0 var(--marge) 40px;
+  padding: 0 var(--marge) 24px;
+  display: flex; flex-direction: column; gap: 20px;
 }
+/* Nom géant en bas à gauche */
 .hero__titre {
-  font-size: var(--t-hero);
-  line-height: .92;
-  letter-spacing: -0.035em;
+  font-size: clamp(3.5rem, 1rem + 7vw, 7.75rem);
+  line-height: .88;
+  letter-spacing: -0.04em;
 }
 .ligne { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .ligne > span { display: inline-block; }
-.hero__bas {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
-  margin-top: 28px;
+/* Carte claire qui chevauche la photo */
+.hero__carte {
+  background: var(--lin);
+  color: var(--nuit);
+  padding: 22px 22px 20px;
+  max-width: 34rem;
 }
-.hero__phrase { font-size: var(--t-intro); line-height: 1.4; max-width: 30ch; }
+.hero__accroche {
+  font-family: var(--f-titre);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.hero__phrase { margin-top: 10px; font-size: 1rem; line-height: 1.5; color: var(--brun); max-width: 36ch; }
+.hero__carte-bas { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.hero__vignette { width: 96px; height: 96px; object-fit: cover; flex: none; }
 .hero__photo-info {
   position: absolute; right: var(--marge); top: calc(var(--header-h) + 16px);
   font-size: var(--t-petit);
   display: none;
 }
 @media (min-width: 768px) {
-  .hero__contenu { padding-bottom: 56px; }
-  .hero__bas { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .hero__contenu { padding-bottom: 40px; gap: 28px; }
+  .hero__carte { width: 70%; max-width: 560px; padding: 28px 28px 24px; }
+  .hero__vignette { width: 130px; height: 130px; }
   .hero__photo-info { display: block; }
 }
 @media (min-width: 1200px) {
-  .hero__titre { margin-left: -0.04em; }
+  /* ordinateur : nom à gauche, carte à droite sur la même ligne */
+  .hero__contenu { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .hero__titre { margin-left: -0.04em; padding-bottom: 4px; white-space: nowrap; }
+  .hero__carte { width: 42%; flex: none; }
+  .hero__vignette { width: 140px; height: 140px; }
 }
 
 /* ---------- La maison ---------- */
@@ -303,44 +321,43 @@ body.menu-ouvert .site-header { background: var(--nuit); transform: none; }
 .cadre { overflow: hidden; height: 100%; }
 .cadre img { width: 100%; height: 100%; object-fit: cover; scale: 1.15; }
 
-/* Galerie « journal » : titre centré, une rangée de photos de hauteurs différentes
-   (la 1re plus large et plus haute, la 3e décalée vers le bas), légende sous chacune.
-   Mobile et tablette : deux colonnes décalées. Ordinateur : une rangée de 4. */
-.galerie {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px var(--gouttiere);
-  align-items: start;
-  max-width: var(--max);
-  margin-inline: auto;
-  padding-inline: var(--marge);
-}
-.galerie__centre { grid-column: 1 / -1; text-align: center; margin-bottom: 16px; }
-.galerie__titre {
+/* Récit : texte à gauche, grande photo à droite */
+.maison__recit { align-items: end; row-gap: 40px; }
+.maison__texte { grid-column: 1 / -1; }
+.maison__titre {
   font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
   line-height: .95;
   letter-spacing: -0.03em;
 }
 .maison__declaration {
-  margin: 20px auto 0;
+  margin-top: 20px;
   font-size: var(--t-intro);
   line-height: 1.45;
-  max-width: 34ch;
+  max-width: 30ch;
 }
-.g { margin: 0; min-width: 0; }
-.g .cadre { height: auto; }
-.g--1 .cadre { aspect-ratio: 3 / 4; }
-.g--2 .cadre { aspect-ratio: 4 / 5; }
-.g--3 .cadre { aspect-ratio: 3 / 4; }
-.g--4 .cadre { aspect-ratio: 4 / 5; }
-.g figcaption {
-  margin-top: 12px;
-  font-family: var(--f-titre);
-  font-size: clamp(1rem, .95rem + .3vw, 1.2rem);
-  line-height: 1.2;
+.maison__lien { margin-top: 28px; }
+.maison__grande { grid-column: 1 / -1; margin: 0 calc(-1 * var(--marge)); }
+.maison__grande .cadre { aspect-ratio: 4 / 3; height: auto; }
+
+/* Bande de photos bord à bord : largeurs et hauteurs différentes, alignées en bas.
+   Mobile : bande qui défile au doigt. */
+.bande {
+  display: flex; align-items: flex-end;
+  margin-top: 72px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
-/* décalages verticaux : la colonne de droite descend */
-.g--2, .g--4 { margin-top: 72px; }
+.bande::-webkit-scrollbar { display: none; }
+.bande:focus-visible { outline-offset: -4px; }
+.bande__photo { margin: 0; flex: none; scroll-snap-align: start; overflow: hidden; }
+.bande__photo img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease); }
+.bande__photo:hover img { scale: 1.04; }
+.bande__photo--1 { width: 62vw; height: 82vw; }
+.bande__photo--2 { width: 78vw; height: 62vw; }
+.bande__photo--3 { width: 56vw; height: 74vw; }
+.bande__photo--4 { width: 62vw; height: 88vw; }
+.bande__photo--5 { width: 74vw; height: 58vw; }
 
 .maison__bas { margin-top: 56px; align-items: center; }
 .maison__atouts {
@@ -357,17 +374,29 @@ body.menu-ouvert .site-header { background: var(--nuit); transform: none; }
 }
 @media (min-width: 768px) {
   .maison { padding-block: 140px 160px; }
-  .galerie { gap: 56px var(--gouttiere); }
+  .maison__texte { grid-column: 1 / span 4; }
+  .maison__grande { grid-column: 5 / -1; margin: 0 calc(-1 * var(--marge)) 0 0; }
+  .bande__photo--1 { width: 34vw; height: 46vw; }
+  .bande__photo--2 { width: 44vw; height: 36vw; }
+  .bande__photo--3 { width: 30vw; height: 42vw; }
+  .bande__photo--4 { width: 34vw; height: 48vw; }
+  .bande__photo--5 { width: 42vw; height: 32vw; }
   .maison__bas { margin-top: 80px; }
   .maison__atouts { grid-column: 1 / span 5; margin-top: 0; }
 }
 @media (min-width: 1200px) {
   .maison { padding-block: 160px 180px; }
-  /* ordinateur : une rangée de 4, la première plus large, la troisième décalée vers le bas */
-  .galerie { grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 0 var(--gouttiere); }
-  .galerie__centre { margin-bottom: 72px; }
-  .g--2, .g--4 { margin-top: 0; }
-  .g--3 { margin-top: 160px; }
+  /* ordinateur : texte sur 5 colonnes, grande photo sur 7 colonnes jusqu au bord droit */
+  .maison__texte { grid-column: 1 / span 5; padding-bottom: 8px; }
+  .maison__grande { grid-column: 7 / -1; margin: 0 calc(-1 * (var(--marge) + max(0px, (100vw - var(--max)) / 2))) 0 0; }
+  .maison__grande .cadre { aspect-ratio: 5 / 4; }
+  /* bande : toute la largeur, sans défilement */
+  .bande { overflow: visible; margin-top: 120px; }
+  .bande__photo--1 { width: 18%; height: 26vw; }
+  .bande__photo--2 { width: 24%; height: 21vw; }
+  .bande__photo--3 { width: 16%; height: 30vw; }
+  .bande__photo--4 { width: 18%; height: 24vw; }
+  .bande__photo--5 { width: 24%; height: 19vw; }
   .maison__bas { margin-top: 120px; }
   .maison__atouts { grid-column: 1 / span 6; }
 }
@@ -1038,3 +1067,27 @@ html:not(.js) .resa-flottant { opacity: 1; visibility: visible; transform: none;
 
 /* En-tête : plus d'espace entre les éléments à partir de la tablette */
 @media (min-width: 768px) { .site-header__inner { gap: 28px; } }
+
+/* Pied de page : appel à réserver avec le numéro en très grand */
+.pied__haut { align-items: end; row-gap: 8px; margin-bottom: 72px; }
+.pied__appel { grid-column: 1 / -1; color: var(--sable); font-weight: 700; }
+.pied__grand-tel {
+  grid-column: 1 / -1;
+  font-family: var(--f-texte);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 1rem + 7vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .12em;
+  color: var(--lin);
+  justify-self: start;
+}
+.pied__grand-tel:hover { color: var(--sable); }
+@media (min-width: 1200px) {
+  .pied__haut { margin-bottom: 96px; }
+  .pied__appel { grid-column: 1 / span 4; padding-bottom: 14px; }
+  .pied__grand-tel { grid-column: 5 / -1; justify-self: end; }
+}

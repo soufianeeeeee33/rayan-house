@@ -23,7 +23,8 @@
     ['.menu > .btn .btn-shine', 'html', 'Book my room'],
 
     // Hero
-    ['.hero__titre .ligne > span', 'html', ['Your break', 'in Tamraght']],
+    ['.hero__sr', 'html', ', guesthouse in Tamraght'],
+    ['.hero__accroche', 'html', 'Your break in Tamraght'],
     ['.hero__phrase', 'html', 'Six rooms, a rooftop terrace and breakfast included, close to Imourane beach.'],
     ['.hero__bas .btn-shine', 'html', 'Book my room'],
     ['.hero__photo-info', 'html', 'The rooftop terrace of the house'],
@@ -31,12 +32,15 @@
     // La maison
     ['.maison__declaration', 'html', 'Six rooms between Agadir and Taghazout. Breakfast in the morning. Then, the ocean. Back home, the rooftop terrace.'],
     ['#maison-titre', 'html', 'The house'],
-    ['.g img', 'alt', [
+    ['.maison__lien .btn-shine', 'html', 'See the rooms'],
+    ['.maison__grande img', 'alt', 'The common room: bench seating, a large plant, table and chairs under wicker lamps.'],
+    ['.bande', 'aria-label', 'Photos of the house'],
+    ['.bande img', 'alt', [
       'The entrance of the house, framed by terracotta potted plants.',
-      'The common room: bench seating, a large plant, table and chairs under wicker lamps.',
+      'The dining room: table set with ceramic bowls, woven chairs and plants.',
       'Terracotta potted plants against a stone wall.',
-      'The rooftop terrace: red rug, embroidered cushions, poufs and plants in the sun.']],
-    ['.g figcaption', 'html', ['The entrance', 'The common room', 'A green corner', 'The rooftop terrace']],
+      'The rooftop terrace: red rug, embroidered cushions, poufs and plants in the sun.',
+      'White staircase with wooden steps and two plants on the landing.']],
     ['.maison__atouts li', 'html', ['Breakfast included', 'Rooftop terrace', 'Free Wi-Fi and parking']],
     ['.rh-carte__titre', 'html', 'Breakfast<br>included'],
     ['.rh-carte__desc', 'html', 'Served every morning,<br>from 8:00 to 10:30.'],
@@ -125,6 +129,8 @@
 
     // Bouton flottant et pied de page
     ['.resa-flottant .btn-shine', 'html', 'Book'],
+    ['.pied__appel', 'html', 'A question, a booking?'],
+    ['.pied__grand-tel', 'html', TEL_EN],
     ['.pied__titre', 'html', ['Address', 'Contact', 'On this page']],
     ['.pied__col:first-child p', 'html', 'Tamraght 80023<br>Morocco'],
     ['.pied__col:nth-child(2) p', 'html', 'Bookings: <a href="tel:+212682094620">' + TEL_EN + '</a><br>\n           <a href="' + WA + '" target="_blank" rel="noopener">Message us on WhatsApp<span class="sr-only"> (new tab)</span></a><br>\n           Email: [À COMPLÉTER]<br>Social media: [À COMPLÉTER]'],
