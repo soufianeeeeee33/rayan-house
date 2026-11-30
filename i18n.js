@@ -34,9 +34,9 @@
     ['.g img', 'alt', [
       'The entrance of the house, framed by terracotta potted plants.',
       'The common room: bench seating, a large plant, table and chairs under wicker lamps.',
-      'Terracotta potted plants against a stone wall.',
+      'The façade of the house: a white building over several floors, wrought-iron balconies and palm trees by the entrance.',
       'The rooftop terrace: red rug, embroidered cushions, poufs and plants in the sun.']],
-    ['.g figcaption', 'html', ['The entrance', 'The common room', 'A green corner', 'The rooftop terrace']],
+    ['.g figcaption', 'html', ['The entrance', 'The common room', 'The façade', 'The rooftop terrace']],
     ['.maison__atouts li', 'html', ['Breakfast included', 'Rooftop terrace', 'Free Wi-Fi and parking']],
     ['.rh-carte__titre', 'html', 'Breakfast<br>included'],
     ['.rh-carte__desc', 'html', 'Served every morning,<br>from 8:00 to 10:30.'],
