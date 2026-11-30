@@ -303,38 +303,44 @@ body.menu-ouvert .site-header { background: var(--nuit); transform: none; }
 .cadre { overflow: hidden; height: 100%; }
 .cadre img { width: 100%; height: 100%; object-fit: cover; scale: 1.15; }
 
-/* Galerie : photos de taille proche, dispersées et décalées sur la grille, légende sous chacune,
-   grand titre au centre. Mobile : deux colonnes décalées, une photo dépasse du bord. */
-.galerie { align-items: start; }
-.galerie__centre { grid-column: 1 / -1; margin-bottom: 40px; }
+/* Galerie « journal » : titre centré, une rangée de photos de hauteurs différentes
+   (la 1re plus large et plus haute, la 3e décalée vers le bas), légende sous chacune.
+   Mobile et tablette : deux colonnes décalées. Ordinateur : une rangée de 4. */
+.galerie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px var(--gouttiere);
+  align-items: start;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+.galerie__centre { grid-column: 1 / -1; text-align: center; margin-bottom: 16px; }
 .galerie__titre {
-  font-size: clamp(3.5rem, 1.6rem + 9vw, 10rem);
-  line-height: .9;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+  line-height: .95;
+  letter-spacing: -0.03em;
 }
 .maison__declaration {
-  margin-top: 20px;
+  margin: 20px auto 0;
   font-size: var(--t-intro);
   line-height: 1.45;
-  max-width: 32ch;
+  max-width: 34ch;
 }
-.g { margin: 0; }
+.g { margin: 0; min-width: 0; }
 .g .cadre { height: auto; }
-.g--1 .cadre, .g--2 .cadre, .g--5 .cadre { aspect-ratio: 3 / 4; }
-.g--3 .cadre, .g--4 .cadre, .g--6 .cadre { aspect-ratio: 4 / 3; }
+.g--1 .cadre { aspect-ratio: 3 / 4; }
+.g--2 .cadre { aspect-ratio: 4 / 5; }
+.g--3 .cadre { aspect-ratio: 3 / 4; }
+.g--4 .cadre { aspect-ratio: 4 / 5; }
 .g figcaption {
-  margin-top: 10px;
-  font-size: .875rem;
-  font-weight: 700;
-  letter-spacing: .01em;
+  margin-top: 12px;
+  font-family: var(--f-titre);
+  font-size: clamp(1rem, .95rem + .3vw, 1.2rem);
+  line-height: 1.2;
 }
-/* mobile : 4 colonnes */
-.g--1 { grid-column: 1 / span 3; }
-.g--2 { grid-column: 2 / -1; margin: 40px calc(-1 * var(--marge)) 0 0; }
-.g--3 { grid-column: 1 / -1; margin: 40px 0 0 calc(-1 * var(--marge)); }
-.g--4 { grid-column: 1 / span 2; margin-top: 40px; }
-.g--5 { grid-column: 3 / -1; margin-top: 120px; }
-.g--6 { grid-column: 2 / -1; margin-top: 40px; }
+/* décalages verticaux : la colonne de droite descend */
+.g--2, .g--4 { margin-top: 72px; }
 
 .maison__bas { margin-top: 56px; align-items: center; }
 .maison__atouts {
@@ -351,28 +357,17 @@ body.menu-ouvert .site-header { background: var(--nuit); transform: none; }
 }
 @media (min-width: 768px) {
   .maison { padding-block: 140px 160px; }
-  /* tablette : 8 colonnes */
-  .g--1 { grid-column: 1 / span 3; }
-  .g--2 { grid-column: 6 / span 3; margin: 120px 0 0; }
-  .g--3 { grid-column: 2 / span 4; margin: 40px 0 0; }
-  .g--4 { grid-column: 5 / span 4; margin-top: 160px; }
-  .g--5 { grid-column: 1 / span 3; margin-top: 40px; }
-  .g--6 { grid-column: 5 / span 4; margin-top: 120px; }
+  .galerie { gap: 56px var(--gouttiere); }
   .maison__bas { margin-top: 80px; }
   .maison__atouts { grid-column: 1 / span 5; margin-top: 0; }
 }
 @media (min-width: 1200px) {
   .maison { padding-block: 160px 180px; }
-  /* ordinateur : 12 colonnes, titre au milieu des photos */
-  .galerie__centre { grid-column: 2 / span 10; grid-row: 2; margin: 96px 0; text-align: center; }
-  .maison__declaration { margin-inline: auto; }
-  .g--1 { grid-column: 1 / span 3; grid-row: 1; margin: 0; }
-  .g--2 { grid-column: 5 / span 3; grid-row: 1; margin: 160px 0 0; }
-  .g--3 { grid-column: 9 / span 4; grid-row: 1; margin: 40px 0 0; }
-  .g--4 { grid-column: 1 / span 4; grid-row: 3; margin: 0; }
-  .g--5 { grid-column: 6 / span 3; grid-row: 3; margin-top: 140px; }
-  .g--6 { grid-column: 10 / span 3; grid-row: 3; margin-top: 40px; }
-  .galerie__centre + .g--1 { margin-top: 0; }
+  /* ordinateur : une rangée de 4, la première plus large, la troisième décalée vers le bas */
+  .galerie { grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 0 var(--gouttiere); }
+  .galerie__centre { margin-bottom: 72px; }
+  .g--2, .g--4 { margin-top: 0; }
+  .g--3 { margin-top: 160px; }
   .maison__bas { margin-top: 120px; }
   .maison__atouts { grid-column: 1 / span 6; }
 }
