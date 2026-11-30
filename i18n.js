@@ -29,10 +29,16 @@
     ['.hero__photo-info', 'html', 'The rooftop terrace of the house'],
 
     // La maison
-    ['.maison__declaration', 'html', 'A six-room house between Agadir and Taghazout. Breakfast in the morning. Then, the ocean. Back home, the rooftop terrace.'],
-    ['.maison__photo--a img', 'alt', 'The shared living room: bench seating, a large plant, table and chairs under wicker lamps.'],
-    ['.maison__photo--b img', 'alt', 'The entrance of the house, framed by terracotta potted plants.'],
-    ['.maison__photo--c img', 'alt', 'White staircase with wooden steps and two plants on the landing.'],
+    ['.maison__declaration', 'html', 'Six rooms between Agadir and Taghazout. Breakfast in the morning. Then, the ocean. Back home, the rooftop terrace.'],
+    ['#maison-titre', 'html', 'The house'],
+    ['.g img', 'alt', [
+      'The entrance of the house, framed by terracotta potted plants.',
+      'The rooftop terrace: red rug, embroidered cushions, poufs and plants in the sun.',
+      'The common room: bench seating, a large plant, table and chairs under wicker lamps.',
+      'The dining room: table set with ceramic bowls, woven chairs and plants.',
+      'Terracotta potted plants against a stone wall.',
+      'White staircase with wooden steps and two plants on the landing.']],
+    ['.g figcaption', 'html', ['The entrance', 'The rooftop terrace', 'The common room', 'The dining room', 'A green corner', 'The staircase']],
     ['.maison__atouts li', 'html', ['Breakfast included', 'Rooftop terrace', 'Free Wi-Fi and parking']],
     ['.rh-carte__titre', 'html', 'Breakfast<br>included'],
     ['.rh-carte__desc', 'html', 'Served every morning,<br>from 8:00 to 10:30.'],

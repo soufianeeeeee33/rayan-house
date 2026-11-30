@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/young-serif-400.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/karla-variable.woff2" crossorigin>
   <link rel="preload" as="image" href="img/toit-terrasse.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=21">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -86,22 +86,47 @@
     <!-- ============ LA MAISON ============ -->
     <section class="maison a-grain" id="maison" aria-labelledby="maison-titre">
       <div class="rh-grain rh-grain--maison" aria-hidden="true"></div>
-      <div class="grid">
-        <h2 id="maison-titre" class="maison__declaration" data-split>Une maison de six chambres entre Agadir et Taghazout. Le matin, le petit-déjeuner. Ensuite, l'océan. Au retour, le toit-terrasse.</h2>
+      <!-- Galerie : photos de taille proche, dispersées sur la grille, légende sous chacune,
+           grand titre au milieu -->
+      <div class="grid galerie">
+        <div class="galerie__centre">
+          <h2 id="maison-titre" class="galerie__titre" data-split>La maison</h2>
+          <p class="maison__declaration" data-reveal="up">Six chambres entre Agadir et Taghazout. Le matin, le petit-déjeuner. Ensuite, l'océan. Au retour, le toit-terrasse.</p>
+        </div>
 
-        <figure class="maison__photo maison__photo--a" data-reveal="clip">
-          <div class="cadre"><img src="img/salon.jpg" width="1024" height="767" loading="lazy" fetchpriority="low" decoding="async" data-parallax="-0.08"
-               alt="La pièce commune : banquette, grande plante, table et chaises sous des suspensions en osier."></div>
-        </figure>
-        <figure class="maison__photo maison__photo--b" data-reveal="clip">
-          <div class="cadre"><img src="img/entree.jpg" width="576" height="768" loading="lazy" fetchpriority="low" decoding="async" data-parallax="0.1"
+        <figure class="g g--1" data-reveal="clip">
+          <div class="cadre"><img src="img/entree.jpg" width="576" height="768" loading="lazy" fetchpriority="low" decoding="async" data-parallax="0.05"
                alt="L'entrée de la maison, encadrée de plantes en pots de terre cuite."></div>
+          <figcaption>L'entrée</figcaption>
         </figure>
-        <figure class="maison__photo maison__photo--c" data-reveal="clip">
-          <div class="cadre"><img src="img/escalier.jpg" width="1024" height="681" loading="lazy" fetchpriority="low" decoding="async" data-parallax="0.06"
+        <figure class="g g--2" data-reveal="clip">
+          <div class="cadre"><img src="img/toit-portrait.jpg" width="511" height="768" loading="lazy" fetchpriority="low" decoding="async" data-parallax="-0.04"
+               alt="Le toit-terrasse : tapis rouge, coussins brodés, poufs et plantes au soleil."></div>
+          <figcaption>Le toit-terrasse</figcaption>
+        </figure>
+        <figure class="g g--3" data-reveal="clip">
+          <div class="cadre"><img src="img/salon.jpg" width="1024" height="767" loading="lazy" fetchpriority="low" decoding="async" data-parallax="0.04"
+               alt="La pièce commune : banquette, grande plante, table et chaises sous des suspensions en osier."></div>
+          <figcaption>La pièce commune</figcaption>
+        </figure>
+        <figure class="g g--4" data-reveal="clip">
+          <div class="cadre"><img src="img/salle-a-manger.jpg" width="1024" height="768" loading="lazy" fetchpriority="low" decoding="async" data-parallax="-0.05"
+               alt="La salle à manger : table dressée de bols en céramique, chaises tressées et plantes."></div>
+          <figcaption>La salle à manger</figcaption>
+        </figure>
+        <figure class="g g--5" data-reveal="clip">
+          <div class="cadre"><img src="img/plantes.jpg" width="511" height="768" loading="lazy" fetchpriority="low" decoding="async" data-parallax="0.05"
+               alt="Plantes en pots de terre cuite contre un mur de pierre."></div>
+          <figcaption>Un coin de verdure</figcaption>
+        </figure>
+        <figure class="g g--6" data-reveal="clip">
+          <div class="cadre"><img src="img/escalier.jpg" width="1024" height="681" loading="lazy" fetchpriority="low" decoding="async" data-parallax="-0.04"
                alt="Escalier blanc aux marches de bois, avec deux plantes sur le palier."></div>
+          <figcaption>L'escalier</figcaption>
         </figure>
+      </div>
 
+      <div class="grid maison__bas">
         <ul class="maison__atouts" data-reveal="up">
           <li>Petit-déjeuner inclus</li>
           <li>Toit-terrasse</li>
@@ -444,7 +469,7 @@
   </footer>
 
   <script src="data.js?v=5" defer></script>
-  <script src="i18n.js?v=3" defer></script>
+  <script src="i18n.js?v=4" defer></script>
   <script src="main.js?v=10" defer></script>
 </body>
 </html>
