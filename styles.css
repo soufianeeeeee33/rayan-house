@@ -441,3 +441,56 @@ html:not(.js) .resa-flottant { opacity: 1; visibility: visible; translate: 0 0; 
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
 }
+
+/* ==========================================================
+   BOUTONS : même design que la version précédente
+   Relief (neumorphisme) — From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/lucky-donkey-6
+   MIT License, Copyright (c) adamgiebl (Adam Giebl)
+   Reflet du texte — From Uiverse.io by neerajbaniwal - https://uiverse.io/neerajbaniwal/hungry-mule-59
+   MIT License, Copyright (c) neerajbaniwal (Neeraj)
+   Adapté : bouton brun, texte sable à reflet, ombres translucides pour ressortir
+   aussi bien sur le fond crème que sur le bleu nuit.
+   ========================================================== */
+.bouton, .pilule__envoi, .menu-toggle {
+  --btn-fond: #34302B;
+  --btn-ombre: rgba(29, 26, 22, .38);
+  --btn-lumiere: rgba(255, 255, 255, .55);
+  background: var(--btn-fond);
+  color: #DBC5B0;
+  border: 1px solid var(--btn-fond);
+  border-radius: .5em;
+  box-shadow: 6px 6px 12px var(--btn-ombre), -6px -6px 12px var(--btn-lumiere);
+  transition: all .3s;
+}
+.bouton { padding: .7em 1.7em; min-height: 48px; font-size: 18px; font-weight: 600; }
+.bouton--petit { font-size: 16px; min-height: 44px; }
+.bouton--grand { font-size: 18px; min-height: 54px; }
+.bouton:hover, .pilule__envoi:hover, .menu-toggle:hover { background: var(--btn-fond); border-color: #DBC5B0; color: #DBC5B0; }
+.bouton:active, .pilule__envoi:active, .menu-toggle:active {
+  transform: none;
+  box-shadow: 4px 4px 12px var(--btn-ombre), -4px -4px 12px var(--btn-lumiere);
+}
+/* dans le bloc bleu nuit, la lumière vient d'un bleu plus clair */
+.reserver__bloc .bouton { --btn-ombre: rgba(0, 0, 0, .45); --btn-lumiere: rgba(80, 120, 140, .45); }
+.pilule__envoi { border-radius: 50%; }
+.menu-toggle { color: #DBC5B0; }
+.bouton:disabled { opacity: .6; cursor: default; }
+
+.btn-shine {
+  background: linear-gradient(to right, #DBC5B0 0, #FFFFFF 10%, #DBC5B0 20%);
+  background-position: 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: btn-shine 3s infinite linear;
+  animation-fill-mode: forwards;
+  white-space: nowrap;
+}
+@keyframes btn-shine {
+  0% { background-position: 0; }
+  60% { background-position: 180px; }
+  100% { background-position: 180px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine { background: none; -webkit-text-fill-color: currentColor; }
+}

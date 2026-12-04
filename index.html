@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-italic-variable.woff2" crossorigin>
   <link rel="preload" as="image" href="img/toit-terrasse.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=30">
+  <link rel="stylesheet" href="styles.css?v=31">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -39,7 +39,7 @@
         </ul>
       </nav>
       <button class="langue" id="langue" type="button" lang="en" aria-label="Switch to English">EN</button>
-      <a class="bouton bouton--petit entete__cta" href="#reserver">Réserver</a>
+      <a class="bouton bouton--petit entete__cta" href="#reserver"><span class="btn-shine">Réserver</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </header>
@@ -54,7 +54,7 @@
         <li><a href="#infos">Infos pratiques</a></li>
       </ul>
     </nav>
-    <a class="bouton" href="#reserver">Réserver la villa</a>
+    <a class="bouton" href="#reserver"><span class="btn-shine">Réserver la villa</span></a>
   </div>
 
   <main id="contenu">
@@ -347,7 +347,7 @@
           <p class="resa__erreur" id="resa-erreur" role="alert" hidden></p>
           <div class="resa__total" id="resa-total" aria-live="polite"></div>
 
-          <button class="bouton bouton--grand" type="submit" id="resa-envoi">Envoyer ma demande</button>
+          <button class="bouton bouton--grand" type="submit" id="resa-envoi"><span class="btn-shine">Envoyer ma demande</span></button>
           <p class="resa__statut" id="resa-statut" role="status"></p>
         </form>
 
@@ -363,7 +363,7 @@
       <path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       <path d="M8.5 14.5l2.2 2.2 4.3-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <span>Réserver</span>
+    <span class="btn-shine">Réserver</span>
   </a>
 
   <!-- ============ PIED DE PAGE ============ -->
@@ -376,7 +376,7 @@
   </footer>
 
   <script src="data.js?v=10" defer></script>
-  <script src="i18n.js?v=10" defer></script>
-  <script src="main.js?v=30" defer></script>
+  <script src="i18n.js?v=11" defer></script>
+  <script src="main.js?v=31" defer></script>
 </body>
 </html>

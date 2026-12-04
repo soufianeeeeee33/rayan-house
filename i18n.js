@@ -18,10 +18,10 @@
     ['.skip', 'html', 'Skip to content'],
     ['.nav', 'aria-label', 'Main navigation'],
     ['.nav a', 'html', ['The villa', 'The spaces', 'Activities', 'Getting here', 'Info']],
-    ['.entete__cta', 'html', 'Book'],
+    ['.entete__cta .btn-shine', 'html', 'Book'],
     ['.menu nav', 'aria-label', 'Mobile menu'],
     ['.menu__liste a', 'html', ['The villa', 'The spaces', 'Activities', 'Getting here', 'Practical info']],
-    ['.menu > .bouton', 'html', 'Book the villa'],
+    ['.menu > .bouton .btn-shine', 'html', 'Book the villa'],
 
     // Hero
     ['.hero .sur-titre', 'html', 'Tamraght · Morocco'],
@@ -142,7 +142,7 @@
     ['.resa__champ label', 'html', ['Check-in', 'Check-out', 'Guests', 'First and last name', 'Phone or WhatsApp',
       'Email <span class="facultatif">(optional)</span>', 'Message <span class="facultatif">(optional)</span>']],
     ['label[for="b-accord"]', 'html', 'I accept cash payment and the minimum age of 18 to check in.'],
-    ['#resa-envoi', 'html', 'Send my request'],
+    ['#resa-envoi .btn-shine', 'html', 'Send my request'],
     ['.reserver__direct', 'html', 'Or directly: <a href="tel:+212682094620">' + TEL_EN + '</a> · <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp' + NV + '</a>'],
 
     // Bouton flottant et pied de page

@@ -214,7 +214,7 @@
   }
   function occupe(oui) {
     bouton.disabled = oui;
-    bouton.textContent = oui ? T('Envoi…', 'Sending…') : T('Envoyer ma demande', 'Send my request');
+    (bouton.querySelector('.btn-shine') || bouton).textContent = oui ? T('Envoi…', 'Sending…') : T('Envoyer ma demande', 'Send my request');
   }
   function merci(d, avecWhatsApp) {
     statut.textContent = T('Merci ' + d.nom + ', votre demande est bien enregistrée. Nous vous recontactons pour confirmer la réservation.',
@@ -223,7 +223,10 @@
       var a = document.createElement('a');
       a.className = 'bouton';
       a.href = lienWhatsApp(d); a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = T('Prévenir aussi sur WhatsApp', 'Also notify us on WhatsApp');
+      var s = document.createElement('span');
+      s.className = 'btn-shine';
+      s.textContent = T('Prévenir aussi sur WhatsApp', 'Also notify us on WhatsApp');
+      a.appendChild(s);
       statut.appendChild(document.createElement('br'));
       statut.appendChild(a);
     }
