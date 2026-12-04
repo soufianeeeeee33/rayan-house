@@ -118,7 +118,7 @@
     // Accès
     ['#acces .sur-titre', 'html', 'Getting here'],
     ['.acces__adresse', 'html', 'Tamraght 80023, Morocco'],
-    ['.distances li', 'html', ['Imourane beach ≈ 15 min on foot', 'Devil’s Rock ≈ 1.3 km', 'Agadir Marina: 15 to 17 min by car', 'Al Massira Airport: [À COMPLÉTER]',
+    ['.distances li', 'html', ['Imourane beach ≈ 15 min on foot', 'Devil’s Rock ≈ 1.3 km', 'Agadir Marina: 15 to 17 min by car', 'Agadir-Al Massira Airport: about 43 km, 50 min by car · <a href="https://maps.app.goo.gl/FwzDbTUhC6ZgrnoV9" target="_blank" rel="noopener">see the route' + NV + '</a>',
       'Machi Mouchkil: 4 min', 'Daydream: 8 min', 'Tifawin: 10 min', 'Timam Du Chef and Merlan: 11 min']],
     ['.acces__sous-titre', 'html', '<em>Restaurants within walking distance</em>'],
     ['.acces__texte .lien-fleche', 'html', 'Open in Google Maps <span aria-hidden="true">→</span>' + NV],
