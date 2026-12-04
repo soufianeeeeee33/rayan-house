@@ -613,3 +613,18 @@ input[type="date"]::-webkit-datetime-edit { padding: 0; }
 .reserver .bouton:active, .cal__nav button:not(:disabled):active { transform: none; box-shadow: 4px 4px 12px var(--btn-ombre), -4px -4px 12px var(--btn-lumiere); }
 .cal__nav button:disabled { opacity: .35; cursor: default; box-shadow: none; }
 .reserver .btn-shine { background-image: linear-gradient(to right, #15120F 0, #8C7A68 10%, #15120F 20%); }
+
+/* Réservation : mêmes couleurs que le reste de la page (fond crème, sans dôme gris) */
+.reserver { background: var(--creme); margin-top: 0; padding-block: 96px 40px; }
+@media (min-width: 768px) { .reserver { margin-top: 0; padding-block: 140px 56px; } }
+.reserver__titre { color: var(--nuit); }
+.resa input[type="text"], .resa input[type="tel"], .resa input[type="email"], .resa input[type="number"],
+.resa select, .resa textarea { background: #FFFFFF; border-color: var(--ligne); }
+.resa input:focus, .resa select:focus, .resa textarea:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(181, 80, 43, .15); }
+.cal__jour:not([aria-disabled="true"]):hover { background: #EDE5D6; }
+.cal__jour.is-dedans { background: #EDE5D6; }
+.cal__jour.is-debut, .cal__jour.is-fin { background: var(--terra); color: #FFFFFF; }
+.cal__jour.is-aujourdhui { box-shadow: inset 0 0 0 1.5px var(--terra); }
+.resa__total { border-color: var(--ligne); }
+.resa__statut { background: #EDE5D6; }
+.reserver .bouton, .cal__nav button { --btn-fond: #FFFFFF; --btn-ombre: rgba(29, 26, 22, .18); --btn-lumiere: rgba(255, 255, 255, .9); }
