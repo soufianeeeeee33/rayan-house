@@ -134,8 +134,7 @@
       'Reception from 8:00 to 19:00. Arriving after 21:00: please let us know',
       'On arrival: an ID and a deposit (card or cash) may be requested',
       'Minimum age of 18 to check in',
-      'Tourist tax: about €1.01 to €1.02 per person per night, free for children under 12',
-      'No pets']],
+      'Tourist tax: about €1.01 to €1.02 per person per night, free for children under 12']],
 
     // Réservation (calendrier des disponibilités)
     ['#reserver-titre', 'html', 'Book direct'],
