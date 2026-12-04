@@ -17,10 +17,10 @@
   var EN = [
     ['.skip', 'html', 'Skip to content'],
     ['.nav', 'aria-label', 'Main navigation'],
-    ['.nav a', 'html', ['The villa', 'The spaces', 'Activities', 'Reviews', 'Getting here', 'Info']],
+    ['.nav a', 'html', ['The villa', 'The spaces', 'Activities', 'Getting here', 'Info', 'Reviews']],
     ['.entete__cta .btn-shine', 'html', 'Book'],
     ['.menu nav', 'aria-label', 'Mobile menu'],
-    ['.menu__liste a', 'html', ['The villa', 'The spaces', 'Activities', 'Reviews', 'Getting here', 'Practical info']],
+    ['.menu__liste a', 'html', ['The villa', 'The spaces', 'Activities', 'Getting here', 'Practical info', 'Reviews']],
     ['.menu > .bouton .btn-shine', 'html', 'Book the villa'],
 
     // Hero
@@ -81,7 +81,6 @@
       'Bedroom with a headboard of colourful wooden planks.',
       'The courtyard: terracotta potted plants in front of a stone wall.',
       'Bathroom: double ceramic washbasin and wooden mirror.']],
-    ['#espaces .note', 'html', 'Photo of the kitchen: [À COMPLÉTER].'],
 
     // Inclus
     ['#inclus > .sur-titre', 'html', 'In the price'],
@@ -108,13 +107,21 @@
       'Paradise Valley, the Mini Sahara, Essaouira, Marrakech and the surrounding coastal gems, with a guide.']],
     ['#activites > .lien-fleche', 'html', 'All our activities and services <span aria-hidden="true">→</span>' + NV],
 
-    // Avis (les citations restent dans leur langue d'origine)
+    // Avis (les citations restent dans leur langue d'origine) et formulaire
     ['#avis > .sur-titre', 'html', 'Reviews'],
     ['#avis-titre', 'html', 'They <em>stayed here</em>'],
-    ['#avis .intro', 'html', 'Reviews left by guests on Booking.com, copied as written.'],
-    ['.avis__note', 'html', ['<strong>9.0</strong> / 10 · <span>Fabulous</span>', '<strong>10</strong> / 10 · <span>Exceptional</span>', '<strong>10</strong> / 10 · <span>Exceptional</span>']],
-    ['.avis__auteur', 'html', ['Cathy · <span>France · October 2026</span>', 'Ff · <span>Morocco · December 2025</span>', 'Sana · <span>Morocco · December 2025</span>']],
-    ['#avis .note', 'html', 'Source: Booking.com. These reviews date from when the rooms were booked individually.'],
+    ['#avis > .intro', 'html', 'What our guests wrote after their stay, copied as written.'],
+    ['.avis__note', 'html', ['<strong>9.0</strong> / 10 · <span>Fabulous</span>', '<strong>2</strong> / 10 · <span>Poor</span>', '<strong>10</strong> / 10 · <span>Exceptional</span>', '<strong>10</strong> / 10 · <span>Exceptional</span>', '<strong>10</strong> / 10 · <span>Exceptional</span>']],
+    ['.avis__sans', 'html', 'No comment.'],
+    ['.avis__points', 'html', 'Highlights: cleanliness, staff and service, property and facilities.'],
+    ['.avis__auteur', 'html', ['Cathy · <span>France · October 2026</span>', 'Raouia · <span>United States · August 2026</span>', 'Reyes · <span>Spain · July 2026 · family trip</span>', 'Ff · <span>Morocco · December 2025</span>', 'Sana · <span>Morocco · December 2025</span>']],
+    ['#avis-form-titre', 'html', 'Stayed with us? <em>Tell us about it.</em>'],
+    ['.avis-form__intro', 'html', 'Your review will be published on this page once checked.'],
+    ['.avis-form__champ label', 'html', ['First name', 'Country <span class="facultatif">(optional)</span>', 'Score out of 10', 'Month of your stay', 'Your review']],
+    ['#a-note option:first-child', 'html', 'Choose…'],
+    ['#a-mois', 'placeholder', 'e.g. March 2027'],
+    ['label[for="a-accord"]', 'html', 'I agree that my review may be published on this website with my first name.'],
+    ['#avis-envoi .btn-shine', 'html', 'Send my review'],
 
     // Accès
     ['#acces .sur-titre', 'html', 'Getting here'],

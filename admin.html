@@ -36,6 +36,7 @@
         <a href="#avenir">À venir</a>
         <a href="#bloquer">Bloquer des dates</a>
         <a href="#tarifs">Tarifs</a>
+        <a href="#avis">Avis <span class="a-pastille" id="nb-avis">0</span></a>
       </nav>
 
       <section id="demandes" aria-labelledby="t-demandes">
@@ -73,11 +74,17 @@
           <button class="a-btn" type="submit">Enregistrer les tarifs</button>
         </form>
       </section>
+
+      <section id="avis" aria-labelledby="t-avis">
+        <h2 id="t-avis">Avis des voyageurs</h2>
+        <p class="a-aide">Les avis envoyés depuis la page n'apparaissent sur le site qu'une fois publiés ici.</p>
+        <div id="liste-avis" class="a-liste"></div>
+      </section>
     </div>
   </main>
 
   <script src="data.js?v=5"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin.js?v=1"></script>
+  <script src="admin.js?v=2"></script>
 </body>
 </html>

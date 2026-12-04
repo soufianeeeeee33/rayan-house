@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-italic-variable.woff2" crossorigin>
   <link rel="preload" as="image" href="img/toit-coucher-soleil.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="styles.css?v=36">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -34,9 +34,9 @@
           <li><a href="#villa">La villa</a></li>
           <li><a href="#espaces">Les espaces</a></li>
           <li><a href="#activites">Activités</a></li>
-          <li><a href="#avis">Avis</a></li>
           <li><a href="#acces">Accès</a></li>
           <li><a href="#infos">Infos</a></li>
+          <li><a href="#avis">Avis</a></li>
         </ul>
       </nav>
       <button class="langue" id="langue" type="button" lang="en" aria-label="Switch to English">EN</button>
@@ -51,9 +51,9 @@
         <li><a href="#villa">La villa</a></li>
         <li><a href="#espaces">Les espaces</a></li>
         <li><a href="#activites">Activités</a></li>
-        <li><a href="#avis">Avis</a></li>
         <li><a href="#acces">Accès</a></li>
         <li><a href="#infos">Infos pratiques</a></li>
+        <li><a href="#avis">Avis</a></li>
       </ul>
     </nav>
     <a class="bouton" href="#reserver"><span class="btn-shine">Réserver la villa</span></a>
@@ -204,7 +204,6 @@
           <img src="img/salle-de-bains.jpg" width="957" height="1280" loading="lazy" decoding="async" alt="Salle de bains : double vasque en céramique et miroir en bois.">
         </figure>
       </div>
-      <p class="note">Photo de la cuisine : [À COMPLÉTER].</p>
     </section>
 
     <!-- ============ INCLUS ============ -->
@@ -249,38 +248,6 @@
         </li>
       </ul>
       <a class="lien-fleche" href="https://cliffsurfmorocco.com/services.php" target="_blank" rel="noopener">Toutes nos activités et services <span aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span></a>
-    </section>
-
-    <!-- ============ AVIS (recopiés tels quels depuis Booking.com) ============ -->
-    <section class="section avis" id="avis" aria-labelledby="avis-titre">
-      <p class="sur-titre">Avis</p>
-      <h2 id="avis-titre">Ils ont <em>séjourné ici</em></h2>
-      <p class="intro">Avis laissés par des voyageurs sur Booking.com, recopiés tels quels.</p>
-      <ul class="avis__liste">
-        <li class="avis__carte reveal">
-          <p class="avis__note"><strong>9,0</strong> / 10 · <span>Fabuleux</span></p>
-          <blockquote class="avis__texte" lang="fr">
-            <p><span class="avis__signe" aria-hidden="true">+</span> Vue sur océan, terrasse, déco boisée. Petit déjeuner exceptionnel, copieux, varié.</p>
-            <p><span class="avis__signe" aria-hidden="true">–</span> Manque d'insonorisation, portes bruyantes. Mais rien de dérangeant.</p>
-          </blockquote>
-          <p class="avis__auteur">Cathy · <span>France · octobre 2026</span></p>
-        </li>
-        <li class="avis__carte reveal">
-          <p class="avis__note"><strong>10</strong> / 10 · <span>Exceptionnel</span></p>
-          <blockquote class="avis__texte" lang="en">
-            <p>The interior is comfortable and spacious, clean and well equipped rooms.</p>
-          </blockquote>
-          <p class="avis__auteur">Ff · <span>Maroc · décembre 2025</span></p>
-        </li>
-        <li class="avis__carte reveal">
-          <p class="avis__note"><strong>10</strong> / 10 · <span>Exceptionnel</span></p>
-          <blockquote class="avis__texte" lang="en">
-            <p>All was good 😊</p>
-          </blockquote>
-          <p class="avis__auteur">Sana · <span>Maroc · décembre 2025</span></p>
-        </li>
-      </ul>
-      <p class="note">Source : Booking.com. Ces avis datent de l'époque où les chambres se réservaient une par une.</p>
     </section>
 
     <!-- ============ ACCÈS ============ -->
@@ -414,6 +381,95 @@
         </form>
       </div>
     </section>
+
+    <!-- ============ AVIS : avis des voyageurs + formulaire pour raconter son séjour ============ -->
+    <section class="section avis" id="avis" aria-labelledby="avis-titre">
+      <p class="sur-titre">Avis</p>
+      <h2 id="avis-titre">Ils ont <em>séjourné ici</em></h2>
+      <p class="intro">Ce que nos voyageurs ont écrit après leur séjour, recopié tel quel.</p>
+      <ul class="avis__liste" id="avis-liste">
+        <li class="avis__carte reveal">
+          <p class="avis__note"><strong>9,0</strong> / 10 · <span>Fabuleux</span></p>
+          <blockquote class="avis__texte" lang="fr">
+            <p><span class="avis__signe" aria-hidden="true">+</span> Vue sur océan, terrasse, déco boisée. Petit déjeuner exceptionnel, copieux, varié.</p>
+            <p><span class="avis__signe" aria-hidden="true">–</span> Manque d'insonorisation, portes bruyantes. Mais rien de dérangeant.</p>
+          </blockquote>
+          <p class="avis__auteur">Cathy · <span>France · octobre 2026</span></p>
+        </li>
+        <li class="avis__carte reveal">
+          <p class="avis__note"><strong>2</strong> / 10 · <span>Médiocre</span></p>
+          <p class="avis__sans">Pas de commentaire.</p>
+          <p class="avis__auteur">Raouia · <span>États-Unis · août 2026</span></p>
+        </li>
+        <li class="avis__carte avis__carte--long reveal">
+          <p class="avis__note"><strong>10</strong> / 10 · <span>Exceptionnel</span></p>
+          <p class="avis__points">Points forts : propreté, personnel et service, infrastructures et conditions de l'hébergement.</p>
+          <blockquote class="avis__texte" lang="es">
+            <p>Tuvimos muchos problemas para que nos recibieran. No había nadie. Y pidíamos entrar a partir de las 24h30’ 2 h. espera…: Recurrimos a un policía de la vecindad, quien, muy amable, llamó por teléfono y tras una larga espera, apareció el encargado. NO se les había comunicado nuestra llegada. Tiene que ser un error por parte de Hoteles España.com, dedujimos… Comprobaron que Sí teníamos nuestra reserva, pagada ya, para 3 noches. A partir de entonces todo fue muy Bien.</p>
+          </blockquote>
+          <p class="avis__auteur">Reyes · <span>Espagne · juillet 2026 · voyage en famille</span></p>
+        </li>
+        <li class="avis__carte reveal">
+          <p class="avis__note"><strong>10</strong> / 10 · <span>Exceptionnel</span></p>
+          <blockquote class="avis__texte" lang="en">
+            <p>The interior is comfortable and spacious, clean and well equipped rooms.</p>
+          </blockquote>
+          <p class="avis__auteur">Ff · <span>Maroc · décembre 2025</span></p>
+        </li>
+        <li class="avis__carte reveal">
+          <p class="avis__note"><strong>10</strong> / 10 · <span>Exceptionnel</span></p>
+          <blockquote class="avis__texte" lang="en">
+            <p>All was good 😊</p>
+          </blockquote>
+          <p class="avis__auteur">Sana · <span>Maroc · décembre 2025</span></p>
+        </li>
+      </ul>
+
+      <!-- Formulaire : le voyageur raconte son séjour. Publication après vérification par l'hôte. -->
+      <div class="avis-form__bloc">
+        <h3 id="avis-form-titre">Vous avez séjourné chez nous ? <em>Racontez-nous.</em></h3>
+        <p class="avis-form__intro">Votre avis sera publié sur cette page après vérification.</p>
+        <form class="avis-form" id="avis-form" novalidate aria-labelledby="avis-form-titre">
+          <div class="avis-form__grille">
+            <div class="avis-form__champ">
+              <label for="a-prenom">Prénom</label>
+              <input id="a-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
+            </div>
+            <div class="avis-form__champ">
+              <label for="a-pays">Pays <span class="facultatif">(facultatif)</span></label>
+              <input id="a-pays" name="pays" type="text" autocomplete="country-name" maxlength="60">
+            </div>
+            <div class="avis-form__champ">
+              <label for="a-note">Note sur 10</label>
+              <select id="a-note" name="note" required>
+                <option value="">Choisir…</option>
+                <option>10</option><option>9</option><option>8</option><option>7</option><option>6</option>
+                <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+              </select>
+            </div>
+            <div class="avis-form__champ">
+              <label for="a-mois">Mois du séjour</label>
+              <input id="a-mois" name="mois" type="text" placeholder="ex. mars 2027" maxlength="30" required>
+            </div>
+            <div class="avis-form__champ avis-form__champ--large">
+              <label for="a-texte">Votre avis</label>
+              <textarea id="a-texte" name="texte" rows="4" maxlength="1500" required></textarea>
+            </div>
+          </div>
+          <div class="avis-form__accord">
+            <input id="a-accord" name="accord" type="checkbox" required>
+            <label for="a-accord">J'accepte que mon avis soit publié sur ce site avec mon prénom.</label>
+          </div>
+          <div class="resa__piege" aria-hidden="true">
+            <label for="a-site">Site web</label>
+            <input id="a-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="avis-form__erreur" id="avis-erreur" role="alert" hidden></p>
+          <button class="bouton avis-form__envoi" type="submit" id="avis-envoi"><span class="btn-shine">Envoyer mon avis</span></button>
+          <p class="avis-form__statut" id="avis-statut" role="status"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <!-- ============ BOUTON FLOTTANT « RÉSERVER » ============ -->
@@ -436,7 +492,7 @@
   </footer>
 
   <script src="data.js?v=10" defer></script>
-  <script src="i18n.js?v=13" defer></script>
-  <script src="main.js?v=33" defer></script>
+  <script src="i18n.js?v=14" defer></script>
+  <script src="main.js?v=36" defer></script>
 </body>
 </html>

@@ -643,3 +643,41 @@ input[type="date"]::-webkit-datetime-edit { padding: 0; }
 .resa__total { border-color: var(--ligne); }
 .resa__statut { background: #EDE5D6; }
 .reserver .bouton, .cal__nav button { --btn-fond: #FFFFFF; --btn-ombre: rgba(29, 26, 22, .18); --btn-lumiere: rgba(255, 255, 255, .9); }
+
+/* Avis : cartes supplémentaires et formulaire « racontez-nous » */
+.avis__sans { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--gris); }
+.avis__points { font-size: .85rem; color: var(--gris); }
+.avis__carte--long .avis__texte { font-size: 1.12rem; }
+@media (min-width: 900px) {
+  .avis__liste { grid-template-columns: repeat(3, 1fr); }
+  .avis__carte--long { grid-column: span 2; }
+}
+.avis__carte--nouveau { border-color: var(--terra); }
+.avis-form__bloc { margin-top: 56px; background: var(--sable); border-radius: 28px; padding: 32px 22px; }
+.avis-form__bloc h3 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem); }
+.avis-form__intro { margin-top: 8px; color: var(--gris); }
+.avis-form { margin-top: 24px; }
+.avis-form__grille { display: grid; gap: 14px; }
+.avis-form__champ { min-width: 0; }
+.avis-form__champ label { display: block; margin-bottom: 6px; font-size: .7rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+.avis-form__champ .facultatif { text-transform: none; letter-spacing: 0; }
+.avis-form input[type="text"], .avis-form select, .avis-form textarea {
+  display: block; width: 100%; min-height: 50px; padding: 12px 14px;
+  font: 400 1rem var(--sans); color: var(--encre);
+  background: var(--blanc); border: 1px solid var(--ligne); border-radius: 12px;
+}
+.avis-form textarea { resize: vertical; min-height: 120px; }
+.avis-form input:focus, .avis-form select:focus, .avis-form textarea:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(181, 80, 43, .15); }
+.avis-form [aria-invalid="true"] { border-color: #8E1F1F; border-width: 2px; }
+.avis-form__accord { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin-top: 18px; font-size: .9rem; }
+.avis-form__accord input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--terra); }
+.avis-form__erreur { margin-top: 14px; color: #7A1616; font-weight: 600; font-size: .9rem; }
+.avis-form__envoi { margin-top: 22px; }
+.avis-form__statut { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--blanc); }
+.avis-form__statut:empty { display: none; }
+@media (min-width: 700px) {
+  .avis-form__bloc { padding: 48px 48px 40px; }
+  .avis-form__grille { grid-template-columns: repeat(2, 1fr); }
+  .avis-form__champ--large { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) { .avis-form__grille { grid-template-columns: 1fr 1fr 1fr 1fr; } }

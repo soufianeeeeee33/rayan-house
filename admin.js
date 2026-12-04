@@ -89,6 +89,7 @@
     dessinerAvenir(occupees);
     dessinerTarifs();
     remplirSelectChambres($('b-chambre'), null);
+    chargerAvis();
   }
 
   function remplirSelectChambres(select, choisie, arrivee, depart, ignorerId) {
@@ -239,6 +240,45 @@
     dire('Tarifs enregistrés. Ils s\'affichent sur le site au prochain chargement.', 'ok');
     charger();
   });
+
+  /* ---------- Avis des voyageurs ---------- */
+  var STATUTS_AVIS = { en_attente: 'En attente', publie: 'Publié', refuse: 'Refusé' };
+  async function chargerAvis() {
+    var res = await sb.from('avis').select('*').order('cree_le', { ascending: false });
+    var box = $('liste-avis');
+    box.innerHTML = '';
+    if (res.error) { box.appendChild(el('p', { classe: 'a-vide', texte: 'Avis indisponibles : ' + res.error.message })); return; }
+    var liste = res.data || [];
+    $('nb-avis').textContent = String(liste.filter(function (a) { return a.statut === 'en_attente'; }).length);
+    if (!liste.length) { box.appendChild(el('p', { classe: 'a-vide', texte: 'Aucun avis reçu pour le moment.' })); return; }
+    liste.forEach(function (a) {
+      var actions = el('div', { classe: 'a-demande__actions' });
+      if (a.statut !== 'publie') {
+        var pub = el('button', { classe: 'a-btn', type: 'button', texte: 'Publier' });
+        pub.addEventListener('click', function () { statutAvis(a.id, 'publie'); });
+        actions.appendChild(pub);
+      }
+      if (a.statut !== 'refuse') {
+        var ref = el('button', { classe: 'a-btn a-btn--clair', type: 'button', texte: a.statut === 'publie' ? 'Retirer du site' : 'Refuser' });
+        ref.addEventListener('click', function () { statutAvis(a.id, 'refuse'); });
+        actions.appendChild(ref);
+      }
+      box.appendChild(el('article', { classe: 'a-demande' }, [
+        el('div', { classe: 'a-demande__tete' }, [
+          el('h3', { texte: a.prenom + (a.pays ? ' · ' + a.pays : '') }),
+          el('p', { classe: 'a-demande__dates', texte: a.note + '/10 · ' + a.mois + ' · ' + STATUTS_AVIS[a.statut] })
+        ]),
+        el('p', { texte: a.texte }),
+        actions
+      ]));
+    });
+  }
+  async function statutAvis(id, statut) {
+    var res = await sb.from('avis').update({ statut: statut }).eq('id', id);
+    if (res.error) { dire('Erreur : ' + res.error.message, 'erreur'); return; }
+    dire(statut === 'publie' ? 'Avis publié : il apparaît maintenant sur le site.' : 'Avis retiré du site.', 'ok');
+    chargerAvis();
+  }
 
   verifierSession();
 })();

@@ -420,4 +420,102 @@
     window.open(lienWhatsApp(d), '_blank', 'noopener');
     statut.textContent = T('WhatsApp s\'ouvre avec votre demande. Il ne reste qu\'à l\'envoyer.', 'WhatsApp opens with your request. Just press send.');
   });
+
+  /* ==========================================================
+     Avis : le voyageur raconte son séjour.
+     Avec Supabase : enregistré « en attente », publié par l'hôte depuis admin.html.
+     Sans backend : envoyé à l'hôte par WhatsApp. Rien n'est publié automatiquement.
+     ========================================================== */
+  var avisForm = $('avis-form');
+  if (avisForm) {
+    var aPrenom = $('a-prenom'), aPays = $('a-pays'), aNote = $('a-note'), aMois = $('a-mois'), aTexte = $('a-texte'), aAccord = $('a-accord');
+    var aErreur = $('avis-erreur'), aStatut = $('avis-statut'), aBouton = $('avis-envoi'), aListe = $('avis-liste');
+
+    var aErr = function (msg, champ) {
+      aErreur.textContent = msg; aErreur.hidden = false;
+      if (champ) { champ.setAttribute('aria-invalid', 'true'); champ.focus(); }
+      return false;
+    };
+    avisForm.addEventListener('input', function (e) {
+      if (e.target.getAttribute('aria-invalid') === 'true') e.target.removeAttribute('aria-invalid');
+      aErreur.hidden = true;
+    });
+    var aValider = function () {
+      if (aPrenom.value.trim().length < 2) return aErr(T('Indiquez votre prénom.', 'Please enter your first name.'), aPrenom);
+      if (!aNote.value) return aErr(T('Choisissez une note sur 10.', 'Please choose a score out of 10.'), aNote);
+      if (aMois.value.trim().length < 3) return aErr(T('Indiquez le mois de votre séjour.', 'Please enter the month of your stay.'), aMois);
+      if (aTexte.value.trim().length < 10) return aErr(T('Écrivez quelques mots sur votre séjour.', 'Please write a few words about your stay.'), aTexte);
+      if (!aAccord.checked) return aErr(T('Cochez la case pour accepter la publication.', 'Please tick the box to accept publication.'), aAccord);
+      aErreur.hidden = true;
+      avisForm.querySelectorAll('[aria-invalid]').forEach(function (c) { c.removeAttribute('aria-invalid'); });
+      return true;
+    };
+    var aOccupe = function (oui) {
+      aBouton.disabled = oui;
+      (aBouton.querySelector('.btn-shine') || aBouton).textContent = oui ? T('Envoi…', 'Sending…') : T('Envoyer mon avis', 'Send my review');
+    };
+
+    avisForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      aStatut.textContent = '';
+      var piegeAvis = avisForm.querySelector('[name="site_web"]');
+      if (piegeAvis && piegeAvis.value) { aStatut.textContent = T('Merci pour votre avis.', 'Thank you for your review.'); return; }
+      if (!aValider()) return;
+      var v = {
+        prenom: aPrenom.value.trim(), pays: aPays.value.trim(), note: parseInt(aNote.value, 10),
+        mois: aMois.value.trim(), texte: aTexte.value.trim()
+      };
+      var merciAvis = T('Merci ' + v.prenom + ' ! Votre avis sera publié après vérification.', 'Thank you ' + v.prenom + '! Your review will be published once checked.');
+
+      /* 1. Supabase : avis enregistré en attente de vérification */
+      if (SB.url && SB.cleAnon) {
+        aOccupe(true);
+        quandBase(function () {
+          if (!base) { aErr(T('L\'envoi n\'a pas abouti. Réessayez dans un instant.', 'Sending failed. Please try again in a moment.')); aOccupe(false); return; }
+          base.rpc('creer_avis', { p_prenom: v.prenom, p_pays: v.pays || null, p_note: v.note, p_mois: v.mois, p_texte: v.texte })
+            .then(function (r) { if (r.error) throw r.error; aStatut.textContent = merciAvis; avisForm.reset(); })
+            .catch(function (err) {
+              var m = (err && err.message) || '';
+              if (m.indexOf('TROP_DE_AVIS') > -1) aErr(T('Nous avons déjà reçu votre avis. Merci !', 'We have already received your review. Thank you!'));
+              else aErr(T('L\'envoi n\'a pas abouti. Réessayez dans un instant.', 'Sending failed. Please try again in a moment.'));
+            })
+            .then(function () { aOccupe(false); });
+        });
+        return;
+      }
+
+      /* 2. Sans backend : l'avis part chez l'hôte par WhatsApp */
+      var texte = T('Mon avis sur Rayan House\n', 'My review of Rayan House\n') +
+        T('Prénom : ', 'First name: ') + v.prenom + (v.pays ? ' (' + v.pays + ')' : '') + '\n' +
+        T('Note : ', 'Score: ') + v.note + '/10\n' +
+        T('Séjour : ', 'Stay: ') + v.mois + '\n\n' + v.texte + '\n\n' +
+        T('J\'accepte que cet avis soit publié sur le site avec mon prénom.', 'I agree that this review may be published on the website with my first name.');
+      window.open('https://wa.me/' + ((DATA.envoi || {}).whatsapp || '212682094620') + '?text=' + encodeURIComponent(texte), '_blank', 'noopener');
+      aStatut.textContent = T('WhatsApp s\'ouvre avec votre avis : il ne reste qu\'à l\'envoyer. Merci !', 'WhatsApp opens with your review: just press send. Thank you!');
+    });
+
+    /* Avis publiés par l'hôte (Supabase) : ajoutés à la liste, texte inséré sans interprétation HTML */
+    var afficherAvis = function (liste) {
+      (liste || []).forEach(function (a) {
+        var li = document.createElement('li');
+        li.className = 'avis__carte avis__carte--nouveau';
+        var note = document.createElement('p'); note.className = 'avis__note';
+        var fort = document.createElement('strong'); fort.textContent = String(a.note);
+        note.appendChild(fort); note.appendChild(document.createTextNode(' / 10'));
+        var bq = document.createElement('blockquote'); bq.className = 'avis__texte';
+        var p = document.createElement('p'); p.textContent = a.texte; bq.appendChild(p);
+        var auteur = document.createElement('p'); auteur.className = 'avis__auteur';
+        auteur.textContent = a.prenom + ' · ';
+        var det = document.createElement('span'); det.textContent = (a.pays ? a.pays + ' · ' : '') + a.mois;
+        auteur.appendChild(det);
+        li.appendChild(note); li.appendChild(bq); li.appendChild(auteur);
+        aListe.insertBefore(li, aListe.firstChild);
+      });
+    };
+    if (SB.url && SB.cleAnon) {
+      quandBase(function () {
+        if (base) base.rpc('avis_publies').then(function (r) { if (!r.error && r.data) afficherAvis(r.data); });
+      });
+    }
+  }
 })();
