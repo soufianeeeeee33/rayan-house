@@ -167,7 +167,6 @@
     ['.resa-flottant span', 'html', 'Book'],
     ['.pied > p:nth-child(2)', 'html', 'Tamraght 80023, Morocco'],
     ['.pied > p:nth-child(3)', 'html', '<a href="tel:+212682094620">' + TEL_EN + '</a> · <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp' + NV + '</a>'],
-    ['.pied__complet', 'html', 'Social media: [À COMPLÉTER]'],
     ['.pied__bas', 'html', '© 2026 Rayan House · Tamraght, Morocco']
   ];
 
