@@ -316,6 +316,27 @@ body.menu-ouvert { overflow: hidden; }
 .carte__prix span { font-family: var(--sans); font-size: .85rem; color: var(--gris); }
 .carte--activite h3 { font-size: 1.4rem; }
 
+/* Avis */
+.avis__liste { display: grid; gap: 16px; margin-top: 40px; }
+.avis__carte {
+  display: flex; flex-direction: column; gap: 18px;
+  background: var(--blanc);
+  border: 1px solid var(--ligne);
+  border-radius: 22px;
+  padding: 28px;
+}
+.avis__note { font-size: .85rem; color: var(--gris); }
+.avis__note strong { font-family: var(--serif); font-size: 2.2rem; font-weight: 500; line-height: 1; color: var(--terra); }
+.avis__note span { font-weight: 500; color: var(--nuit); }
+.avis__texte { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--encre); }
+.avis__texte p + p { margin-top: 10px; }
+.avis__signe { font-family: var(--sans); font-style: normal; font-weight: 600; color: var(--terra); margin-right: 6px; }
+.avis__auteur { margin-top: auto; font-size: .88rem; font-weight: 500; color: var(--nuit); }
+.avis__auteur span { font-weight: 400; color: var(--gris); }
+@media (min-width: 900px) {
+  .avis__liste { grid-template-columns: 1.4fr 1fr 1fr; gap: 18px; }
+}
+
 /* Accès */
 .acces { display: grid; gap: 40px; }
 .acces__adresse { margin-top: 10px; font-family: var(--serif); font-size: 1.2rem; color: var(--gris); }
@@ -478,12 +499,6 @@ input[type="date"]::-webkit-datetime-edit { padding: 0; }
 @media (min-width: 768px) { .reserver { --cols: 8; --marge: 40px; --gouttiere: 24px; padding-block: 140px 160px; margin-top: 140px; } }
 @media (min-width: 1200px) { .reserver { --cols: 12; --marge: 56px; } }
 
-/* fond au dôme granuleux (images pré-rendues) */
-.a-grain { position: relative; overflow: clip; isolation: isolate; }
-.a-grain > :not(.rh-grain) { position: relative; z-index: 1; }
-.rh-grain { position: absolute; z-index: 0; inset: 0; pointer-events: none; background: no-repeat center / 100% 100%; }
-.rh-grain--reserver { background-image: url("img/grain-reserver-mobile.webp"); }
-@media (min-width: 768px) { .rh-grain--reserver { background-image: url("img/grain-reserver-ordi.webp"); } }
 
 .reserver .grid {
   display: grid;

@@ -17,10 +17,10 @@
   var EN = [
     ['.skip', 'html', 'Skip to content'],
     ['.nav', 'aria-label', 'Main navigation'],
-    ['.nav a', 'html', ['The villa', 'The spaces', 'Activities', 'Getting here', 'Info']],
+    ['.nav a', 'html', ['The villa', 'The spaces', 'Activities', 'Reviews', 'Getting here', 'Info']],
     ['.entete__cta .btn-shine', 'html', 'Book'],
     ['.menu nav', 'aria-label', 'Mobile menu'],
-    ['.menu__liste a', 'html', ['The villa', 'The spaces', 'Activities', 'Getting here', 'Practical info']],
+    ['.menu__liste a', 'html', ['The villa', 'The spaces', 'Activities', 'Reviews', 'Getting here', 'Practical info']],
     ['.menu > .bouton .btn-shine', 'html', 'Book the villa'],
 
     // Hero
@@ -28,8 +28,8 @@
     ['.hero__titre', 'html', 'Your villa in <em>Tamraght</em>'],
     ['.hero__phrase', 'html', 'Six bedrooms, a rooftop terrace with ocean views, homemade breakfast and housekeeping included. For families, groups, surf retreats and remote work.'],
     ['.hero__prix', 'html', '<strong>€210</strong> per night · 2,200 MAD, for the whole villa'],
-    ['.hero__photo img', 'alt', 'The rooftop terrace of Rayan House: wicker poufs, a small wooden table and a rug under the blue sky.'],
-    ['.hero__photo figcaption', 'html', 'The villa’s rooftop terrace'],
+    ['.hero__photo img', 'alt', 'The rooftop terrace at sunset, facing the ocean: mint tea and a tagine on the table.'],
+    ['.hero__photo figcaption', 'html', 'The rooftop terrace at sunset'],
     ['.pilule label', 'html', ['Check-in', 'Check-out', 'Guests']],
     ['.pilule__envoi', 'aria-label', 'Check availability and book'],
 
@@ -43,12 +43,12 @@
     ['#villa-titre', 'html', 'A spacious home to <em>gather</em>.'],
     ['.duo__texte p:not(.sur-titre)', 'html', 'A group getaway, a yoga and surf retreat or a productive workation: this expansive home offers plenty of space, comfort and privacy for everyone.'],
     ['.duo__texte .lien-fleche', 'html', 'See the spaces <span aria-hidden="true">→</span>'],
-    ['.duo__photo img', 'alt', 'The entrance of the villa, framed by terracotta potted plants.'],
+    ['.duo__photo img', 'alt', 'The entrance of the villa: wooden door and terracotta potted plants.'],
     ['.duo__photo figcaption', 'html', 'The entrance'],
     ['.trio__photo img', 'alt', [
-      'The living room: bench seating, a large plant, table and chairs under wicker lamps.',
+      'The living room: bench seating, a large wooden table, woven chairs and wicker lamps.',
       'The façade of the villa: a white building over several floors, wrought-iron balconies and palm trees by the entrance.',
-      'The rooftop terrace: red rug, embroidered cushions, poufs and plants in the sun.']],
+      'The rooftop terrace: red rug, embroidered cushions, a long table and plants in the sun.']],
     ['.trio__photo figcaption', 'html', ['The living room', 'The façade', 'The rooftop terrace']],
 
     // Une journée
@@ -61,9 +61,7 @@
       'About a 15-minute walk to Imourane beach. Devil’s Rock, the surf spot, is about 1.3 km away. Surf lessons available on request.',
       'Breathtaking panoramic sea views: the ideal spot for morning coffee at sunrise or drinks at sunset.']],
     ['.moment .lien-fleche', 'html', 'See the activities <span aria-hidden="true">→</span>'],
-    ['.moment__photo img', 'alt', ['Table set with painted ceramic bowls and plates.', 'The rooftop terrace with red embroidered cushions, poufs and plants.']],
-    ['.photo-a-fournir', 'aria-label', 'Photo to come: Imourane beach'],
-    ['.photo-a-fournir span', 'html', 'Photo to come:<br>Imourane beach'],
+    ['.moment__photo img', 'alt', ['Table set with painted ceramic bowls and plates.', 'A glass of tea and a tagine on the rooftop, facing the sea at sunset.', 'The rooftop terrace: poufs, a Berber rug, a small wooden table and plants.']],
 
     // Les espaces
     ['#espaces > .sur-titre', 'html', 'The spaces'],
@@ -78,12 +76,12 @@
       'A tranquil, greenery-filled interior patio.',
       'Large, with modern appliances and generous prep space.']],
     ['.mosaique__photo img', 'alt', [
-      'Bedroom with a large bed and embroidered cushions.',
-      'Bedroom with two single beds and a wooden headboard.',
-      'Bed under a headboard of colourful wooden planks.',
-      'Light wood storage corner in a bedroom.',
+      'Bedroom with a large bed, a wooden headboard and embroidered cushions.',
+      'Bedroom with two single beds and a log headboard.',
+      'Bedroom with a headboard of colourful wooden planks.',
+      'The courtyard: terracotta potted plants in front of a stone wall.',
       'Bathroom: double ceramic washbasin and wooden mirror.']],
-    ['#espaces .note', 'html', 'Photos of the courtyard, the kitchen and the rooftop view: [À COMPLÉTER].'],
+    ['#espaces .note', 'html', 'Photo of the kitchen: [À COMPLÉTER].'],
 
     // Inclus
     ['#inclus > .sur-titre', 'html', 'In the price'],
@@ -109,6 +107,14 @@
       'Quad biking, scenic hiking and desert sandboarding.',
       'Paradise Valley, the Mini Sahara, Essaouira, Marrakech and the surrounding coastal gems, with a guide.']],
     ['#activites > .lien-fleche', 'html', 'All our activities and services <span aria-hidden="true">→</span>' + NV],
+
+    // Avis (les citations restent dans leur langue d'origine)
+    ['#avis > .sur-titre', 'html', 'Reviews'],
+    ['#avis-titre', 'html', 'They <em>stayed here</em>'],
+    ['#avis .intro', 'html', 'Reviews left by guests on Booking.com, copied as written.'],
+    ['.avis__note', 'html', ['<strong>9.0</strong> / 10 · <span>Fabulous</span>', '<strong>10</strong> / 10 · <span>Exceptional</span>', '<strong>10</strong> / 10 · <span>Exceptional</span>']],
+    ['.avis__auteur', 'html', ['Cathy · <span>France · October 2026</span>', 'Ff · <span>Morocco · December 2025</span>', 'Sana · <span>Morocco · December 2025</span>']],
+    ['#avis .note', 'html', 'Source: Booking.com. These reviews date from when the rooms were booked individually.'],
 
     // Accès
     ['#acces .sur-titre', 'html', 'Getting here'],
@@ -162,7 +168,7 @@
     ['.resa-flottant span', 'html', 'Book'],
     ['.pied > p:nth-child(2)', 'html', 'Tamraght 80023, Morocco'],
     ['.pied > p:nth-child(3)', 'html', '<a href="tel:+212682094620">' + TEL_EN + '</a> · <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp' + NV + '</a>'],
-    ['.pied__complet', 'html', 'Email: [À COMPLÉTER] · Social media: [À COMPLÉTER]'],
+    ['.pied__complet', 'html', 'Social media: [À COMPLÉTER]'],
     ['.pied__bas', 'html', '© 2026 Rayan House · Tamraght, Morocco']
   ];
 
