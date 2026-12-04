@@ -494,3 +494,20 @@ html:not(.js) .resa-flottant { opacity: 1; visibility: visible; translate: 0 0; 
 @media (prefers-reduced-motion: reduce) {
   .btn-shine { background: none; -webkit-text-fill-color: currentColor; }
 }
+
+/* ---------- Correctif Safari iPhone : champs de date ----------
+   iOS donne aux <input type="date"> une largeur minimale propre et centre la valeur :
+   le champ débordait du bloc de réservation. */
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+input[type="date"]::-webkit-datetime-edit { padding: 0; }
+.resa__champ, .pilule__champ { min-width: 0; }
+/* champ vide sur iPhone : garder la même hauteur que les autres champs */
+.resa input[type="date"] { min-height: 50px; line-height: 1.4; }
+.pilule__champ input[type="date"] { min-height: 28px; }
