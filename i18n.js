@@ -28,8 +28,8 @@
     ['.hero__titre', 'html', 'Your villa in <em>Tamraght</em>'],
     ['.hero__phrase', 'html', 'Six bedrooms, a rooftop terrace with ocean views, homemade breakfast and housekeeping included. For families, groups, surf retreats and remote work.'],
     ['.hero__prix', 'html', '<strong>€210</strong> per night · 2,200 MAD, for the whole villa'],
-    ['.hero__photo img', 'alt', 'The rooftop terrace at sunset, facing the ocean: mint tea and a tagine on the table.'],
-    ['.hero__photo figcaption', 'html', 'The rooftop terrace at sunset'],
+    ['.hero__photo img', 'alt', 'The rooftop terrace in daylight: a large plant, red rug, embroidered cushions and a set table.'],
+    ['.hero__photo figcaption', 'html', 'The villa’s rooftop terrace'],
     ['.pilule label', 'html', ['Check-in', 'Check-out', 'Guests']],
     ['.pilule__envoi', 'aria-label', 'Check availability and book'],
 
@@ -43,13 +43,10 @@
     ['#villa-titre', 'html', 'A spacious home to <em>gather</em>.'],
     ['.duo__texte p:not(.sur-titre)', 'html', 'A group getaway, a yoga and surf retreat or a productive workation: this expansive home offers plenty of space, comfort and privacy for everyone.'],
     ['.duo__texte .lien-fleche', 'html', 'See the spaces <span aria-hidden="true">→</span>'],
-    ['.duo__photo img', 'alt', 'The entrance of the villa: wooden door and terracotta potted plants.'],
-    ['.duo__photo figcaption', 'html', 'The entrance'],
-    ['.trio__photo img', 'alt', [
-      'The living room: bench seating, a large wooden table, woven chairs and wicker lamps.',
-      'The façade of the villa: a white building over several floors, wrought-iron balconies and palm trees by the entrance.',
-      'The rooftop terrace: red rug, embroidered cushions, a long table and plants in the sun.']],
-    ['.trio__photo figcaption', 'html', ['The living room', 'The façade', 'The rooftop terrace']],
+    ['.duo__photo img', 'alt', 'The façade of the villa: a white building, wrought-iron balconies and palm trees by the entrance.'],
+    ['.duo__photo figcaption', 'html', 'The façade'],
+    ['.trio__photo img', 'alt', ['The living and dining room: a large wooden table, woven chairs and bench seating.','The staircase with wooden steps and a wrought-iron railing, lit by a wall lamp.','Lounge corner on the rooftop terrace: woven poufs, a low table and a stone wall.']],
+    ['.trio__photo figcaption', 'html', ['The living room','The staircase','The rooftop terrace']],
 
     // Une journée
     ['#journee > .sur-titre', 'html', 'A day here'],
@@ -61,7 +58,7 @@
       'About a 15-minute walk to Imourane beach. Devil’s Rock, the surf spot, is about 1.3 km away. Surf lessons available on request.',
       'Breathtaking panoramic sea views: the ideal spot for morning coffee at sunrise or drinks at sunset.']],
     ['.moment .lien-fleche', 'html', 'See the activities <span aria-hidden="true">→</span>'],
-    ['.moment__photo img', 'alt', ['Table set with painted ceramic bowls and plates.', 'A glass of tea and a tagine on the rooftop, facing the sea at sunset.', 'The rooftop terrace: poufs, a Berber rug, a small wooden table and plants.']],
+    ['.moment__photo img', 'alt', ['Table set for breakfast: ceramic bowls and plates.','Tea and a tagine on the rooftop, facing the sea at sunset.','The rooftop terrace: a long table, red cushions and potted plants.']],
 
     // Les espaces
     ['#espaces > .sur-titre', 'html', 'The spaces'],
@@ -75,12 +72,7 @@
       'A large living area for group dining, relaxing and remote working.',
       'A tranquil, greenery-filled interior patio.',
       'Large, with modern appliances and generous prep space.']],
-    ['.mosaique__photo img', 'alt', [
-      'Bedroom with a large bed, a wooden headboard and embroidered cushions.',
-      'Bedroom with two single beds and a log headboard.',
-      'Bedroom with a headboard of colourful wooden planks.',
-      'The courtyard: terracotta potted plants in front of a stone wall.',
-      'Bathroom: double ceramic washbasin and wooden mirror.']],
+    ['.mosaique__photo img', 'alt', ['Bedroom with two beds, a wooden headboard and pendant lamps.','Bedroom with two single beds, a log headboard and wicker decor.','Bright bedroom with a bed and a French window.','The courtyard: a bench, a rug and plants in front of a pebble wall.','Bathroom: ceramic washbasin and glass shower.']],
 
     // Inclus
     ['#inclus > .sur-titre', 'html', 'In the price'],
