@@ -68,146 +68,260 @@
   }
 
   /* ==========================================================
-     Réservation
+     Réservation (version précédente : calendrier des disponibilités)
+     La villa se loue en entier : une nuit prise = villa indisponible.
      ========================================================== */
   var form = $('resa');
-  if (!form) return;
-  var inArrivee = $('b-arrivee'), inDepart = $('b-depart'), inPers = $('b-personnes');
-  var inNom = $('b-nom'), inTel = $('b-tel'), inMail = $('b-email'), inMsg = $('b-message'), inAccord = $('b-accord');
-  var boxErreur = $('resa-erreur'), boxTotal = $('resa-total'), statut = $('resa-statut'), bouton = $('resa-envoi');
+  var cal = $('calendrier');
+  if (!form || !cal) return;
+  var inArrivee = $('f-arrivee'), inDepart = $('f-depart'), inPers = $('f-personnes'), inHeure = $('f-heure');
+  var inNom = $('f-nom'), inTel = $('f-tel'), inMail = $('f-email'), inMsg = $('f-message'), inAccord = $('f-accord');
+  var resume = $('resume-dates'), totalBox = $('resa-total'), statut = $('resa-statut'), bouton = $('resa-envoi');
   var pArrivee = $('p-arrivee'), pDepart = $('p-depart'), pPers = $('p-personnes'), pilule = $('pilule');
 
-  /* Dates */
+  /* ---------- Dates ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
-  function plusJours(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); }
-  function nuits(a, b) { return Math.round((parse(b) - parse(a)) / 86400000); }
-  function dateLongue(s) {
-    return new Intl.DateTimeFormat(EN() ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(parse(s));
-  }
-  function nombre(n) { return new Intl.NumberFormat(EN() ? 'en-GB' : 'fr-FR').format(n); }
-  var aujourdhui = iso(new Date());
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function nightsBetween(a, b) { return Math.round((b - a) / 86400000); }
+  var FMT = {
+    fr: { long: new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+          mois: new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }), nb: new Intl.NumberFormat('fr-FR') },
+    en: { long: new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+          mois: new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }), nb: new Intl.NumberFormat('en-GB') }
+  };
+  function L() { return EN() ? 'en' : 'fr'; }
+  function dateLongue(d) { return FMT[L()].long.format(d); }
+  function nombre(n) { return FMT[L()].nb.format(n); }
+  var JOURS_FR = [['L', 'lundi'], ['M', 'mardi'], ['M', 'mercredi'], ['J', 'jeudi'], ['V', 'vendredi'], ['S', 'samedi'], ['D', 'dimanche']];
+  var JOURS_EN = [['M', 'Monday'], ['T', 'Tuesday'], ['W', 'Wednesday'], ['T', 'Thursday'], ['F', 'Friday'], ['S', 'Saturday'], ['S', 'Sunday']];
 
-  /* Dates minimales : pas de date passée, départ au moins le lendemain de l'arrivée */
-  function bornes(arr, dep) {
-    arr.min = aujourdhui;
-    dep.min = arr.value ? plusJours(arr.value, 1) : plusJours(aujourdhui, 1);
-    if (arr.value && dep.value && dep.value <= arr.value) dep.value = plusJours(arr.value, 1);
+  /* ---------- Nuits déjà prises (villa entière) ---------- */
+  var pris = {};
+  function construirePris(liste) {
+    pris = {};
+    (liste || []).forEach(function (r) {
+      var du = r.du || r.arrivee, au = r.au || r.depart;
+      if (!du || !au) return;
+      for (var d = parse(du); d < parse(au); d = addDays(d, 1)) pris[iso(d)] = true;
+    });
   }
-  [[pArrivee, pDepart], [inArrivee, inDepart]].forEach(function (paire) {
-    if (!paire[0] || !paire[1]) return;
-    bornes(paire[0], paire[1]);
-    paire[0].addEventListener('change', function () { bornes(paire[0], paire[1]); if (paire[0] === inArrivee) majTotal(); });
-    paire[1].addEventListener('change', function () { if (paire[1] === inDepart) majTotal(); });
-  });
-  inPers.addEventListener('input', majTotal);
+  construirePris(DATA.reservations);
+  function nuitPrise(s) { return !!pris[s]; }
+  function plageLibre(a, b) { for (var d = new Date(a); d < b; d = addDays(d, 1)) if (nuitPrise(iso(d))) return false; return true; }
 
-  /* Nuits déjà prises (villa entière) : data.js, puis la base si Supabase est branché */
-  var prises = [];
-  function chargerPrises(liste) {
-    prises = (liste || []).map(function (r) { return { du: r.du || r.arrivee, au: r.au || r.depart }; });
-    majTotal();
-  }
-  chargerPrises(DATA.reservations);
-  function chevauche(a, b) {
-    return prises.some(function (p) { return a < p.au && p.du < b; });
-  }
-
-  /* Client Supabase (chargé seulement s'il est configuré) */
+  /* ---------- Supabase (chargé seulement s'il est configuré) ---------- */
   var SB = DATA.supabase || {};
   var base = null, enAttente = [];
   function quandBase(fn) { if (base || !(SB.url && SB.cleAnon)) fn(); else enAttente.push(fn); }
+  function chargerBase() {
+    if (!base) return;
+    base.rpc('nuits_prises').then(function (r) { if (!r.error && r.data) { construirePris(r.data); render(false); } });
+    base.from('chambres').select('prix').eq('id', 1).maybeSingle().then(function (r) {
+      if (!r.error && r.data && r.data.prix !== null) { PRIX_MAD = Number(r.data.prix); majTotal(); }
+    });
+  }
   if (SB.url && SB.cleAnon) {
     var initBase = function () {
       if (window.supabase && window.supabase.createClient) base = window.supabase.createClient(SB.url, SB.cleAnon);
       enAttente.splice(0).forEach(function (fn) { fn(); });
-      if (base) {
-        base.rpc('nuits_prises').then(function (r) { if (!r.error && r.data) chargerPrises(r.data); });
-        // prix de la villa modifiable depuis l'espace hôte (admin.html > Tarifs)
-        base.from('chambres').select('prix').eq('id', 1).maybeSingle().then(function (r) {
-          if (!r.error && r.data && r.data.prix !== null) { PRIX_MAD = Number(r.data.prix); majTotal(); }
-        });
-      }
+      chargerBase();
     };
     if (window.supabase && window.supabase.createClient) initBase();
     else {
-      var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-      s.onload = initBase; s.onerror = initBase;
-      document.head.appendChild(s);
+      var sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      sc.onload = initBase; sc.onerror = initBase;
+      document.head.appendChild(sc);
     }
   }
 
-  /* Prix estimé */
-  function majTotal() {
-    var a = inArrivee.value, b = inDepart.value;
-    if (!a || !b || b <= a) { boxTotal.innerHTML = ''; return; }
-    var n = nuits(a, b);
-    var pers = Math.max(1, parseInt(inPers.value, 10) || 1);
-    var lignes = '<dt>' + n + ' × ' + nombre(PRIX_MAD) + ' MAD</dt><dd>' + nombre(n * PRIX_MAD) + ' MAD</dd>' +
-      '<dt>' + T('Soit environ', 'About') + '</dt><dd>' + (EN() ? '€' + nombre(n * PRIX_EUR) : nombre(n * PRIX_EUR) + ' €') + '</dd>' +
-      '<dt>' + T('Taxe de séjour, en plus', 'Tourist tax, extra') + '</dt><dd>' +
-      T('env. 1,01 à 1,02 € / pers. / nuit', 'approx. €1.01–1.02 / person / night') + '</dd>';
-    var dispo = chevauche(a, b)
-      ? '<p class="resa__indispo">' + T('Ces dates sont déjà réservées. Choisissez d\'autres dates.', 'These dates are already booked. Please choose other dates.') + '</p>'
-      : '';
-    boxTotal.innerHTML = '<dl>' + lignes + '</dl>' + dispo +
-      '<p class="resa__resume">' + T('Du ', 'From ') + dateLongue(a) + T(' au ', ' to ') + dateLongue(b) + ' · ' +
-      n + (n > 1 ? T(' nuits', ' nights') : T(' nuit', ' night')) + ' · ' + pers + ' ' + (pers > 1 ? T('personnes', 'guests') : T('personne', 'guest')) + '</p>';
-  }
-  document.addEventListener('rh:langue', function () { majTotal(); boxErreur.hidden = true; });
+  /* ---------- Calendrier ---------- */
+  var today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  var premierMois = new Date(today.getFullYear(), today.getMonth(), 1);
+  var dernierMois = new Date(today.getFullYear(), today.getMonth() + 18, 1);
+  var vue = new Date(premierMois);
+  var debut = null, fin = null;
+  var focusDate = new Date(today);
+  var mq = window.matchMedia('(min-width: 768px)');
 
-  /* Barre rapide du hero : préremplit le formulaire et descend jusqu'à lui */
+  function etat(d) {
+    var s = iso(d);
+    var passe = d < today;
+    var prise = nuitPrise(s);
+    var possible;
+    if (passe) possible = false;
+    else if (debut && !fin && d > debut) possible = plageLibre(debut, d); // choix du départ
+    else possible = !prise;                                              // choix de l'arrivée
+    return { passe: passe, prise: prise, possible: possible };
+  }
+
+  function render(garderFocus) {
+    var n = mq.matches ? 2 : 1;
+    var html = '<div class="cal__nav">' +
+      '<button type="button" data-nav="-1"' + (vue <= premierMois ? ' disabled' : '') + '>' + T('Mois précédent', 'Previous month') + '</button>' +
+      '<button type="button" data-nav="1"' + (vue >= dernierMois ? ' disabled' : '') + '>' + T('Mois suivant', 'Next month') + '</button>' +
+      '</div><div class="cal__mois-wrap">';
+    for (var m = 0; m < 2; m++) {
+      var mois = new Date(vue.getFullYear(), vue.getMonth() + m, 1);
+      var idTitre = 'cal-mois-' + m;
+      html += '<div class="cal__mois"' + (m >= n ? ' aria-hidden="true"' : '') + '>' +
+        '<p class="cal__nom" id="' + idTitre + '">' + FMT[L()].mois.format(mois) + '</p>' +
+        '<table role="grid" aria-labelledby="' + idTitre + '"><thead><tr>';
+      (EN() ? JOURS_EN : JOURS_FR).forEach(function (j) { html += '<th scope="col"><abbr title="' + j[1] + '">' + j[0] + '</abbr></th>'; });
+      html += '</tr></thead><tbody><tr>';
+      var decal = (mois.getDay() + 6) % 7; // lundi = 0
+      for (var i = 0; i < decal; i++) html += '<td></td>';
+      var nbJours = new Date(mois.getFullYear(), mois.getMonth() + 1, 0).getDate();
+      for (var j = 1; j <= nbJours; j++) {
+        var d = new Date(mois.getFullYear(), mois.getMonth(), j);
+        var s = iso(d), e = etat(d);
+        var cls = ['cal__jour'], info = '';
+        if (e.prise && !e.passe) { cls.push('is-pris'); info = T(', complet', ', fully booked'); }
+        if (iso(today) === s) cls.push('is-aujourdhui');
+        if (debut && s === iso(debut)) { cls.push('is-debut'); info += T(', arrivée', ', check-in'); }
+        if (fin && s === iso(fin)) { cls.push('is-fin'); info += T(', départ', ', check-out'); }
+        if (debut && fin && d > debut && d < fin) cls.push('is-dedans');
+        var focusable = m < n && s === iso(focusDate);
+        html += '<td><button type="button" class="' + cls.join(' ') + '" data-date="' + s + '"' +
+          ' tabindex="' + (focusable ? '0' : '-1') + '"' +
+          (e.possible ? '' : ' aria-disabled="true"') +
+          ((debut && s === iso(debut)) || (fin && s === iso(fin)) ? ' aria-pressed="true"' : '') +
+          ' aria-label="' + dateLongue(d) + info + (e.possible ? '' : T(', indisponible', ', unavailable')) + '">' + j + '</button></td>';
+        if ((decal + j) % 7 === 0 && j < nbJours) html += '</tr><tr>';
+      }
+      html += '</tr></tbody></table></div>';
+    }
+    cal.innerHTML = html + '</div>';
+    if (garderFocus) { var b = cal.querySelector('[data-date="' + iso(focusDate) + '"]'); if (b) b.focus(); }
+  }
+
+  function moisVisibles() { return mq.matches ? 2 : 1; }
+  function allerA(d) {
+    if (d < today) d = new Date(today);
+    focusDate = d;
+    var fenetreFin = new Date(vue.getFullYear(), vue.getMonth() + moisVisibles(), 1);
+    if (d < vue || d >= fenetreFin) {
+      var cible = d >= vue ? new Date(d.getFullYear(), d.getMonth() - moisVisibles() + 1, 1) : new Date(d.getFullYear(), d.getMonth(), 1);
+      vue = cible < premierMois ? new Date(premierMois) : cible;
+    }
+    render(true);
+  }
+  function choisir(d) {
+    if (!debut || fin) { debut = d; fin = null; }
+    else if (d <= debut) { debut = d; }
+    else { fin = d; }
+    focusDate = d;
+    majChamps();
+    render(true);
+  }
+  function majChamps() {
+    inArrivee.value = debut ? iso(debut) : '';
+    inDepart.value = fin ? iso(fin) : '';
+    if (!debut) resume.textContent = T('Aucune date choisie.', 'No dates selected.');
+    else if (!fin) resume.textContent = T('Arrivée le ', 'Check-in on ') + dateLongue(debut) + T('. Choisissez maintenant le jour de départ.', '. Now choose your check-out day.');
+    else {
+      var n = nightsBetween(debut, fin);
+      resume.textContent = T('Du ', 'From ') + dateLongue(debut) + T(' au ', ' to ') + dateLongue(fin) + ', ' + n + (n > 1 ? T(' nuits.', ' nights.') : T(' nuit.', ' night.'));
+      $('err-dates').hidden = true;
+    }
+    majTotal();
+  }
+  function majTotal() {
+    if (!debut || !fin) { totalBox.innerHTML = ''; return; }
+    var n = nightsBetween(debut, fin);
+    var euros = EN() ? '€' + nombre(n * PRIX_EUR) : nombre(n * PRIX_EUR) + ' €';
+    totalBox.innerHTML = '<dl>' +
+      '<dt>' + n + ' × ' + nombre(PRIX_MAD) + ' MAD' + T(' (villa entière)', ' (whole villa)') + '</dt><dd>' + nombre(n * PRIX_MAD) + ' MAD</dd>' +
+      '<dt>' + T('Soit environ', 'About') + '</dt><dd>' + euros + '</dd>' +
+      '<dt>' + T('Taxe de séjour, en plus', 'Tourist tax, extra') + '</dt><dd>' + T('env. 1,01 à 1,02 € / pers. / nuit', 'approx. €1.01–1.02 / person / night') + '</dd>' +
+      '</dl>';
+  }
+
+  cal.addEventListener('click', function (e) {
+    var nav = e.target.closest('[data-nav]');
+    if (nav) {
+      vue = new Date(vue.getFullYear(), vue.getMonth() + (+nav.getAttribute('data-nav')), 1);
+      if (vue < premierMois) vue = new Date(premierMois);
+      focusDate = new Date(Math.max(vue, today));
+      render(false);
+      return;
+    }
+    var b = e.target.closest('.cal__jour');
+    if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    choisir(parse(b.getAttribute('data-date')));
+  });
+  cal.addEventListener('keydown', function (e) {
+    var b = e.target.closest('.cal__jour');
+    if (!b) return;
+    var d = parse(b.getAttribute('data-date'));
+    var pas = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    if (pas[e.key] !== undefined) { e.preventDefault(); allerA(addDays(d, pas[e.key])); }
+    else if (e.key === 'Home') { e.preventDefault(); allerA(addDays(d, -((d.getDay() + 6) % 7))); }
+    else if (e.key === 'End') { e.preventDefault(); allerA(addDays(d, 6 - ((d.getDay() + 6) % 7))); }
+    else if (e.key === 'PageUp') { e.preventDefault(); allerA(new Date(d.getFullYear(), d.getMonth() - 1, d.getDate())); }
+    else if (e.key === 'PageDown') { e.preventDefault(); allerA(new Date(d.getFullYear(), d.getMonth() + 1, d.getDate())); }
+  });
+  if (mq.addEventListener) mq.addEventListener('change', function () { render(false); });
+  render(false);
+  document.addEventListener('rh:langue', function () { render(false); majChamps(); });
+
+  /* ---------- Barre rapide du hero : remplit le calendrier et descend jusqu'à lui ---------- */
+  var auj = iso(today);
+  if (pArrivee && pDepart) {
+    pArrivee.min = auj;
+    pArrivee.addEventListener('change', function () {
+      if (pArrivee.value) { var lendemain = iso(addDays(parse(pArrivee.value), 1)); pDepart.min = lendemain; if (pDepart.value && pDepart.value <= pArrivee.value) pDepart.value = lendemain; }
+    });
+    pDepart.min = iso(addDays(today, 1));
+  }
   if (pilule) {
     pilule.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (pArrivee.value) inArrivee.value = pArrivee.value;
-      if (pDepart.value) inDepart.value = pDepart.value;
+      var a = pArrivee.value, b = pDepart.value;
+      if (a && a >= auj && !nuitPrise(a)) {
+        debut = parse(a); fin = null;
+        if (b && b > a && plageLibre(parse(a), parse(b))) fin = parse(b);
+        focusDate = new Date(debut);
+        vue = new Date(debut.getFullYear(), debut.getMonth(), 1);
+      }
       if (pPers.value) inPers.value = pPers.value;
-      bornes(inArrivee, inDepart);
-      majTotal();
-      sectionResa.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
-      setTimeout(function () { (inArrivee.value && inDepart.value ? inNom : inArrivee).focus({ preventScroll: true }); }, calme ? 0 : 600);
+      majChamps(); render(false);
+      $('reserver').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
+      setTimeout(function () {
+        var cible = debut && fin ? inNom : cal.querySelector('[tabindex="0"]');
+        if (cible) cible.focus({ preventScroll: true });
+      }, calme ? 0 : 600);
     });
   }
 
-  /* Validation */
-  function erreur(msg, champ) {
-    boxErreur.textContent = msg;
-    boxErreur.hidden = false;
-    if (champ) { champ.setAttribute('aria-invalid', 'true'); champ.focus(); }
-    return false;
+  /* ---------- Validation et envoi ---------- */
+  function marquer(champ, idErreur, ok) {
+    var err = $(idErreur);
+    if (champ) {
+      champ.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (ok) champ.removeAttribute('aria-describedby'); else champ.setAttribute('aria-describedby', idErreur);
+    }
+    err.hidden = ok;
+    return ok;
   }
-  form.addEventListener('input', function (e) {
-    if (e.target.getAttribute('aria-invalid') === 'true') e.target.removeAttribute('aria-invalid');
-    boxErreur.hidden = true;
+  [['f-nom', 'err-nom'], ['f-tel', 'err-tel'], ['f-email', 'err-email'], ['f-personnes', 'err-personnes']].forEach(function (p) {
+    $(p[0]).addEventListener('input', function () {
+      if (this.getAttribute('aria-invalid') === 'true') { this.setAttribute('aria-invalid', 'false'); $(p[1]).hidden = true; }
+    });
   });
-  function valider() {
-    var a = inArrivee.value, b = inDepart.value;
-    if (!a) return erreur(T('Choisissez une date d\'arrivée.', 'Please choose a check-in date.'), inArrivee);
-    if (!b || b <= a) return erreur(T('Choisissez une date de départ après l\'arrivée.', 'Please choose a check-out date after check-in.'), inDepart);
-    if (a < aujourdhui) return erreur(T('La date d\'arrivée est déjà passée.', 'The check-in date is in the past.'), inArrivee);
-    if (chevauche(a, b)) return erreur(T('Ces dates sont déjà réservées. Choisissez d\'autres dates.', 'These dates are already booked. Please choose other dates.'), inArrivee);
-    if (!(parseInt(inPers.value, 10) >= 1)) return erreur(T('Indiquez le nombre de personnes.', 'Please enter the number of guests.'), inPers);
-    if (inNom.value.trim().length < 2) return erreur(T('Indiquez votre nom.', 'Please enter your name.'), inNom);
-    if (inTel.value.replace(/\D/g, '').length < 6) return erreur(T('Indiquez un numéro pour vous joindre.', 'Please enter a number where we can reach you.'), inTel);
-    if (inMail.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inMail.value.trim())) return erreur(T('Cette adresse e-mail semble incomplète.', 'This email address looks incomplete.'), inMail);
-    if (!inAccord.checked) return erreur(T('Cochez la case pour continuer.', 'Please tick the box to continue.'), inAccord);
-    boxErreur.hidden = true;
-    return true;
-  }
 
   function texteWhatsApp(d) {
-    var n = nuits(d.arrivee, d.depart);
+    var a = parse(d.arrivee), b = parse(d.depart), n = d.nuits;
     if (EN()) return 'Hello, I would like to book Rayan House (whole villa).\n' +
-      'Check-in: ' + dateLongue(d.arrivee) + '\nCheck-out: ' + dateLongue(d.depart) + ' (' + n + ' night' + (n > 1 ? 's' : '') + ')\n' +
+      'Check-in: ' + dateLongue(a) + '\nCheck-out: ' + dateLongue(b) + ' (' + n + ' night' + (n > 1 ? 's' : '') + ')\n' +
       'Guests: ' + d.personnes + '\nName: ' + d.nom + '\nPhone: ' + d.telephone +
-      (d.email ? '\nEmail: ' + d.email : '') + (d.message ? '\n\n' + d.message : '');
+      (d.email ? '\nEmail: ' + d.email : '') + (d.heure ? '\nExpected arrival: ' + d.heure : '') + (d.message ? '\n\n' + d.message : '');
     return 'Bonjour, je souhaite réserver Rayan House (villa entière).\n' +
-      'Arrivée : ' + dateLongue(d.arrivee) + '\nDépart : ' + dateLongue(d.depart) + ' (' + n + ' nuit' + (n > 1 ? 's' : '') + ')\n' +
+      'Arrivée : ' + dateLongue(a) + '\nDépart : ' + dateLongue(b) + ' (' + n + ' nuit' + (n > 1 ? 's' : '') + ')\n' +
       'Personnes : ' + d.personnes + '\nNom : ' + d.nom + '\nTéléphone : ' + d.telephone +
-      (d.email ? '\nE-mail : ' + d.email : '') + (d.message ? '\n\n' + d.message : '');
+      (d.email ? '\nE-mail : ' + d.email : '') + (d.heure ? '\nArrivée prévue : ' + d.heure : '') + (d.message ? '\n\n' + d.message : '');
   }
   function lienWhatsApp(d) {
     return 'https://wa.me/' + ((DATA.envoi || {}).whatsapp || '212682094620') + '?text=' + encodeURIComponent(texteWhatsApp(d));
@@ -216,6 +330,7 @@
     bouton.disabled = oui;
     (bouton.querySelector('.btn-shine') || bouton).textContent = oui ? T('Envoi…', 'Sending…') : T('Envoyer ma demande', 'Send my request');
   }
+  function apresSucces() { form.reset(); inPers.value = 2; debut = fin = null; majChamps(); render(false); }
   function merci(d, avecWhatsApp) {
     statut.textContent = T('Merci ' + d.nom + ', votre demande est bien enregistrée. Nous vous recontactons pour confirmer la réservation.',
       'Thank you ' + d.nom + ', your request has been received. We will get back to you to confirm your booking.');
@@ -223,29 +338,43 @@
       var a = document.createElement('a');
       a.className = 'bouton';
       a.href = lienWhatsApp(d); a.target = '_blank'; a.rel = 'noopener';
-      var s = document.createElement('span');
-      s.className = 'btn-shine';
+      var s = document.createElement('span'); s.className = 'btn-shine';
       s.textContent = T('Prévenir aussi sur WhatsApp', 'Also notify us on WhatsApp');
       a.appendChild(s);
       statut.appendChild(document.createElement('br'));
       statut.appendChild(a);
     }
-    form.reset(); inPers.value = 2; boxTotal.innerHTML = '';
-    bornes(inArrivee, inDepart);
+    apresSucces();
   }
+  var ERR_ENVOI = function () { return T('L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.', 'Sending failed. Please check your connection and try again.'); };
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     statut.textContent = '';
     var piege = form.querySelector('[name="site_web"]');
     if (piege && piege.value) { statut.textContent = T('Merci, votre demande est envoyée.', 'Thank you, your request has been sent.'); return; }
-    if (!valider()) return;
+
+    var okDates = marquer(null, 'err-dates', !!(debut && fin));
+    var okPers = marquer(inPers, 'err-personnes', parseInt(inPers.value, 10) >= 1);
+    var okNom = marquer(inNom, 'err-nom', inNom.value.trim().length > 1);
+    var okTel = marquer(inTel, 'err-tel', inTel.value.replace(/\D/g, '').length >= 6);
+    var okMail = marquer(inMail, 'err-email', !inMail.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inMail.value.trim()));
+    var okAccord = marquer(inAccord, 'err-accord', inAccord.checked);
+    if (!(okDates && okPers && okNom && okTel && okMail && okAccord)) {
+      if (!okDates) { var b = cal.querySelector('[tabindex="0"]'); if (b) b.focus(); }
+      else if (!okPers) inPers.focus();
+      else if (!okNom) inNom.focus();
+      else if (!okTel) inTel.focus();
+      else if (!okMail) inMail.focus();
+      else inAccord.focus();
+      return;
+    }
 
     var d = {
-      arrivee: inArrivee.value, depart: inDepart.value,
+      arrivee: iso(debut), depart: iso(fin), nuits: nightsBetween(debut, fin),
       personnes: parseInt(inPers.value, 10),
-      nom: inNom.value.trim(), telephone: inTel.value.trim(),
-      email: inMail.value.trim(), message: inMsg.value.trim()
+      nom: inNom.value.trim(), telephone: inTel.value.trim(), email: inMail.value.trim(),
+      heure: inHeure.value, message: inMsg.value.trim()
     };
     var envoi = DATA.envoi || {};
 
@@ -253,24 +382,24 @@
     if (SB.url && SB.cleAnon) {
       occupe(true);
       quandBase(function () {
-        if (!base) { statut.textContent = T('L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.', 'Sending failed. Please check your connection and try again.'); occupe(false); return; }
+        if (!base) { statut.textContent = ERR_ENVOI(); occupe(false); return; }
         base.rpc('creer_demande', {
           p_chambre: null, p_arrivee: d.arrivee, p_depart: d.depart, p_personnes: d.personnes,
-          p_nom: d.nom, p_telephone: d.telephone, p_email: d.email || null, p_heure: null, p_message: d.message || null
+          p_nom: d.nom, p_telephone: d.telephone, p_email: d.email || null, p_heure: d.heure || null, p_message: d.message || null
         }).then(function (r) {
           if (r.error) throw r.error;
           merci(d, !!envoi.whatsapp);
         }).catch(function (err) {
           var m = (err && err.message) || '';
           if (m.indexOf('INDISPONIBLE') > -1) {
-            erreur(T('Ces dates viennent d\'être réservées. Choisissez d\'autres dates.', 'These dates have just been booked. Please choose other dates.'), inArrivee);
-            base.rpc('nuits_prises').then(function (r) { if (!r.error && r.data) chargerPrises(r.data); });
+            statut.textContent = T('Ces dates viennent d\'être réservées. Choisissez d\'autres dates.', 'These dates have just been booked. Please choose other dates.');
+            chargerBase();
           } else if (m.indexOf('TROP_DE_DEMANDES') > -1) {
-            erreur(T('Nous avons déjà reçu plusieurs demandes de votre part aujourd\'hui. Nous revenons vers vous.', 'We have already received several requests from you today. We will get back to you.'));
+            statut.textContent = T('Nous avons déjà reçu plusieurs demandes de votre part aujourd\'hui. Nous revenons vers vous.', 'We have already received several requests from you today. We will get back to you.');
           } else if (m.indexOf('_INVALIDE') > -1 || m.indexOf('SEJOUR_TROP_LONG') > -1) {
-            erreur(T('Une information semble incorrecte. Vérifiez le formulaire (séjour de 60 nuits au maximum).', 'Some information looks incorrect. Please check the form (maximum stay: 60 nights).'));
+            statut.textContent = T('Une information semble incorrecte. Vérifiez le formulaire (séjour de 60 nuits au maximum).', 'Some information looks incorrect. Please check the form (maximum stay: 60 nights).');
           } else {
-            erreur(T('L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.', 'Sending failed. Please check your connection and try again.'));
+            statut.textContent = ERR_ENVOI();
           }
         }).then(function () { occupe(false); });
       });
@@ -282,7 +411,7 @@
       occupe(true);
       fetch(envoi.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); merci(d, false); })
-        .catch(function () { erreur(T('L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez.', 'Sending failed. Please check your connection and try again.')); })
+        .catch(function () { statut.textContent = ERR_ENVOI(); })
         .then(function () { occupe(false); });
       return;
     }

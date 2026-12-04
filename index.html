@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-italic-variable.woff2" crossorigin>
   <link rel="preload" as="image" href="img/toit-terrasse.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=33">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -293,65 +293,92 @@
       </ul>
     </section>
 
-    <!-- ============ RÉSERVATION ============ -->
-    <section class="reserver" id="reserver" aria-labelledby="reserver-titre">
-      <div class="reserver__bloc">
-        <p class="sur-titre sur-titre--clair">Réservation directe</p>
-        <h2 id="reserver-titre">Réservez <em>en direct</em>.</h2>
-        <p class="reserver__intro">Vos dates, le nombre de personnes, vos coordonnées. Nous vous répondons pour confirmer.</p>
-        <p class="reserver__prix"><strong>210 € la nuit</strong> (2 200 MAD) pour toute la villa · Paiement en espèces sur place</p>
+    <!-- ============ RÉSERVATION (version précédente : calendrier des disponibilités) ============ -->
+    <section class="reserver a-grain" id="reserver" aria-labelledby="reserver-titre">
+      <div class="rh-grain rh-grain--reserver" aria-hidden="true"></div>
+      <div class="grid">
+        <div class="reserver__aide">
+          <h2 id="reserver-titre" class="reserver__titre">Réservez en direct</h2>
+          <p>Vos dates, le nombre de personnes, vos coordonnées. Nous vous répondons pour confirmer.</p>
+          <p class="reserver__note">210 € la nuit (2 200 MAD) pour toute la villa. Paiement en espèces sur place.</p>
+          <p class="reserver__tel">Vous préférez appeler ?<br>
+            <a class="reserver__numero" href="tel:+212682094620">06 82 09 46 20</a><br>
+            <a class="lien" href="https://wa.me/212682094620" target="_blank" rel="noopener">Écrire sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>
+          </p>
+        </div>
 
         <form class="resa" id="resa" novalidate>
-          <div class="resa__grille">
-            <div class="resa__champ">
-              <label for="b-arrivee">Arrivée</label>
-              <input id="b-arrivee" name="arrivee" type="date" required>
+          <fieldset class="resa__bloc resa__dates">
+            <legend class="resa__label">Dates du séjour</legend>
+            <p class="resa__consigne" id="cal-consigne">Touchez le jour d'arrivée, puis le jour de départ.</p>
+            <div class="cal" id="calendrier" aria-describedby="cal-consigne">
+              <noscript><p>Le calendrier a besoin de JavaScript. Indiquez vos dates dans le message.</p></noscript>
             </div>
-            <div class="resa__champ">
-              <label for="b-depart">Départ</label>
-              <input id="b-depart" name="depart" type="date" required>
+            <p class="cal__legende"><span class="cal__cle cal__cle--pris">12</span> complet</p>
+            <input type="hidden" name="arrivee" id="f-arrivee">
+            <input type="hidden" name="depart" id="f-depart">
+            <p class="resa__resume" id="resume-dates" aria-live="polite">Aucune date choisie.</p>
+            <p class="resa__erreur" id="err-dates" hidden>Choisissez une date d'arrivée et une date de départ.</p>
+          </fieldset>
+
+          <div class="resa__duo">
+            <div class="resa__bloc">
+              <label class="resa__label" for="f-personnes">Personnes</label>
+              <input id="f-personnes" name="personnes" type="number" min="1" max="30" value="2" inputmode="numeric" required>
+              <p class="resa__erreur" id="err-personnes" hidden>Indiquez le nombre de personnes.</p>
             </div>
-            <div class="resa__champ">
-              <label for="b-personnes">Personnes</label>
-              <input id="b-personnes" name="personnes" type="number" min="1" max="30" value="2" inputmode="numeric" required>
-            </div>
-            <div class="resa__champ">
-              <label for="b-nom">Prénom et nom</label>
-              <input id="b-nom" name="nom" type="text" autocomplete="name" required>
-            </div>
-            <div class="resa__champ">
-              <label for="b-tel">Téléphone ou WhatsApp</label>
-              <input id="b-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required>
-            </div>
-            <div class="resa__champ">
-              <label for="b-email">E-mail <span class="facultatif">(facultatif)</span></label>
-              <input id="b-email" name="email" type="email" autocomplete="email">
-            </div>
-            <div class="resa__champ resa__champ--large">
-              <label for="b-message">Message <span class="facultatif">(facultatif)</span></label>
-              <textarea id="b-message" name="message" rows="2" placeholder=""></textarea>
+            <div class="resa__bloc">
+              <label class="resa__label" for="f-heure">Arrivée prévue</label>
+              <select id="f-heure" name="heure">
+                <option value="">Je ne sais pas encore</option>
+                <option>Entre 14h30 et 18h00</option>
+                <option>Entre 18h00 et 21h00</option>
+                <option>Entre 21h00 et 22h00</option>
+              </select>
             </div>
           </div>
 
-          <div class="resa__accord">
-            <input id="b-accord" name="accord" type="checkbox" required>
-            <label for="b-accord">J'accepte le paiement en espèces et l'âge minimum de 18 ans pour l'enregistrement.</label>
+          <div class="resa__duo">
+            <div class="resa__bloc">
+              <label class="resa__label" for="f-nom">Prénom et nom</label>
+              <input id="f-nom" name="nom" type="text" autocomplete="name" required>
+              <p class="resa__erreur" id="err-nom" hidden>Indiquez votre nom.</p>
+            </div>
+            <div class="resa__bloc">
+              <label class="resa__label" for="f-tel">Téléphone ou WhatsApp</label>
+              <input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required>
+              <p class="resa__erreur" id="err-tel" hidden>Indiquez un numéro pour vous joindre.</p>
+            </div>
+          </div>
+
+          <div class="resa__bloc">
+            <label class="resa__label" for="f-email">E-mail <span class="resa__facultatif">(facultatif)</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email">
+            <p class="resa__erreur" id="err-email" hidden>Cette adresse e-mail semble incomplète.</p>
+          </div>
+
+          <div class="resa__bloc">
+            <label class="resa__label" for="f-message">Message <span class="resa__facultatif">(facultatif)</span></label>
+            <textarea id="f-message" name="message" rows="3"></textarea>
+          </div>
+
+          <div class="resa__bloc resa__accord">
+            <input id="f-accord" name="accord" type="checkbox" required>
+            <label for="f-accord">J'accepte le paiement en espèces et l'âge minimum de 18 ans pour l'enregistrement.</label>
+            <p class="resa__erreur" id="err-accord" hidden>Cochez cette case pour continuer.</p>
           </div>
 
           <!-- champ piège anti-robots : invisible et ignoré par les visiteurs -->
           <div class="resa__piege" aria-hidden="true">
-            <label for="b-site">Site web</label>
-            <input id="b-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
+            <label for="f-site">Site web</label>
+            <input id="f-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
           </div>
 
-          <p class="resa__erreur" id="resa-erreur" role="alert" hidden></p>
           <div class="resa__total" id="resa-total" aria-live="polite"></div>
 
-          <button class="bouton bouton--grand" type="submit" id="resa-envoi"><span class="btn-shine">Envoyer ma demande</span></button>
+          <button class="bouton resa__envoi" type="submit" id="resa-envoi"><span class="btn-shine">Envoyer ma demande</span></button>
           <p class="resa__statut" id="resa-statut" role="status"></p>
         </form>
-
-        <p class="reserver__direct">Ou directement : <a href="tel:+212682094620">06 82 09 46 20</a> · <a href="https://wa.me/212682094620" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (nouvel onglet)</span></a></p>
       </div>
     </section>
   </main>
@@ -376,7 +403,7 @@
   </footer>
 
   <script src="data.js?v=10" defer></script>
-  <script src="i18n.js?v=11" defer></script>
-  <script src="main.js?v=31" defer></script>
+  <script src="i18n.js?v=12" defer></script>
+  <script src="main.js?v=33" defer></script>
 </body>
 </html>

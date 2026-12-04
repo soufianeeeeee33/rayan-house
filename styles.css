@@ -343,62 +343,6 @@ body.menu-ouvert { overflow: hidden; }
 }
 @media (min-width: 900px) { .infos__liste { grid-template-columns: 1fr 1fr; } }
 
-/* ---------- Réservation (bloc bleu nuit) ---------- */
-.reserver { max-width: var(--max); margin-inline: auto; padding: 96px var(--pad) 0; }
-.reserver__bloc {
-  background: var(--nuit);
-  color: var(--blanc);
-  border-radius: 32px;
-  padding: 48px 22px 40px;
-  text-align: center;
-}
-.reserver__bloc h2 { color: var(--blanc); }
-.reserver__bloc em { color: #E9A98C; }
-.reserver__intro { margin: 18px auto 0; max-width: 36ch; font-family: var(--serif); font-size: 1.25rem; line-height: 1.45; color: rgba(255, 255, 255, .85); }
-.reserver__prix { margin-top: 14px; font-size: .9rem; color: rgba(255, 255, 255, .8); }
-.reserver__prix strong { color: var(--blanc); font-weight: 600; }
-.resa { margin: 32px auto 0; max-width: 760px; text-align: left; }
-.resa__grille { display: grid; gap: 14px; }
-.resa__champ label { display: block; margin-bottom: 6px; font-size: .66rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
-.resa__champ .facultatif { text-transform: none; letter-spacing: 0; }
-.resa input[type="text"], .resa input[type="tel"], .resa input[type="email"],
-.resa input[type="date"], .resa input[type="number"], .resa textarea {
-  display: block; width: 100%;
-  min-height: 50px;
-  padding: 12px 14px;
-  font: 400 1rem var(--sans);
-  color: var(--encre);
-  background: var(--blanc);
-  border: 2px solid transparent;
-  border-radius: 12px;
-  transition: border-color .2s ease;
-}
-.resa textarea { resize: vertical; min-height: 80px; }
-.resa input:focus, .resa textarea:focus { outline: none; border-color: #E9A98C; }
-.resa [aria-invalid="true"] { border-color: #F2A07A; }
-.resa__accord { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin-top: 20px; font-size: .88rem; color: rgba(255, 255, 255, .85); }
-.resa__accord input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--terra); }
-.resa__piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.resa__erreur { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(242, 160, 122, .16); color: #FFD7C4; font-weight: 500; font-size: .9rem; }
-.resa__total { margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, .08); }
-.resa__total:empty { display: none; }
-.resa__total dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; font-size: .9rem; }
-.resa__total dd { margin: 0; text-align: right; font-weight: 600; }
-.resa__total .total { font-size: 1.05rem; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, .2); }
-.resa__resume { margin-top: 12px; font-size: .85rem; color: rgba(255, 255, 255, .75); }
-.resa__indispo { margin-top: 12px; color: #FFD7C4; font-weight: 600; font-size: .9rem; }
-.resa .bouton--grand { display: flex; margin: 26px auto 0; }
-.resa__statut { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .1); text-align: center; }
-.resa__statut:empty { display: none; }
-.resa__statut .bouton { margin-top: 12px; }
-.reserver__direct { margin-top: 26px; font-size: .9rem; color: rgba(255, 255, 255, .85); }
-.reserver__direct a { color: var(--blanc); }
-@media (min-width: 700px) {
-  .reserver__bloc { padding: 72px 56px 56px; }
-  .resa__grille { grid-template-columns: repeat(3, 1fr); }
-  .resa__champ--large { grid-column: 1 / -1; }
-}
-
 /* ---------- Pied de page ---------- */
 .pied { padding: 88px var(--pad) 120px; text-align: center; font-size: .85rem; color: var(--gris); }
 .pied p + p { margin-top: 6px; }
@@ -470,8 +414,6 @@ html:not(.js) .resa-flottant { opacity: 1; visibility: visible; translate: 0 0; 
   transform: none;
   box-shadow: 4px 4px 12px var(--btn-ombre), -4px -4px 12px var(--btn-lumiere);
 }
-/* dans le bloc bleu nuit, la lumière vient d'un bleu plus clair */
-.reserver__bloc .bouton { --btn-ombre: rgba(0, 0, 0, .45); --btn-lumiere: rgba(80, 120, 140, .45); }
 .pilule__envoi { border-radius: 50%; }
 .menu-toggle { color: #DBC5B0; }
 .bouton:disabled { opacity: .6; cursor: default; }
@@ -511,3 +453,163 @@ input[type="date"]::-webkit-datetime-edit { padding: 0; }
 /* champ vide sur iPhone : garder la même hauteur que les autres champs */
 .resa input[type="date"] { min-height: 50px; line-height: 1.4; }
 .pilule__champ input[type="date"] { min-height: 28px; }
+
+/* ==========================================================
+   RÉSERVATION : version précédente (fond sable granuleux, grand titre,
+   calendrier des disponibilités). Ses couleurs et polices d'origine
+   sont redéfinies ici, seulement pour cette section.
+   ========================================================== */
+@font-face { font-family: "Karla"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/karla-variable.woff2") format("woff2"); }
+@font-face { font-family: "Young Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/young-serif-400.woff2") format("woff2"); }
+
+.reserver {
+  --nuit: #15120F; --brun: #34302B; --gris-r: #808085; --sable-r: #DBC5B0; --lin: #F3EEE8;
+  --f-titre: "Young Serif", Georgia, serif;
+  --f-texte: "Karla", system-ui, sans-serif;
+  --t-intro: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem);
+  --t-petit: .9375rem;
+  --cols: 4; --marge: 20px; --gouttiere: 16px;
+  margin-top: 96px;
+  background: var(--sable-r);
+  color: var(--nuit);
+  font-family: var(--f-texte);
+  padding-block: 96px 112px;
+}
+@media (min-width: 768px) { .reserver { --cols: 8; --marge: 40px; --gouttiere: 24px; padding-block: 140px 160px; margin-top: 140px; } }
+@media (min-width: 1200px) { .reserver { --cols: 12; --marge: 56px; } }
+
+/* fond au dôme granuleux (images pré-rendues) */
+.a-grain { position: relative; overflow: clip; isolation: isolate; }
+.a-grain > :not(.rh-grain) { position: relative; z-index: 1; }
+.rh-grain { position: absolute; z-index: 0; inset: 0; pointer-events: none; background: no-repeat center / 100% 100%; }
+.rh-grain--reserver { background-image: url("img/grain-reserver-mobile.webp"); }
+@media (min-width: 768px) { .rh-grain--reserver { background-image: url("img/grain-reserver-ordi.webp"); } }
+
+.reserver .grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+.reserver .grid > * { min-width: 0; }
+.reserver__aide { grid-column: 1 / -1; }
+.reserver__titre { font-family: var(--f-titre); color: var(--nuit); font-size: clamp(2.75rem, 1.4rem + 6vw, 7rem); line-height: .95; letter-spacing: -0.03em; }
+.reserver__aide p { margin-top: 20px; font-size: var(--t-intro); max-width: 30ch; }
+.reserver__aide p.reserver__note { font-size: 1rem; margin-top: 12px; }
+.reserver__aide p.reserver__tel { margin-top: 32px; font-size: 1rem; line-height: 1.8; }
+.reserver__numero {
+  display: inline-block;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.reserver__numero:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.reserver .lien {
+  display: inline-block;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size .4s var(--ease);
+}
+.reserver .lien:hover { background-size: 0 1.5px; background-position: 100% 100%; }
+
+.resa { grid-column: 1 / -1; margin-top: 48px; }
+.resa__bloc { margin: 0 0 22px; padding: 0; border: 0; min-width: 0; }
+.resa__label { display: block; font-weight: 700; margin-bottom: 8px; padding: 0; }
+.resa__facultatif { font-weight: 400; }
+.resa__consigne { font-size: var(--t-petit); margin: -2px 0 12px; }
+.resa input[type="text"], .resa input[type="tel"], .resa input[type="email"], .resa input[type="number"],
+.resa select, .resa textarea {
+  display: block; width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  font: inherit; font-size: 1rem;
+  color: var(--nuit);
+  background: var(--lin);
+  border: 1.5px solid var(--nuit);
+  border-radius: 12px;
+  transition: box-shadow .2s ease;
+}
+.resa input:hover, .resa select:hover, .resa textarea:hover { box-shadow: 0 0 0 3px rgba(21, 18, 15, .15); }
+.resa textarea { resize: vertical; }
+.resa [aria-invalid="true"] { border-color: #8E1F1F; border-width: 2.5px; }
+.resa__erreur { color: #7A1616; font-weight: 700; font-size: var(--t-petit); margin-top: 6px; }
+.resa__accord { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.resa__accord input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--nuit); }
+.resa__accord .resa__erreur { grid-column: 1 / -1; }
+.resa__resume { margin-top: 12px; font-weight: 700; }
+.resa__total { margin-bottom: 20px; padding: 16px 0; border-block: 1px solid rgba(21, 18, 15, .3); }
+.resa__total:empty { display: none; }
+.resa__total dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
+.resa__total dd { margin: 0; text-align: right; font-weight: 700; }
+.resa__envoi { width: 100%; }
+.resa__piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.resa__statut { margin-top: 16px; padding: 14px 16px; background: var(--lin); border-radius: 12px; }
+.resa__statut:empty { display: none; }
+.resa__statut .bouton { margin-top: 14px; font-size: 16px; }
+@media (min-width: 768px) {
+  .resa__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gouttiere); }
+  .resa__envoi { width: auto; }
+}
+@media (min-width: 1200px) {
+  .reserver__aide { grid-column: 1 / span 5; position: sticky; top: calc(var(--entete-h) + 40px); align-self: start; }
+  .resa { grid-column: 7 / -1; margin-top: 0; }
+}
+
+/* Calendrier */
+.cal { --case: min(44px, calc((100vw - 2 * var(--marge)) / 7)); }
+.cal__nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cal__mois-wrap { display: flex; gap: 32px; }
+.cal__mois + .cal__mois { display: none; }
+.cal__nom { font-family: var(--f-titre); font-size: 1.25rem; margin: 4px 0 8px; }
+.cal table { border-collapse: collapse; }
+.cal th { width: var(--case); font-size: .875rem; font-weight: 700; padding-bottom: 4px; }
+.cal th abbr { text-decoration: none; }
+.cal td { padding: 0; }
+.cal__jour {
+  width: var(--case); height: var(--case);
+  display: grid; place-items: center;
+  font: 500 1rem/1 var(--f-texte);
+  color: var(--nuit);
+  background: transparent;
+  border: 0; border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .12s ease;
+}
+.cal__jour:not([aria-disabled="true"]):hover { background: var(--lin); }
+.cal__jour:not([aria-disabled="true"]):active { transform: scale(.9); }
+.cal__jour[aria-disabled="true"] { cursor: default; color: rgba(21, 18, 15, .4); }
+.cal__jour.is-pris { text-decoration: line-through; }
+.cal__jour.is-dedans { background: var(--lin); border-radius: 0; }
+.cal__jour.is-debut, .cal__jour.is-fin { background: var(--nuit); color: var(--lin); }
+.cal__jour.is-aujourdhui { box-shadow: inset 0 0 0 1.5px var(--nuit); }
+.cal__legende { margin-top: 8px; font-size: var(--t-petit); }
+.cal__cle--pris { text-decoration: line-through; margin-right: 4px; }
+@media (min-width: 768px) { .cal__mois + .cal__mois { display: block; } }
+
+/* Boutons de cette section : relief écru, comme avant (ombres translucides sur le fond sable) */
+.reserver .bouton, .cal__nav button {
+  --btn-fond: var(--lin);
+  --btn-ombre: rgba(21, 18, 15, .28);
+  --btn-lumiere: rgba(255, 255, 255, .55);
+  background: var(--btn-fond);
+  color: var(--nuit);
+  font-family: var(--f-texte);
+  font-weight: 700;
+  border: 1px solid var(--btn-fond);
+  border-radius: .5em;
+  box-shadow: 6px 6px 12px var(--btn-ombre), -6px -6px 12px var(--btn-lumiere);
+  cursor: pointer;
+  transition: all .3s;
+}
+.reserver .bouton { padding: .7em 1.7em; font-size: 18px; min-height: 52px; }
+.cal__nav button { font-size: 15px; min-height: 44px; padding: .7em 1.7em; }
+.reserver .bouton:hover, .cal__nav button:not(:disabled):hover { background: var(--btn-fond); border-color: #FFFFFF; color: var(--nuit); }
+.reserver .bouton:active, .cal__nav button:not(:disabled):active { transform: none; box-shadow: 4px 4px 12px var(--btn-ombre), -4px -4px 12px var(--btn-lumiere); }
+.cal__nav button:disabled { opacity: .35; cursor: default; box-shadow: none; }
+.reserver .btn-shine { background-image: linear-gradient(to right, #15120F 0, #8C7A68 10%, #15120F 20%); }
