@@ -3,463 +3,380 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rayan House Tamraght | Maison d'hôtes près d'Agadir</title>
-  <meta name="description" content="Maison d'hôtes de 6 chambres à Tamraght : petit-déjeuner inclus, toit-terrasse, Wi-Fi et parking gratuits.">
-  <meta name="theme-color" content="#15120F">
+  <title>Rayan House Tamraght | Villa de 6 chambres avec toit-terrasse vue océan</title>
+  <meta name="description" content="Villa de 6 chambres et 5 salles de bains à Tamraght : toit-terrasse vue océan, petit-déjeuner maison et ménage inclus, surf et yoga sur demande. 210 € la nuit pour toute la villa.">
+  <meta name="theme-color" content="#F6F1E8">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <!-- Aperçu du lien sur WhatsApp, Facebook… : remplacer [DOMAINE] par l'adresse du site une fois en ligne -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Rayan House">
-  <meta property="og:title" content="Rayan House Tamraght | Maison d'hôtes près d'Agadir">
-  <meta property="og:description" content="Maison d'hôtes de 6 chambres à Tamraght : petit-déjeuner inclus, toit-terrasse, Wi-Fi et parking gratuits.">
+  <meta property="og:title" content="Rayan House Tamraght | Villa de 6 chambres avec toit-terrasse vue océan">
+  <meta property="og:description" content="Toute la villa pour vous : 6 chambres, 5 salles de bains, toit-terrasse vue océan, petit-déjeuner maison et ménage inclus. 210 € la nuit.">
   <meta property="og:image" content="https://[DOMAINE]/img/toit-terrasse.jpg">
   <meta property="og:url" content="https://[DOMAINE]/">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- Polices hébergées avec le site (plus de détour par Google Fonts) -->
-  <link rel="preload" as="font" type="font/woff2" href="fonts/young-serif-400.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="fonts/karla-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/inter-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-italic-variable.woff2" crossorigin>
   <link rel="preload" as="image" href="img/toit-terrasse.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=30">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <!-- From Uiverse.io by ashif_6672 - https://uiverse.io/ashif_6672/rare-bat-68
-       MIT License, Copyright (c) ashif_6672 (Ashif)
-       Fonds granuleux .rh-grain et carte .rh-carte : le filtre SVG d'origine est pré-rendu
-       dans img/grain-*.webp (voir styles.css) pour ne plus figer les téléphones. -->
-
   <!-- ============ EN-TÊTE ============ -->
-  <header class="site-header" id="entete">
-    <div class="site-header__inner">
-      <a class="brand" href="#haut">Rayan House</a>
+  <header class="entete" id="entete">
+    <div class="entete__inner">
+      <a class="marque" href="#haut">Rayan House</a>
       <nav class="nav" aria-label="Navigation principale">
-        <ul class="nav__list">
-          <li><a href="#maison">La maison</a></li>
-          <li><a href="#journee">Une journée</a></li>
-          <li><a href="#chambres">Chambres</a></li>
+        <ul>
+          <li><a href="#villa">La villa</a></li>
+          <li><a href="#espaces">Les espaces</a></li>
+          <li><a href="#activites">Activités</a></li>
           <li><a href="#acces">Accès</a></li>
+          <li><a href="#infos">Infos</a></li>
         </ul>
       </nav>
       <button class="langue" id="langue" type="button" lang="en" aria-label="Switch to English">EN</button>
-      <a class="btn btn--small header-cta" href="#reserver"><span class="btn-shine">Réserver</span></a>
+      <a class="bouton bouton--petit entete__cta" href="#reserver">Réserver</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </header>
 
   <div class="menu" id="menu" hidden>
     <nav aria-label="Menu mobile">
-      <ul class="menu__list">
-        <li><a href="#maison">La maison</a></li>
-        <li><a href="#journee">Une journée</a></li>
-        <li><a href="#chambres">Chambres</a></li>
+      <ul class="menu__liste">
+        <li><a href="#villa">La villa</a></li>
+        <li><a href="#espaces">Les espaces</a></li>
+        <li><a href="#activites">Activités</a></li>
         <li><a href="#acces">Accès</a></li>
         <li><a href="#infos">Infos pratiques</a></li>
       </ul>
     </nav>
-    <a class="btn" href="#reserver"><span class="btn-shine">Réserver ma chambre</span></a>
+    <a class="bouton" href="#reserver">Réserver la villa</a>
   </div>
 
   <main id="contenu">
 
-    <!-- ============ HERO plein écran ============ -->
+    <!-- ============ HERO ============ -->
     <section class="hero" id="haut" aria-labelledby="hero-titre">
-      <div class="hero__media" aria-hidden="true">
-        <img src="img/toit-terrasse.jpg" width="1014" height="768" alt="" fetchpriority="high" decoding="async">
+      <div class="hero__texte">
+        <p class="sur-titre">Tamraght · Maroc</p>
+        <h1 id="hero-titre" class="hero__titre">Votre villa à <em>Tamraght</em></h1>
+        <p class="hero__phrase">Six chambres, un toit-terrasse avec vue sur l'océan, le petit-déjeuner maison et le ménage inclus. Pour les familles, les groupes, le surf et le télétravail.</p>
+        <p class="hero__prix"><strong>210 €</strong> la nuit · 2 200 MAD, pour toute la villa</p>
       </div>
-      <div class="hero__contenu">
-        <h1 id="hero-titre" class="hero__titre">
-          <span class="sr-only">Rayan House, </span>
-          <span class="ligne"><span>Votre pause</span></span>
-          <span class="ligne"><span>à Tamraght</span></span>
-        </h1>
-        <div class="hero__bas">
-          <p class="hero__phrase">Six chambres, un toit-terrasse et le petit-déjeuner inclus, près de la plage d'Imourane.</p>
-          <a class="btn" href="#reserver"><span class="btn-shine">Réserver ma chambre</span></a>
+      <figure class="hero__photo arche">
+        <img src="img/toit-terrasse.jpg" width="1014" height="768" alt="Le toit-terrasse de Rayan House : poufs en osier, petite table en bois et tapis sous le ciel bleu." fetchpriority="high" decoding="async">
+        <figcaption>Le toit-terrasse de la villa</figcaption>
+      </figure>
+
+      <!-- Barre de réservation rapide : préremplit le formulaire en bas de page -->
+      <form class="pilule" id="pilule" novalidate>
+        <div class="pilule__champ">
+          <label for="p-arrivee">Arrivée</label>
+          <input id="p-arrivee" type="date" name="arrivee">
         </div>
-      </div>
-      <p class="hero__photo-info">Le toit-terrasse de la maison</p>
+        <div class="pilule__champ">
+          <label for="p-depart">Départ</label>
+          <input id="p-depart" type="date" name="depart">
+        </div>
+        <div class="pilule__champ">
+          <label for="p-personnes">Personnes</label>
+          <input id="p-personnes" type="number" name="personnes" min="1" max="30" value="2" inputmode="numeric">
+        </div>
+        <button class="pilule__envoi" type="submit" aria-label="Voir la disponibilité et réserver">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
     </section>
 
-    <!-- ============ LA MAISON ============ -->
-    <section class="maison a-grain" id="maison" aria-labelledby="maison-titre">
-      <div class="rh-grain rh-grain--maison" aria-hidden="true"></div>
-      <!-- Galerie « journal » : titre centré, une rangée de 4 photos de hauteurs différentes
-           (la 1re plus grande, la 3e décalée vers le bas), légende sous chacune -->
-      <div class="galerie">
-        <div class="galerie__centre">
-          <h2 id="maison-titre" class="galerie__titre" data-split>La maison</h2>
-          <p class="maison__declaration" data-reveal="up">Six chambres entre Agadir et Taghazout. Le matin, le petit-déjeuner. Ensuite, l'océan. Au retour, le toit-terrasse.</p>
-        </div>
+    <!-- ============ CHIFFRES CLÉS ============ -->
+    <section class="chiffres" aria-label="La villa en bref">
+      <div><p class="chiffres__valeur">6 chambres</p><p class="chiffres__legende">et 5 salles de bains</p></div>
+      <div><p class="chiffres__valeur">Vue océan</p><p class="chiffres__legende">depuis le toit-terrasse</p></div>
+      <div><p class="chiffres__valeur">210 € / nuit</p><p class="chiffres__legende">toute la villa · 2 200 MAD</p></div>
+    </section>
 
-        <figure class="g g--1" data-reveal="clip">
-          <div class="cadre"><img src="img/entree.jpg" width="576" height="768" loading="lazy" fetchpriority="low" decoding="async" data-parallax="0.04"
-               alt="L'entrée de la maison, encadrée de plantes en pots de terre cuite."></div>
+    <!-- ============ LA VILLA ============ -->
+    <section class="section villa" id="villa" aria-labelledby="villa-titre">
+      <div class="duo">
+        <figure class="arche duo__photo reveal">
+          <img src="img/entree.jpg" width="576" height="768" loading="lazy" decoding="async" alt="L'entrée de la villa, encadrée de plantes en pots de terre cuite.">
           <figcaption>L'entrée</figcaption>
         </figure>
-        <figure class="g g--2" data-reveal="clip">
-          <div class="cadre"><img src="img/salon.jpg" width="1024" height="767" loading="lazy" fetchpriority="low" decoding="async" data-parallax="-0.03"
-               alt="La pièce commune : banquette, grande plante, table et chaises sous des suspensions en osier."></div>
-          <figcaption>La pièce commune</figcaption>
+        <div class="duo__texte reveal">
+          <p class="sur-titre">La villa</p>
+          <h2 id="villa-titre">Une grande maison pour <em>se retrouver</em>.</h2>
+          <p>Un séjour en famille, entre amis, une retraite surf et yoga ou quelques semaines de télétravail : la villa offre de la place, du confort et de l'intimité pour chacun.</p>
+          <a class="lien-fleche" href="#espaces">Voir les espaces <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="trio">
+        <figure class="trio__photo reveal">
+          <img src="img/salon.jpg" width="1024" height="767" loading="lazy" decoding="async" alt="Le salon : banquette, grande plante, table et chaises sous des suspensions en osier.">
+          <figcaption>Le salon</figcaption>
         </figure>
-        <figure class="g g--3" data-reveal="clip">
-          <div class="cadre"><img src="img/facade.jpg" width="456" height="768" loading="lazy" fetchpriority="low" decoding="async" data-parallax="0.04"
-               alt="La façade de la maison : bâtiment blanc sur plusieurs étages, balcons en fer forgé et palmiers devant l'entrée."></div>
+        <figure class="trio__photo reveal">
+          <img src="img/facade.jpg" width="456" height="768" loading="lazy" decoding="async" alt="La façade de la villa : bâtiment blanc sur plusieurs étages, balcons en fer forgé et palmiers devant l'entrée.">
           <figcaption>La façade</figcaption>
         </figure>
-        <figure class="g g--4" data-reveal="clip">
-          <div class="cadre"><img src="img/toit-portrait.jpg" width="511" height="768" loading="lazy" fetchpriority="low" decoding="async" data-parallax="-0.03"
-               alt="Le toit-terrasse : tapis rouge, coussins brodés, poufs et plantes au soleil."></div>
+        <figure class="trio__photo reveal">
+          <img src="img/toit-portrait.jpg" width="511" height="768" loading="lazy" decoding="async" alt="Le toit-terrasse : tapis rouge, coussins brodés, poufs et plantes au soleil.">
           <figcaption>Le toit-terrasse</figcaption>
         </figure>
       </div>
-
-      <div class="grid maison__bas">
-        <ul class="maison__atouts" data-reveal="up">
-          <li>Petit-déjeuner inclus</li>
-          <li>Toit-terrasse</li>
-          <li>Wi-Fi et parking gratuits</li>
-        </ul>
-
-        <!-- From Uiverse.io by ashif_6672 - https://uiverse.io/ashif_6672/rare-bat-68
-             MIT License, Copyright (c) ashif_6672 (Ashif) -->
-        <div class="rh-carte" data-reveal="up">
-          <div class="rh-carte__fond" aria-hidden="true"></div>
-          <p class="rh-carte__titre">Petit-déjeuner<br>inclus</p>
-          <p class="rh-carte__desc">Servi chaque matin,<br>de 8h00 à 10h30.</p>
-        </div>
-      </div>
     </section>
 
-    <!-- ============ UNE JOURNÉE : défilement horizontal ============ -->
-    <section class="journee" id="journee" aria-labelledby="journee-titre">
-      <div class="journee__sticky">
-        <div class="journee__piste">
-          <div class="panneau panneau--titre">
-            <h2 id="journee-titre" class="journee__titre">Une journée à Rayan House</h2>
-          </div>
+    <!-- ============ UNE JOURNÉE ============ -->
+    <section class="section journee" id="journee" aria-labelledby="journee-titre">
+      <p class="sur-titre">Une journée</p>
+      <h2 id="journee-titre">Le matin, la plage, <em>le toit</em>.</h2>
 
-          <article class="panneau panneau--matin">
-            <figure class="panneau__photo"><img src="img/petit-dejeuner.jpg" width="511" height="768" loading="lazy" decoding="async"
-                 alt="Table dressée avec des bols et des assiettes en céramique peinte."></figure>
-            <div class="panneau__texte">
-              <h3>Le matin</h3>
-              <p class="panneau__grand">8h00 – 10h30</p>
-              <p>Petit-déjeuner continental inclus.</p>
-            </div>
-          </article>
-
-          <article class="panneau panneau--mer">
-            <div class="panneau__texte">
-              <h3>Ensuite, la plage</h3>
-              <div class="trajet" role="img" aria-label="De Rayan House à la plage d'Imourane : environ 15 minutes à pied.">
-                <span class="trajet__point">Rayan House</span>
-                <svg class="trajet__ligne" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                  <path class="trajet__chemin" d="M2 30 C 90 4, 150 38, 220 18 S 340 6, 398 22" fill="none" stroke="currentColor" stroke-width="2"/>
-                </svg>
-                <span class="trajet__point">Plage d'Imourane</span>
-              </div>
-              <p class="panneau__grand">≈ 15 min à pied</p>
-              <p>Devil's Rock, le spot de surf, est à environ 1,3 km.</p>
-            </div>
-          </article>
-
-          <article class="panneau panneau--toit">
-            <figure class="panneau__photo"><img src="img/toit-coussins.jpg" width="1024" height="681" loading="lazy" decoding="async"
-                 alt="Le toit-terrasse avec des coussins rouges brodés, des poufs et des plantes."></figure>
-            <div class="panneau__texte">
-              <h3>Au retour</h3>
-              <p class="panneau__grand">Le toit-terrasse</p>
-              <p>Poufs, tables basses et coussins, en plein air.</p>
-            </div>
-          </article>
+      <article class="moment reveal">
+        <figure class="arche moment__photo">
+          <img src="img/petit-dejeuner.jpg" width="511" height="768" loading="lazy" decoding="async" alt="Table dressée avec des bols et des assiettes en céramique peinte.">
+        </figure>
+        <div class="moment__texte">
+          <p class="sur-titre">Le matin</p>
+          <h3>Petit-déjeuner <em>maison</em></h3>
+          <p>Préparé pour vous chaque matin et inclus dans le séjour. Servi de 8h00 à 10h30.</p>
         </div>
-        <div class="journee__progression" aria-hidden="true"><span></span></div>
-      </div>
+      </article>
+
+      <article class="moment moment--inverse reveal">
+        <div class="arche moment__photo photo-a-fournir" role="img" aria-label="Photo à fournir : la plage d'Imourane">
+          <span>Photo à fournir :<br>la plage d'Imourane</span>
+        </div>
+        <div class="moment__texte">
+          <p class="sur-titre">Ensuite</p>
+          <h3>La <em>plage</em></h3>
+          <p>Environ 15 minutes à pied jusqu'à la plage d'Imourane. Devil's Rock, le spot de surf, est à environ 1,3 km. Cours de surf possibles sur demande.</p>
+          <a class="lien-fleche" href="#activites">Voir les activités <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="moment reveal">
+        <figure class="arche moment__photo">
+          <img src="img/toit-coussins.jpg" width="1024" height="681" loading="lazy" decoding="async" alt="Le toit-terrasse avec des coussins rouges brodés, des poufs et des plantes.">
+        </figure>
+        <div class="moment__texte">
+          <p class="sur-titre">Au retour</p>
+          <h3>Le <em>toit-terrasse</em></h3>
+          <p>Une vue panoramique sur l'océan : le bon endroit pour un café au lever du soleil ou un verre au coucher.</p>
+        </div>
+      </article>
     </section>
 
-    <!-- ============ CHAMBRES ============ -->
-    <section class="chambres" id="chambres" aria-labelledby="chambres-titre">
-      <div class="grid">
-        <h2 id="chambres-titre" class="chambres__titre" data-split>Six chambres pour deux</h2>
-        <p class="chambres__chapo" data-reveal="up">Toutes insonorisées, avec Wi-Fi et ménage chaque jour.</p>
-      </div>
+    <!-- ============ LES ESPACES ============ -->
+    <section class="section espaces" id="espaces" aria-labelledby="espaces-titre">
+      <p class="sur-titre">Les espaces</p>
+      <h2 id="espaces-titre">De la place <em>pour chacun</em></h2>
+      <p class="intro">Toute la villa est à vous : chambres, salon, cuisine, patio et toit-terrasse.</p>
 
-      <div class="defile" aria-label="Photos des chambres et salles de bains" role="region" tabindex="0">
-        <div class="defile__piste">
+      <ul class="liste-espaces">
+        <li><span class="liste-espaces__nom">6 chambres</span><span class="liste-espaces__detail">Spacieuses et bien équipées, avec de l'intimité pour chacun.</span></li>
+        <li><span class="liste-espaces__nom">5 salles de bains</span><span class="liste-espaces__detail">Pratique pour les grands groupes.</span></li>
+        <li><span class="liste-espaces__nom">Toit-terrasse</span><span class="liste-espaces__detail">Vue panoramique sur l'océan.</span></li>
+        <li><span class="liste-espaces__nom">Salon et coworking</span><span class="liste-espaces__detail">Une grande pièce de vie pour les repas en groupe, la détente et le télétravail.</span></li>
+        <li><span class="liste-espaces__nom">Patio</span><span class="liste-espaces__detail">Une cour intérieure calme, pleine de verdure.</span></li>
+        <li><span class="liste-espaces__nom">Cuisine équipée</span><span class="liste-espaces__detail">Grande, avec électroménager moderne et beaucoup de plan de travail.</span></li>
+      </ul>
+
+      <div class="mosaique">
+        <figure class="mosaique__photo mosaique__photo--grande reveal">
           <img src="img/chambre-grand-lit.jpg" width="1024" height="682" loading="lazy" decoding="async" alt="Chambre avec un grand lit et des coussins brodés.">
+        </figure>
+        <figure class="mosaique__photo reveal">
           <img src="img/chambre-jumeaux.jpg" width="1024" height="739" loading="lazy" decoding="async" alt="Chambre avec deux lits simples et une tête de lit en bois.">
+        </figure>
+        <figure class="mosaique__photo reveal">
           <img src="img/chambre-tete-de-lit.jpg" width="1024" height="720" loading="lazy" decoding="async" alt="Lit sous une tête de lit en planches de couleurs.">
+        </figure>
+        <figure class="mosaique__photo reveal">
           <img src="img/chambre-rangement.jpg" width="1024" height="768" loading="lazy" decoding="async" alt="Coin rangement en bois clair dans une chambre.">
-          <img src="img/lavabo.jpg" width="574" height="768" loading="lazy" decoding="async" alt="Double vasque en céramique et miroir en bois.">
-          <!-- copie pour une boucle continue -->
-          <img src="img/chambre-grand-lit.jpg" width="1024" height="682" loading="lazy" decoding="async" alt="" aria-hidden="true">
-          <img src="img/chambre-jumeaux.jpg" width="1024" height="739" loading="lazy" decoding="async" alt="" aria-hidden="true">
-          <img src="img/chambre-tete-de-lit.jpg" width="1024" height="720" loading="lazy" decoding="async" alt="" aria-hidden="true">
-          <img src="img/chambre-rangement.jpg" width="1024" height="768" loading="lazy" decoding="async" alt="" aria-hidden="true">
-          <img src="img/lavabo.jpg" width="574" height="768" loading="lazy" decoding="async" alt="" aria-hidden="true">
-        </div>
+        </figure>
+        <figure class="mosaique__photo reveal">
+          <img src="img/lavabo.jpg" width="574" height="768" loading="lazy" decoding="async" alt="Salle de bains : double vasque en céramique et miroir en bois.">
+        </figure>
       </div>
-
-      <div class="grid">
-        <ol class="rooms">
-          <li class="rooms__ligne" data-reveal="up">
-            <span class="rooms__num" aria-hidden="true">1</span>
-            <span class="rooms__nom">Standard <small>vue sur la cour · 13 m²</small></span>
-            <span class="rooms__lit">Couchage [À COMPLÉTER]</span>
-            <span class="rooms__prix" data-prix="1">[À COMPLÉTER]</span>
-            <button class="rooms__choix" type="button" data-chambre="1">Choisir<span class="sr-only"> la chambre 1</span></button>
-          </li>
-          <li class="rooms__ligne" data-reveal="up">
-            <span class="rooms__num" aria-hidden="true">2</span>
-            <span class="rooms__nom">Deluxe</span>
-            <span class="rooms__lit">1 grand lit (queen)</span>
-            <span class="rooms__prix" data-prix="2">[À COMPLÉTER]</span>
-            <button class="rooms__choix" type="button" data-chambre="2">Choisir<span class="sr-only"> la chambre 2</span></button>
-          </li>
-          <li class="rooms__ligne" data-reveal="up">
-            <span class="rooms__num" aria-hidden="true">3</span>
-            <span class="rooms__nom">Confort</span>
-            <span class="rooms__lit">1 très grand lit ou 2 grands lits simples</span>
-            <span class="rooms__prix" data-prix="3">[À COMPLÉTER]</span>
-            <button class="rooms__choix" type="button" data-chambre="3">Choisir<span class="sr-only"> la chambre 3</span></button>
-          </li>
-          <li class="rooms__ligne" data-reveal="up">
-            <span class="rooms__num" aria-hidden="true">4</span>
-            <span class="rooms__nom">Basique</span>
-            <span class="rooms__lit">1 très grand lit ou 2 lits simples</span>
-            <span class="rooms__prix" data-prix="4">[À COMPLÉTER]</span>
-            <button class="rooms__choix" type="button" data-chambre="4">Choisir<span class="sr-only"> la chambre 4</span></button>
-          </li>
-          <li class="rooms__ligne" data-reveal="up">
-            <span class="rooms__num" aria-hidden="true">5</span>
-            <span class="rooms__nom">Confort</span>
-            <span class="rooms__lit">1 très grand lit ou 2 lits simples</span>
-            <span class="rooms__prix" data-prix="5">[À COMPLÉTER]</span>
-            <button class="rooms__choix" type="button" data-chambre="5">Choisir<span class="sr-only"> la chambre 5</span></button>
-          </li>
-          <li class="rooms__ligne" data-reveal="up">
-            <span class="rooms__num" aria-hidden="true">6</span>
-            <span class="rooms__nom">Confort</span>
-            <span class="rooms__lit">1 très grand lit ou 2 lits simples</span>
-            <span class="rooms__prix" data-prix="6">[À COMPLÉTER]</span>
-            <button class="rooms__choix" type="button" data-chambre="6">Choisir<span class="sr-only"> la chambre 6</span></button>
-          </li>
-        </ol>
-        <p class="rooms__note">Prix par nuit, pour deux personnes.</p>
-      </div>
+      <p class="note">Photos du patio, de la cuisine et de la vue depuis le toit : [À COMPLÉTER].</p>
     </section>
 
-    <!-- ============ BANDEAU DES LIEUX ============ -->
-    <div class="lieux a-grain" aria-hidden="true">
-      <div class="rh-grain rh-grain--lieux"></div>
-      <div class="lieux__piste">
-        <span>Tamraght</span><span>Plage d'Imourane</span><span>Devil's Rock</span><span>Taghazout</span><span>Agadir</span>
-        <span>Tamraght</span><span>Plage d'Imourane</span><span>Devil's Rock</span><span>Taghazout</span><span>Agadir</span>
-      </div>
-    </div>
+    <!-- ============ INCLUS ============ -->
+    <section class="section inclus" id="inclus" aria-labelledby="inclus-titre">
+      <p class="sur-titre">Dans le prix</p>
+      <h2 id="inclus-titre">Ce qui est <em>inclus</em></h2>
+      <ul class="cartes">
+        <li class="carte reveal"><h3>Petit-déjeuner</h3><p>Fait maison, préparé pour votre groupe chaque matin.</p></li>
+        <li class="carte reveal"><h3>Ménage quotidien</h3><p>Une maison propre pendant tout le séjour.</p></li>
+        <li class="carte reveal"><h3>Linge de maison</h3><p>Draps et serviettes changés régulièrement.</p></li>
+        <li class="carte reveal"><h3>Wi-Fi gratuit</h3><p>Dans toute la villa, coin coworking compris.</p></li>
+        <li class="carte reveal"><h3>Parking gratuit</h3><p>Sur place, non couvert.</p></li>
+        <li class="carte reveal"><h3>Toute la villa</h3><p>6 chambres et tous les espaces, rien que pour votre groupe.</p></li>
+      </ul>
+    </section>
+
+    <!-- ============ ACTIVITÉS ============ -->
+    <section class="section activites" id="activites" aria-labelledby="activites-titre">
+      <p class="sur-titre">Sur demande</p>
+      <h2 id="activites-titre">Surf, yoga <em>et escapades</em></h2>
+      <p class="intro">Organisées directement par nous, pendant votre séjour.</p>
+      <ul class="cartes cartes--activites">
+        <li class="carte carte--activite reveal">
+          <p class="carte__prix">35 € <span>/ personne</span></p>
+          <h3>Surf tout compris</h3>
+          <p>Cours avec un moniteur diplômé, planche et combinaison, transport aller-retour vers les meilleurs spots et panier-repas. Tous niveaux.</p>
+        </li>
+        <li class="carte carte--activite reveal">
+          <p class="carte__prix">15 € <span>/ personne</span></p>
+          <h3>Yoga</h3>
+          <p>Séances guidées par des professeurs diplômés, sur le toit-terrasse face à l'océan ou dans le patio. Au lever du soleil ou après le surf.</p>
+        </li>
+        <li class="carte carte--activite reveal">
+          <p class="carte__prix">Sur demande</p>
+          <h3>Aventure</h3>
+          <p>Quad, randonnées et sandboard dans les dunes.</p>
+        </li>
+        <li class="carte carte--activite reveal">
+          <p class="carte__prix">Sur demande</p>
+          <h3>Excursions à la journée</h3>
+          <p>Paradise Valley, le Mini Sahara, Essaouira, Marrakech et les plus beaux coins de la côte, avec guide.</p>
+        </li>
+      </ul>
+      <a class="lien-fleche" href="https://cliffsurfmorocco.com/services.php" target="_blank" rel="noopener">Toutes nos activités et services <span aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span></a>
+    </section>
 
     <!-- ============ ACCÈS ============ -->
-    <section class="acces" id="acces" aria-labelledby="acces-titre">
-      <div class="grid">
-        <div class="acces__texte">
-          <h2 id="acces-titre" data-split>Où nous trouver</h2>
-          <p class="acces__adresse" data-reveal="up">Tamraght 80023, Maroc</p>
-          <dl class="distances" data-reveal="up">
-            <div><dt>Plage d'Imourane</dt><dd>≈ 15 min à pied</dd></div>
-            <div><dt>Devil's Rock</dt><dd>≈ 1,3 km</dd></div>
-            <div><dt>Marina d'Agadir</dt><dd>15 à 17 min en voiture</dd></div>
-            <div><dt>Aéroport Al Massira</dt><dd>[À COMPLÉTER]</dd></div>
-          </dl>
-          <p class="acces__restos" data-reveal="up">Restaurants à pied : Machi Mouchkil (4 min), Daydream (8 min), Tifawin (10 min), Timam Du Chef et Merlan (11 min).</p>
-          <a class="lien" href="https://maps.google.com/maps?cid=12287100164214819965" target="_blank" rel="noopener">Ouvrir dans Google Maps<span class="sr-only"> (nouvel onglet)</span></a>
-        </div>
-        <div class="acces__carte" data-reveal="clip">
-          <iframe title="Carte : Rayan House à Tamraght"
-                  src="https://maps.google.com/maps?q=30.5120618,-9.6758197&amp;z=15&amp;output=embed"
-                  loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
+    <section class="section acces" id="acces" aria-labelledby="acces-titre">
+      <div class="acces__texte">
+        <p class="sur-titre">Accès</p>
+        <h2 id="acces-titre">Tamraght, <em>80023</em></h2>
+        <p class="acces__adresse">Tamraght 80023, Maroc</p>
+        <ul class="distances">
+          <li>Plage d'Imourane ≈ 15 min à pied</li>
+          <li>Devil's Rock ≈ 1,3 km</li>
+          <li>Marina d'Agadir : 15 à 17 min en voiture</li>
+          <li>Aéroport Al Massira : [À COMPLÉTER]</li>
+        </ul>
+        <p class="acces__sous-titre"><em>Restaurants à pied</em></p>
+        <ul class="distances">
+          <li>Machi Mouchkil : 4 min</li>
+          <li>Daydream : 8 min</li>
+          <li>Tifawin : 10 min</li>
+          <li>Timam Du Chef et Merlan : 11 min</li>
+        </ul>
+        <a class="lien-fleche" href="https://maps.google.com/maps?cid=12287100164214819965" target="_blank" rel="noopener">Ouvrir dans Google Maps <span aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span></a>
+      </div>
+      <div class="acces__carte">
+        <iframe title="Carte : Rayan House à Tamraght" src="https://maps.google.com/maps?q=30.5120618,-9.6758197&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
 
     <!-- ============ INFOS PRATIQUES ============ -->
-    <section class="infos" id="infos" aria-labelledby="infos-titre">
-      <div class="grid">
-        <h2 id="infos-titre" class="infos__titre" data-split>Infos pratiques</h2>
-        <dl class="infos__cles">
-          <div data-reveal="up"><dt>Arrivée</dt><dd>14h30 – 22h00</dd></div>
-          <div data-reveal="up"><dt>Départ</dt><dd>avant 12h00</dd></div>
-          <div data-reveal="up"><dt>Petit-déjeuner</dt><dd>8h00 – 10h30</dd></div>
-          <div data-reveal="up"><dt>Paiement</dt><dd>espèces</dd></div>
-        </dl>
-        <details class="infos__plus">
-          <summary>Toutes les conditions</summary>
-          <dl class="infos__liste">
-            <div><dt>Réception</dt><dd>de 8h00 à 19h00</dd></div>
-            <div><dt>Arrivée après 21h00</dt><dd>prévenez-nous à l'avance</dd></div>
-            <div><dt>À l'arrivée</dt><dd>une pièce d'identité et un dépôt (carte ou espèces) peuvent être demandés</dd></div>
-            <div><dt>Âge minimum</dt><dd>18 ans pour l'enregistrement</dd></div>
-            <div><dt>Taxe de séjour</dt><dd>environ 1,01 à 1,02 € par personne et par nuit, gratuite pour les moins de 12 ans</dd></div>
-            <div><dt>Personne en plus</dt><dd>un supplément peut s'appliquer</dd></div>
-            <div><dt>Animaux</dt><dd>non admis</dd></div>
-            <div><dt>Accessibilité</dt><dd>pas d'ascenseur, non accessible en fauteuil roulant</dd></div>
-            <div><dt>Sur place</dt><dd>Wi-Fi gratuit, parking gratuit non couvert, ménage quotidien</dd></div>
-          </dl>
-        </details>
-      </div>
+    <section class="section infos" id="infos" aria-labelledby="infos-titre">
+      <p class="sur-titre">Infos pratiques</p>
+      <h2 id="infos-titre">Avant <em>d'arriver</em></h2>
+      <ul class="infos__liste">
+        <li>Arrivée de 14h30 à 22h00, départ avant 12h00</li>
+        <li>Petit-déjeuner de 8h00 à 10h30</li>
+        <li>Paiement en espèces</li>
+        <li>Réception de 8h00 à 19h00. Arrivée après 21h00 : prévenez-nous</li>
+        <li>À l'arrivée : pièce d'identité et dépôt (carte ou espèces) peuvent être demandés</li>
+        <li>Âge minimum de 18 ans pour l'enregistrement</li>
+        <li>Taxe de séjour : environ 1,01 à 1,02 € par personne et par nuit, gratuite pour les moins de 12 ans</li>
+        <li>Animaux non admis</li>
+        <li>Pas d'ascenseur, non accessible en fauteuil roulant</li>
+        <li>Capacité maximale de la villa : [À COMPLÉTER]</li>
+      </ul>
     </section>
 
     <!-- ============ RÉSERVATION ============ -->
-    <section class="reserver a-grain" id="reserver" aria-labelledby="reserver-titre">
-      <div class="rh-grain rh-grain--reserver" aria-hidden="true"></div>
-      <div class="grid">
-        <div class="reserver__aide">
-          <h2 id="reserver-titre" class="reserver__titre" data-split>Réservez en direct</h2>
-          <p data-reveal="up">Vos dates, votre chambre, vos coordonnées. Nous vous répondons pour confirmer.</p>
-          <p class="reserver__note" data-reveal="up">Paiement en espèces sur place.</p>
-          <p class="reserver__tel" data-reveal="up">Vous préférez appeler ?<br>
-            <a class="reserver__numero" href="tel:+212682094620">06 82 09 46 20</a><br>
-            <a class="lien" href="https://wa.me/212682094620" target="_blank" rel="noopener">Écrire sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>
-          </p>
-        </div>
+    <section class="reserver" id="reserver" aria-labelledby="reserver-titre">
+      <div class="reserver__bloc">
+        <p class="sur-titre sur-titre--clair">Réservation directe</p>
+        <h2 id="reserver-titre">Réservez <em>en direct</em>.</h2>
+        <p class="reserver__intro">Vos dates, le nombre de personnes, vos coordonnées. Nous vous répondons pour confirmer.</p>
+        <p class="reserver__prix"><strong>210 € la nuit</strong> (2 200 MAD) pour toute la villa · Paiement en espèces sur place</p>
 
-        <form class="resa" id="resa" novalidate data-reveal="up">
-          <div class="resa__bloc">
-            <label class="resa__label" for="f-chambre">Chambre</label>
-            <select id="f-chambre" name="chambre">
-              <option value="">Peu importe, selon les disponibilités</option>
-              <option value="1">Chambre 1 · Standard, vue sur la cour</option>
-              <option value="2">Chambre 2 · Deluxe</option>
-              <option value="3">Chambre 3 · Confort</option>
-              <option value="4">Chambre 4 · Basique</option>
-              <option value="5">Chambre 5 · Confort</option>
-              <option value="6">Chambre 6 · Confort</option>
-            </select>
-          </div>
-
-          <fieldset class="resa__bloc resa__dates">
-            <legend class="resa__label">Dates du séjour</legend>
-            <p class="resa__consigne" id="cal-consigne">Touchez le jour d'arrivée, puis le jour de départ.</p>
-            <div class="cal" id="calendrier" aria-describedby="cal-consigne">
-              <noscript><p>Le calendrier a besoin de JavaScript. Indiquez vos dates dans le message.</p></noscript>
+        <form class="resa" id="resa" novalidate>
+          <div class="resa__grille">
+            <div class="resa__champ">
+              <label for="b-arrivee">Arrivée</label>
+              <input id="b-arrivee" name="arrivee" type="date" required>
             </div>
-            <p class="cal__legende"><span class="cal__cle cal__cle--pris">12</span> complet</p>
-            <input type="hidden" name="arrivee" id="f-arrivee">
-            <input type="hidden" name="depart" id="f-depart">
-            <p class="resa__resume" id="resume-dates" aria-live="polite">Aucune date choisie.</p>
-            <p class="resa__erreur" id="err-dates" hidden>Choisissez une date d'arrivée et une date de départ.</p>
-          </fieldset>
-
-          <div class="resa__duo">
-            <div class="resa__bloc">
-              <label class="resa__label" for="f-personnes">Personnes</label>
-              <select id="f-personnes" name="personnes">
-                <option value="2">2 personnes</option>
-                <option value="1">1 personne</option>
-              </select>
+            <div class="resa__champ">
+              <label for="b-depart">Départ</label>
+              <input id="b-depart" name="depart" type="date" required>
             </div>
-            <div class="resa__bloc">
-              <label class="resa__label" for="f-heure">Arrivée prévue</label>
-              <select id="f-heure" name="heure">
-                <option value="">Je ne sais pas encore</option>
-                <option>Entre 14h30 et 18h00</option>
-                <option>Entre 18h00 et 21h00</option>
-                <option>Entre 21h00 et 22h00</option>
-              </select>
+            <div class="resa__champ">
+              <label for="b-personnes">Personnes</label>
+              <input id="b-personnes" name="personnes" type="number" min="1" max="30" value="2" inputmode="numeric" required>
+            </div>
+            <div class="resa__champ">
+              <label for="b-nom">Prénom et nom</label>
+              <input id="b-nom" name="nom" type="text" autocomplete="name" required>
+            </div>
+            <div class="resa__champ">
+              <label for="b-tel">Téléphone ou WhatsApp</label>
+              <input id="b-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required>
+            </div>
+            <div class="resa__champ">
+              <label for="b-email">E-mail <span class="facultatif">(facultatif)</span></label>
+              <input id="b-email" name="email" type="email" autocomplete="email">
+            </div>
+            <div class="resa__champ resa__champ--large">
+              <label for="b-message">Message <span class="facultatif">(facultatif)</span></label>
+              <textarea id="b-message" name="message" rows="2" placeholder=""></textarea>
             </div>
           </div>
 
-          <div class="resa__duo">
-            <div class="resa__bloc">
-              <label class="resa__label" for="f-nom">Prénom et nom</label>
-              <input id="f-nom" name="nom" type="text" autocomplete="name" required>
-              <p class="resa__erreur" id="err-nom" hidden>Indiquez votre nom.</p>
-            </div>
-            <div class="resa__bloc">
-              <label class="resa__label" for="f-tel">Téléphone ou WhatsApp</label>
-              <input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required>
-              <p class="resa__erreur" id="err-tel" hidden>Indiquez un numéro pour vous joindre.</p>
-            </div>
-          </div>
-
-          <div class="resa__bloc">
-            <label class="resa__label" for="f-email">E-mail <span class="resa__facultatif">(facultatif)</span></label>
-            <input id="f-email" name="email" type="email" autocomplete="email">
-            <p class="resa__erreur" id="err-email" hidden>Cette adresse e-mail semble incomplète.</p>
-          </div>
-
-          <div class="resa__bloc">
-            <label class="resa__label" for="f-message">Message <span class="resa__facultatif">(facultatif)</span></label>
-            <textarea id="f-message" name="message" rows="3"></textarea>
-          </div>
-
-          <div class="resa__bloc resa__accord">
-            <input id="f-accord" name="accord" type="checkbox" required>
-            <label for="f-accord">J'accepte le paiement en espèces et l'âge minimum de 18 ans pour l'enregistrement.</label>
-            <p class="resa__erreur" id="err-accord" hidden>Cochez cette case pour continuer.</p>
+          <div class="resa__accord">
+            <input id="b-accord" name="accord" type="checkbox" required>
+            <label for="b-accord">J'accepte le paiement en espèces et l'âge minimum de 18 ans pour l'enregistrement.</label>
           </div>
 
           <!-- champ piège anti-robots : invisible et ignoré par les visiteurs -->
           <div class="resa__piege" aria-hidden="true">
-            <label for="f-site">Site web</label>
-            <input id="f-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
+            <label for="b-site">Site web</label>
+            <input id="b-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
           </div>
 
+          <p class="resa__erreur" id="resa-erreur" role="alert" hidden></p>
           <div class="resa__total" id="resa-total" aria-live="polite"></div>
 
-          <button class="btn resa__envoi" type="submit"><span class="btn-shine">Envoyer ma demande</span></button>
+          <button class="bouton bouton--grand" type="submit" id="resa-envoi">Envoyer ma demande</button>
           <p class="resa__statut" id="resa-statut" role="status"></p>
         </form>
+
+        <p class="reserver__direct">Ou directement : <a href="tel:+212682094620">06 82 09 46 20</a> · <a href="https://wa.me/212682094620" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (nouvel onglet)</span></a></p>
       </div>
     </section>
   </main>
 
   <!-- ============ BOUTON FLOTTANT « RÉSERVER » ============ -->
-  <a class="btn resa-flottant" href="#reserver" id="resa-flottant">
+  <a class="bouton resa-flottant" href="#reserver" id="resa-flottant">
     <svg class="resa-flottant__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
       <path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       <path d="M8.5 14.5l2.2 2.2 4.3-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <span class="btn-shine">Réserver</span>
+    <span>Réserver</span>
   </a>
 
   <!-- ============ PIED DE PAGE ============ -->
   <footer class="pied" id="pied">
-    <div class="grid">
-      <div class="pied__col">
-        <h2 class="pied__titre">Adresse</h2>
-        <p>Tamraght 80023<br>Maroc</p>
-      </div>
-      <div class="pied__col">
-        <h2 class="pied__titre">Contact</h2>
-        <p>Réservations : <a href="tel:+212682094620">06 82 09 46 20</a><br>
-           <a href="https://wa.me/212682094620" target="_blank" rel="noopener">Écrire sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a><br>
-           E-mail : [À COMPLÉTER]<br>Réseaux sociaux : [À COMPLÉTER]</p>
-      </div>
-      <nav class="pied__col" aria-label="Plan de la page">
-        <h2 class="pied__titre">Sur cette page</h2>
-        <ul>
-          <li><a href="#maison">La maison</a></li>
-          <li><a href="#chambres">Chambres</a></li>
-          <li><a href="#acces">Accès</a></li>
-          <li><a href="#infos">Infos pratiques</a></li>
-        </ul>
-      </nav>
-      <div class="pied__col pied__cta">
-        <a class="btn" href="#reserver"><span class="btn-shine">Réserver ma chambre</span></a>
-      </div>
-    </div>
-    <p class="pied__nom" aria-hidden="true" data-lettres>Rayan House</p>
-    <div class="grid">
-      <p class="pied__bas">© 2026 Rayan House · Tamraght, Maroc</p>
-    </div>
+    <p class="pied__marque">Rayan House</p>
+    <p>Tamraght 80023, Maroc</p>
+    <p><a href="tel:+212682094620">06 82 09 46 20</a> · <a href="https://wa.me/212682094620" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (nouvel onglet)</span></a></p>
+    <p class="pied__complet">E-mail : [À COMPLÉTER] · Réseaux sociaux : [À COMPLÉTER]</p>
+    <p class="pied__bas">© 2026 Rayan House · Tamraght, Maroc</p>
   </footer>
 
-  <script src="data.js?v=5" defer></script>
-  <script src="i18n.js?v=8" defer></script>
-  <script src="main.js?v=10" defer></script>
+  <script src="data.js?v=10" defer></script>
+  <script src="i18n.js?v=10" defer></script>
+  <script src="main.js?v=30" defer></script>
 </body>
 </html>

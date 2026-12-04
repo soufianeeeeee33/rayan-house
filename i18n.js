@@ -1,143 +1,162 @@
 /* ==========================================================
    Rayan House : version anglaise de la page (bouton FR / EN)
-   Le français est écrit dans index.html ; ce fichier contient l'anglais.
+   Le français est écrit dans index.html ; ce fichier contient l'anglais
+   (repris du descriptif fourni par le client, voir contenu-villa.md).
    Chaque ligne : [sélecteur CSS, ce qu'on remplace, texte(s) anglais dans l'ordre de la page]
-   « html » = contenu de l'élément ; sinon nom de l'attribut (alt, aria-label, title).
+   « html » = contenu de l'élément ; sinon nom de l'attribut (alt, aria-label, title, placeholder).
    Choix de la langue : ?lang=en dans l'adresse, sinon le dernier choix du visiteur,
    sinon la langue du téléphone (français → FR, toute autre langue → EN).
    ========================================================== */
 (function () {
   'use strict';
   var root = document.documentElement;
-
   var WA = 'https://wa.me/212682094620';
   var TEL_EN = '+212 682 094 620';
+  var NV = '<span class="sr-only"> (new tab)</span>';
 
   var EN = [
     ['.skip', 'html', 'Skip to content'],
     ['.nav', 'aria-label', 'Main navigation'],
-    ['.nav__list a', 'html', ['The house', 'A day here', 'Rooms', 'Getting here']],
-    ['.header-cta .btn-shine', 'html', 'Book'],
+    ['.nav a', 'html', ['The villa', 'The spaces', 'Activities', 'Getting here', 'Info']],
+    ['.entete__cta', 'html', 'Book'],
     ['.menu nav', 'aria-label', 'Mobile menu'],
-    ['.menu__list a', 'html', ['The house', 'A day here', 'Rooms', 'Getting here', 'Practical info']],
-    ['.menu > .btn .btn-shine', 'html', 'Book my room'],
+    ['.menu__liste a', 'html', ['The villa', 'The spaces', 'Activities', 'Getting here', 'Practical info']],
+    ['.menu > .bouton', 'html', 'Book the villa'],
 
     // Hero
-    ['.hero__titre .ligne > span', 'html', ['Your break', 'in Tamraght']],
-    ['.hero__phrase', 'html', 'Six rooms, a rooftop terrace and breakfast included, close to Imourane beach.'],
-    ['.hero__bas .btn-shine', 'html', 'Book my room'],
-    ['.hero__photo-info', 'html', 'The rooftop terrace of the house'],
+    ['.hero .sur-titre', 'html', 'Tamraght · Morocco'],
+    ['.hero__titre', 'html', 'Your villa in <em>Tamraght</em>'],
+    ['.hero__phrase', 'html', 'Six bedrooms, a rooftop terrace with ocean views, homemade breakfast and housekeeping included. For families, groups, surf retreats and remote work.'],
+    ['.hero__prix', 'html', '<strong>€210</strong> per night · 2,200 MAD, for the whole villa'],
+    ['.hero__photo img', 'alt', 'The rooftop terrace of Rayan House: wicker poufs, a small wooden table and a rug under the blue sky.'],
+    ['.hero__photo figcaption', 'html', 'The villa’s rooftop terrace'],
+    ['.pilule label', 'html', ['Check-in', 'Check-out', 'Guests']],
+    ['.pilule__envoi', 'aria-label', 'Check availability and book'],
 
-    // La maison
-    ['.maison__declaration', 'html', 'Six rooms between Agadir and Taghazout. Breakfast in the morning. Then, the ocean. Back home, the rooftop terrace.'],
-    ['#maison-titre', 'html', 'The house'],
-    ['.g img', 'alt', [
-      'The entrance of the house, framed by terracotta potted plants.',
-      'The common room: bench seating, a large plant, table and chairs under wicker lamps.',
-      'The façade of the house: a white building over several floors, wrought-iron balconies and palm trees by the entrance.',
+    // Chiffres
+    ['.chiffres', 'aria-label', 'The villa at a glance'],
+    ['.chiffres__valeur', 'html', ['6 bedrooms', 'Ocean view', '€210 / night']],
+    ['.chiffres__legende', 'html', ['and 5 bathrooms', 'from the rooftop terrace', 'whole villa · 2,200 MAD']],
+
+    // La villa
+    ['#villa .sur-titre', 'html', 'The villa'],
+    ['#villa-titre', 'html', 'A spacious home to <em>gather</em>.'],
+    ['.duo__texte p:not(.sur-titre)', 'html', 'A group getaway, a yoga and surf retreat or a productive workation: this expansive home offers plenty of space, comfort and privacy for everyone.'],
+    ['.duo__texte .lien-fleche', 'html', 'See the spaces <span aria-hidden="true">→</span>'],
+    ['.duo__photo img', 'alt', 'The entrance of the villa, framed by terracotta potted plants.'],
+    ['.duo__photo figcaption', 'html', 'The entrance'],
+    ['.trio__photo img', 'alt', [
+      'The living room: bench seating, a large plant, table and chairs under wicker lamps.',
+      'The façade of the villa: a white building over several floors, wrought-iron balconies and palm trees by the entrance.',
       'The rooftop terrace: red rug, embroidered cushions, poufs and plants in the sun.']],
-    ['.g figcaption', 'html', ['The entrance', 'The common room', 'The façade', 'The rooftop terrace']],
-    ['.maison__atouts li', 'html', ['Breakfast included', 'Rooftop terrace', 'Free Wi-Fi and parking']],
-    ['.rh-carte__titre', 'html', 'Breakfast<br>included'],
-    ['.rh-carte__desc', 'html', 'Served every morning,<br>from 8:00 to 10:30.'],
+    ['.trio__photo figcaption', 'html', ['The living room', 'The façade', 'The rooftop terrace']],
 
     // Une journée
-    ['.journee__titre', 'html', 'A day at Rayan House'],
-    ['.panneau--matin img', 'alt', 'Table set with painted ceramic bowls and plates.'],
-    ['.panneau--matin h3', 'html', 'In the morning'],
-    ['.panneau--matin .panneau__grand', 'html', '8:00 – 10:30'],
-    ['.panneau--matin .panneau__texte > p:last-child', 'html', 'Continental breakfast included.'],
-    ['.panneau--mer h3', 'html', 'Then, the beach'],
-    ['.trajet', 'aria-label', 'From Rayan House to Imourane beach: about a 15-minute walk.'],
-    ['.trajet__point', 'html', ['Rayan House', 'Imourane beach']],
-    ['.panneau--mer .panneau__grand', 'html', '≈ 15 min on foot'],
-    ['.panneau--mer .panneau__texte > p:last-child', 'html', 'Devil’s Rock, the surf spot, is about 1.3 km away.'],
-    ['.panneau--toit img', 'alt', 'The rooftop terrace with red embroidered cushions, poufs and plants.'],
-    ['.panneau--toit h3', 'html', 'Back home'],
-    ['.panneau--toit .panneau__grand', 'html', 'The rooftop terrace'],
-    ['.panneau--toit .panneau__texte > p:last-child', 'html', 'Poufs, low tables and cushions, in the open air.'],
+    ['#journee > .sur-titre', 'html', 'A day here'],
+    ['#journee-titre', 'html', 'Morning, the beach, <em>the rooftop</em>.'],
+    ['.moment .sur-titre', 'html', ['In the morning', 'Then', 'Back home']],
+    ['.moment h3', 'html', ['Homemade <em>breakfast</em>', 'The <em>beach</em>', 'The <em>rooftop terrace</em>']],
+    ['.moment__texte > p:not(.sur-titre)', 'html', [
+      'Freshly prepared for your group every morning and included in your stay. Served from 8:00 to 10:30.',
+      'About a 15-minute walk to Imourane beach. Devil’s Rock, the surf spot, is about 1.3 km away. Surf lessons available on request.',
+      'Breathtaking panoramic sea views: the ideal spot for morning coffee at sunrise or drinks at sunset.']],
+    ['.moment .lien-fleche', 'html', 'See the activities <span aria-hidden="true">→</span>'],
+    ['.moment__photo img', 'alt', ['Table set with painted ceramic bowls and plates.', 'The rooftop terrace with red embroidered cushions, poufs and plants.']],
+    ['.photo-a-fournir', 'aria-label', 'Photo to come: Imourane beach'],
+    ['.photo-a-fournir span', 'html', 'Photo to come:<br>Imourane beach'],
 
-    // Chambres
-    ['#chambres-titre', 'html', 'Six rooms for two'],
-    ['.chambres__chapo', 'html', 'All soundproofed, with Wi-Fi and daily housekeeping.'],
-    ['.defile', 'aria-label', 'Photos of the rooms and bathrooms'],
-    ['.defile__piste img:not([aria-hidden])', 'alt', [
-      'Room with a large bed and embroidered cushions.',
-      'Room with two single beds and a wooden headboard.',
+    // Les espaces
+    ['#espaces > .sur-titre', 'html', 'The spaces'],
+    ['#espaces-titre', 'html', 'Room for <em>everyone</em>'],
+    ['#espaces .intro', 'html', 'The whole villa is yours: bedrooms, living room, kitchen, courtyard and rooftop terrace.'],
+    ['.liste-espaces__nom', 'html', ['6 bedrooms', '5 bathrooms', 'Rooftop terrace', 'Living room & co-working', 'Courtyard', 'Fully equipped kitchen']],
+    ['.liste-espaces__detail', 'html', [
+      'Spacious and well appointed, with plenty of privacy for everyone.',
+      'Convenient for large groups.',
+      'Panoramic ocean views.',
+      'A large living area for group dining, relaxing and remote working.',
+      'A tranquil, greenery-filled interior patio.',
+      'Large, with modern appliances and generous prep space.']],
+    ['.mosaique__photo img', 'alt', [
+      'Bedroom with a large bed and embroidered cushions.',
+      'Bedroom with two single beds and a wooden headboard.',
       'Bed under a headboard of colourful wooden planks.',
-      'Light wood storage corner in a room.',
-      'Double ceramic washbasin and wooden mirror.']],
-    ['.rooms__nom', 'html', ['Standard <small>courtyard view · 13 m²</small>', 'Deluxe', 'Comfort', 'Basic', 'Comfort', 'Comfort']],
-    ['.rooms__lit', 'html', ['Bedding [À COMPLÉTER]', '1 queen-size bed', '1 king-size bed or 2 large single beds',
-      '1 king-size bed or 2 single beds', '1 king-size bed or 2 single beds', '1 king-size bed or 2 single beds']],
-    ['.rooms__choix', 'html', [1, 2, 3, 4, 5, 6].map(function (n) { return 'Choose<span class="sr-only"> room ' + n + '</span>'; })],
-    ['.rooms__note', 'html', 'Price per night, for two people.'],
-    ['.lieux__piste span', 'html', ['Tamraght', 'Imourane Beach', 'Devil’s Rock', 'Taghazout', 'Agadir',
-      'Tamraght', 'Imourane Beach', 'Devil’s Rock', 'Taghazout', 'Agadir']],
+      'Light wood storage corner in a bedroom.',
+      'Bathroom: double ceramic washbasin and wooden mirror.']],
+    ['#espaces .note', 'html', 'Photos of the courtyard, the kitchen and the rooftop view: [À COMPLÉTER].'],
+
+    // Inclus
+    ['#inclus > .sur-titre', 'html', 'In the price'],
+    ['#inclus-titre', 'html', 'What’s <em>included</em>'],
+    ['#inclus .carte h3', 'html', ['Breakfast', 'Daily housekeeping', 'Fresh linens', 'Free Wi-Fi', 'Free parking', 'The whole villa']],
+    ['#inclus .carte p', 'html', [
+      'Homemade, prepared for your group every morning.',
+      'A spotless home throughout your stay.',
+      'Scheduled bed sheet and towel changes.',
+      'Throughout the villa, co-working corner included.',
+      'On site, uncovered.',
+      '6 bedrooms and every space, just for your group.']],
+
+    // Activités
+    ['#activites > .sur-titre', 'html', 'On request'],
+    ['#activites-titre', 'html', 'Surf, yoga <em>and escapes</em>'],
+    ['#activites .intro', 'html', 'Arranged directly by us during your stay.'],
+    ['.carte__prix', 'html', ['€35 <span>/ person</span>', '€15 <span>/ person</span>', 'On request', 'On request']],
+    ['.carte--activite h3', 'html', ['All-inclusive surf', 'Yoga', 'Adventure', 'Day trips']],
+    ['.carte--activite > p:not(.carte__prix)', 'html', [
+      'A lesson with a certified instructor, board and wetsuit, round-trip transport to the best surf spots and a packed lunch. All levels.',
+      'Guided sessions with certified teachers on the ocean-view rooftop or in the courtyard. Sunrise flows or post-surf stretching.',
+      'Quad biking, scenic hiking and desert sandboarding.',
+      'Paradise Valley, the Mini Sahara, Essaouira, Marrakech and the surrounding coastal gems, with a guide.']],
+    ['#activites > .lien-fleche', 'html', 'All our activities and services <span aria-hidden="true">→</span>' + NV],
 
     // Accès
-    ['#acces-titre', 'html', 'Where to find us'],
+    ['#acces .sur-titre', 'html', 'Getting here'],
     ['.acces__adresse', 'html', 'Tamraght 80023, Morocco'],
-    ['.distances dt', 'html', ['Imourane Beach', 'Devil’s Rock', 'Agadir Marina', 'Al Massira Airport']],
-    ['.distances dd', 'html', ['≈ 15 min on foot', '≈ 1.3 km', '15 to 17 min by car', '[À COMPLÉTER]']],
-    ['.acces__restos', 'html', 'Restaurants within walking distance: Machi Mouchkil (4 min), Daydream (8 min), Tifawin (10 min), Timam Du Chef and Merlan (11 min).'],
-    ['.acces .lien', 'html', 'Open in Google Maps<span class="sr-only"> (new tab)</span>'],
+    ['.distances li', 'html', ['Imourane beach ≈ 15 min on foot', 'Devil’s Rock ≈ 1.3 km', 'Agadir Marina: 15 to 17 min by car', 'Al Massira Airport: [À COMPLÉTER]',
+      'Machi Mouchkil: 4 min', 'Daydream: 8 min', 'Tifawin: 10 min', 'Timam Du Chef and Merlan: 11 min']],
+    ['.acces__sous-titre', 'html', '<em>Restaurants within walking distance</em>'],
+    ['.acces__texte .lien-fleche', 'html', 'Open in Google Maps <span aria-hidden="true">→</span>' + NV],
     ['.acces__carte iframe', 'title', 'Map: Rayan House in Tamraght'],
 
-    // Infos pratiques
-    ['#infos-titre', 'html', 'Practical info'],
-    ['.infos__cles dt', 'html', ['Check-in', 'Check-out', 'Breakfast', 'Payment']],
-    ['.infos__cles dd', 'html', ['14:30 – 22:00', 'before 12:00', '8:00 – 10:30', 'cash']],
-    ['.infos__plus summary', 'html', 'All conditions'],
-    ['.infos__liste dt', 'html', ['Reception', 'Arriving after 21:00', 'On arrival', 'Minimum age', 'Tourist tax',
-      'Extra person', 'Pets', 'Accessibility', 'On site']],
-    ['.infos__liste dd', 'html', ['8:00 to 19:00', 'please let us know in advance',
-      'an ID and a deposit (card or cash) may be requested', '18 years old to check in',
-      'about €1.01 to €1.02 per person per night, free for children under 12', 'an extra charge may apply',
-      'not allowed', 'no lift, not wheelchair accessible', 'free Wi-Fi, free uncovered parking, daily housekeeping']],
+    // Infos
+    ['#infos .sur-titre', 'html', 'Practical info'],
+    ['#infos-titre', 'html', 'Before <em>you arrive</em>'],
+    ['.infos__liste li', 'html', [
+      'Check-in from 14:30 to 22:00, check-out before 12:00',
+      'Breakfast from 8:00 to 10:30',
+      'Cash payment',
+      'Reception from 8:00 to 19:00. Arriving after 21:00: please let us know',
+      'On arrival: an ID and a deposit (card or cash) may be requested',
+      'Minimum age of 18 to check in',
+      'Tourist tax: about €1.01 to €1.02 per person per night, free for children under 12',
+      'No pets',
+      'No lift, not wheelchair accessible',
+      'Maximum capacity of the villa: [À COMPLÉTER]']],
 
     // Réservation
-    ['#reserver-titre', 'html', 'Book direct'],
-    ['.reserver__aide > p:not(.reserver__note):not(.reserver__tel)', 'html', 'Your dates, your room, your details. We reply to confirm.'],
-    ['.reserver__note', 'html', 'Cash payment on site.'],
-    ['.reserver__tel', 'html', 'Prefer to call?<br>\n            <a class="reserver__numero" href="tel:+212682094620">' + TEL_EN + '</a><br>\n            <a class="lien" href="' + WA + '" target="_blank" rel="noopener">Message us on WhatsApp<span class="sr-only"> (new tab)</span></a>'],
-    ['label[for="f-chambre"]', 'html', 'Room'],
-    ['#f-chambre option', 'html', ['Any room, depending on availability', 'Room 1 · Standard, courtyard view', 'Room 2 · Deluxe',
-      'Room 3 · Comfort', 'Room 4 · Basic', 'Room 5 · Comfort', 'Room 6 · Comfort']],
-    ['.resa__dates legend', 'html', 'Dates of stay'],
-    ['#cal-consigne', 'html', 'Tap your check-in day, then your check-out day.'],
-    ['.cal__legende', 'html', '<span class="cal__cle cal__cle--pris">12</span> fully booked'],
-    ['#err-dates', 'html', 'Please choose a check-in date and a check-out date.'],
-    ['label[for="f-personnes"]', 'html', 'Guests'],
-    ['#f-personnes option', 'html', ['2 guests', '1 guest']],
-    ['label[for="f-heure"]', 'html', 'Expected arrival'],
-    ['#f-heure option', 'html', ['I don’t know yet', 'Between 14:30 and 18:00', 'Between 18:00 and 21:00', 'Between 21:00 and 22:00']],
-    ['label[for="f-nom"]', 'html', 'First and last name'],
-    ['#err-nom', 'html', 'Please enter your name.'],
-    ['label[for="f-tel"]', 'html', 'Phone or WhatsApp'],
-    ['#err-tel', 'html', 'Please enter a number where we can reach you.'],
-    ['label[for="f-email"]', 'html', 'Email <span class="resa__facultatif">(optional)</span>'],
-    ['#err-email', 'html', 'This email address looks incomplete.'],
-    ['label[for="f-message"]', 'html', 'Message <span class="resa__facultatif">(optional)</span>'],
-    ['label[for="f-accord"]', 'html', 'I accept cash payment and the minimum age of 18 to check in.'],
-    ['#err-accord', 'html', 'Please tick this box to continue.'],
-    ['.resa__envoi .btn-shine', 'html', 'Send my request'],
+    ['.reserver .sur-titre', 'html', 'Direct booking'],
+    ['#reserver-titre', 'html', 'Book <em>direct</em>.'],
+    ['.reserver__intro', 'html', 'Your dates, the number of guests, your details. We reply to confirm.'],
+    ['.reserver__prix', 'html', '<strong>€210 per night</strong> (2,200 MAD) for the whole villa · Cash payment on site'],
+    ['.resa__champ label', 'html', ['Check-in', 'Check-out', 'Guests', 'First and last name', 'Phone or WhatsApp',
+      'Email <span class="facultatif">(optional)</span>', 'Message <span class="facultatif">(optional)</span>']],
+    ['label[for="b-accord"]', 'html', 'I accept cash payment and the minimum age of 18 to check in.'],
+    ['#resa-envoi', 'html', 'Send my request'],
+    ['.reserver__direct', 'html', 'Or directly: <a href="tel:+212682094620">' + TEL_EN + '</a> · <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp' + NV + '</a>'],
 
     // Bouton flottant et pied de page
-    ['.resa-flottant .btn-shine', 'html', 'Book'],
-    ['.pied__titre', 'html', ['Address', 'Contact', 'On this page']],
-    ['.pied__col:first-child p', 'html', 'Tamraght 80023<br>Morocco'],
-    ['.pied__col:nth-child(2) p', 'html', 'Bookings: <a href="tel:+212682094620">' + TEL_EN + '</a><br>\n           <a href="' + WA + '" target="_blank" rel="noopener">Message us on WhatsApp<span class="sr-only"> (new tab)</span></a><br>\n           Email: [À COMPLÉTER]<br>Social media: [À COMPLÉTER]'],
-    ['.pied nav', 'aria-label', 'Page sections'],
-    ['.pied nav a', 'html', ['The house', 'Rooms', 'Getting here', 'Practical info']],
-    ['.pied__cta .btn-shine', 'html', 'Book my room'],
+    ['.resa-flottant span', 'html', 'Book'],
+    ['.pied > p:nth-child(2)', 'html', 'Tamraght 80023, Morocco'],
+    ['.pied > p:nth-child(3)', 'html', '<a href="tel:+212682094620">' + TEL_EN + '</a> · <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp' + NV + '</a>'],
+    ['.pied__complet', 'html', 'Email: [À COMPLÉTER] · Social media: [À COMPLÉTER]'],
     ['.pied__bas', 'html', '© 2026 Rayan House · Tamraght, Morocco']
   ];
 
   var META = {
     fr: { titre: document.title, desc: (document.querySelector('meta[name="description"]') || {}).content || '' },
-    en: { titre: 'Rayan House Tamraght | Guesthouse near Agadir and Taghazout',
-          desc: 'Six-room guesthouse in Tamraght, Morocco: breakfast included, rooftop terrace, free Wi-Fi and parking, 15 minutes’ walk from Imourane beach.' }
+    en: { titre: 'Rayan House Tamraght | 6-bedroom villa with ocean-view rooftop terrace',
+          desc: 'Spacious 6-bedroom, 5-bathroom villa in Tamraght, Morocco: ocean-view rooftop, homemade breakfast and housekeeping included, surf and yoga on request. €210 per night for the whole villa.' }
   };
 
   /* On mémorise le français tel qu'il est dans la page, avant toute modification */
@@ -184,7 +203,7 @@
   if (param) depart = param;
   else if (memo === 'fr' || memo === 'en') depart = memo;
   else if (!/^fr\b/i.test(navigator.language || 'fr')) depart = 'en';
-  if (depart === 'en') appliquer('en', false); // avant main.js : les titres seront découpés directement en anglais
+  if (depart === 'en') appliquer('en', false);
   else if (bouton) appliquer('fr', false);
 
   if (bouton) {

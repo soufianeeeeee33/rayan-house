@@ -4,7 +4,9 @@ Polices hébergées avec le site pour accélérer l'affichage, en sous-ensemble 
 
 | Fichier | Police | Licence |
 |---|---|---|
-| `karla-variable.woff2` | Karla (graisses 400 à 700), par Jonathan Pinhorn | SIL Open Font License 1.1 |
-| `young-serif-400.woff2` | Young Serif, par Bastien Sozeau | SIL Open Font License 1.1 |
+| `inter-variable.woff2` | Inter (graisses 300 à 600), par Rasmus Andersson | SIL Open Font License 1.1 |
+| `cormorant-garamond-variable.woff2` | Cormorant Garamond (400 à 500), par Christian Thalmann | SIL Open Font License 1.1 |
+| `cormorant-garamond-italic-variable.woff2` | Cormorant Garamond italique (400 à 500) | SIL Open Font License 1.1 |
+| `karla-variable.woff2`, `young-serif-400.woff2` | Karla et Young Serif (ancienne version de la page, encore utilisées par admin.html) | SIL Open Font License 1.1 |
 
 Source : Google Fonts. Texte de la licence : https://openfontlicense.org
