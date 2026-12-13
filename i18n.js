@@ -10,8 +10,8 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  var WA = 'https://wa.me/212682094620';
-  var TEL_EN = '+212 682 094 620';
+  var WA = 'https://wa.me/212628592600';
+  var TEL_EN = '+212 628 592 600';
   var NV = '<span class="sr-only"> (new tab)</span>';
 
   var EN = [
@@ -140,7 +140,7 @@
     ['#reserver-titre', 'html', 'Book direct'],
     ['.reserver__aide > p:not(.reserver__note):not(.reserver__tel)', 'html', 'Your dates, the number of guests, your details. We reply to confirm.'],
     ['.reserver__note', 'html', '€210 per night (2,200 MAD) for the whole villa. Cash payment on site.'],
-    ['.reserver__tel', 'html', 'Prefer to call?<br>\n            <a class="reserver__numero" href="tel:+212682094620">' + TEL_EN + '</a><br>\n            <a class="lien" href="' + WA + '" target="_blank" rel="noopener">Message us on WhatsApp' + NV + '</a>'],
+    ['.reserver__tel', 'html', 'Prefer to call?<br>\n            <a class="reserver__numero" href="tel:+212628592600">' + TEL_EN + '</a><br>\n            <a class="lien" href="' + WA + '" target="_blank" rel="noopener">Message us on WhatsApp' + NV + '</a>'],
     ['.resa__dates legend', 'html', 'Dates of stay'],
     ['#cal-consigne', 'html', 'Tap your check-in day, then your check-out day.'],
     ['.cal__legende', 'html', '<span class="cal__cle cal__cle--pris">12</span> fully booked'],
@@ -162,8 +162,9 @@
 
     // Bouton flottant et pied de page
     ['.resa-flottant .btn-shine', 'html', 'Book'],
+    ['.wa-btn', 'aria-label', 'Message us on WhatsApp (opens in a new tab)'],
     ['.pied > p:nth-child(2)', 'html', 'Tamraght 80023, Morocco'],
-    ['.pied > p:nth-child(3)', 'html', '<a href="tel:+212682094620">' + TEL_EN + '</a> · <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp' + NV + '</a>'],
+    ['.pied > p:nth-child(3)', 'html', '<a href="tel:+212628592600">' + TEL_EN + '</a> · <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp' + NV + '</a>'],
     ['.pied__bas', 'html', '© 2026 Rayan House · Tamraght, Morocco']
   ];
 

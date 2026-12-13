@@ -30,6 +30,6 @@ window.RAYAN = {
      whatsapp : numéro au format international sans + ni espaces */
   envoi: {
     endpoint: "",
-    whatsapp: "212682094620"   // 06 82 09 46 20
+    whatsapp: "212628592600"   // 06 28 59 26 00
   }
 };

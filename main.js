@@ -370,7 +370,7 @@
       (d.email ? '\nE-mail : ' + d.email : '') + (d.heure ? '\nArrivée prévue : ' + d.heure : '') + (d.message ? '\n\n' + d.message : '');
   }
   function lienWhatsApp(d) {
-    return 'https://wa.me/' + ((DATA.envoi || {}).whatsapp || '212682094620') + '?text=' + encodeURIComponent(texteWhatsApp(d));
+    return 'https://wa.me/' + ((DATA.envoi || {}).whatsapp || '212628592600') + '?text=' + encodeURIComponent(texteWhatsApp(d));
   }
   function occupe(oui) {
     bouton.disabled = oui;
@@ -536,7 +536,7 @@
         T('Note : ', 'Score: ') + v.note + '/10\n' +
         T('Séjour : ', 'Stay: ') + v.mois + '\n\n' + v.texte + '\n\n' +
         T('J\'accepte que cet avis soit publié sur le site avec mon prénom.', 'I agree that this review may be published on the website with my first name.');
-      window.open('https://wa.me/' + ((DATA.envoi || {}).whatsapp || '212682094620') + '?text=' + encodeURIComponent(texte), '_blank', 'noopener');
+      window.open('https://wa.me/' + ((DATA.envoi || {}).whatsapp || '212628592600') + '?text=' + encodeURIComponent(texte), '_blank', 'noopener');
       aStatut.textContent = T('WhatsApp s\'ouvre avec votre avis : il ne reste qu\'à l\'envoyer. Merci !', 'WhatsApp opens with your review: just press send. Thank you!');
     });
 
