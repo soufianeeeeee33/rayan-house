@@ -536,151 +536,168 @@ input[type="date"]::-webkit-datetime-edit { padding: 0; }
 .pilule__champ input[type="date"] { min-height: 28px; }
 
 /* ==========================================================
-   RÉSERVATION : version précédente (fond sable granuleux, grand titre,
-   calendrier des disponibilités). Ses couleurs et polices d'origine
-   sont redéfinies ici, seulement pour cette section.
+   RÉSERVATION : fiche de la villa (photos, atouts, calendrier) + carte de réservation
+   Mise en page inspirée de « Hotel Booking Dashboard UI » d'Istiak Ahmed (Dribbble),
+   aux couleurs et polices de la page.
    ========================================================== */
-@font-face { font-family: "Karla"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/karla-variable.woff2") format("woff2"); }
-@font-face { font-family: "Young Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/young-serif-400.woff2") format("woff2"); }
-
 .reserver {
-  --nuit: #15120F; --brun: #34302B; --gris-r: #808085; --sable-r: #DBC5B0; --lin: #F3EEE8;
-  --f-titre: "Young Serif", Georgia, serif;
-  --f-texte: "Karla", system-ui, sans-serif;
-  --t-intro: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem);
-  --t-petit: .9375rem;
-  --cols: 4; --marge: 20px; --gouttiere: 16px;
-  margin-top: 96px;
-  background: var(--sable-r);
-  color: var(--nuit);
-  font-family: var(--f-texte);
-  padding-block: 96px 112px;
+  --nuit: var(--encre);
+  --lin: var(--sable);
+  --f-titre: var(--sans);
+  --f-texte: var(--sans);
+  --t-petit: .875rem;
+  --marge: var(--pad);
+  background: var(--creme);
+  color: var(--encre);
+  padding-block: 88px 56px;
 }
-@media (min-width: 768px) { .reserver { --cols: 8; --marge: 40px; --gouttiere: 24px; padding-block: 140px 160px; margin-top: 140px; } }
-@media (min-width: 1200px) { .reserver { --cols: 12; --marge: 56px; } }
+@media (min-width: 768px) { .reserver { padding-block: 120px 72px; } }
+.resa {
+  display: grid; gap: 28px;
+  max-width: var(--max); margin-inline: auto; padding-inline: var(--pad);
+}
+.resa > * { min-width: 0; }
+@media (min-width: 1100px) {
+  .resa { grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; align-items: start; }
+  .carte-resa { position: sticky; top: calc(var(--entete-h) + 24px); }
+}
 
+/* --- Fiche --- */
+.fiche__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fiche__photo { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; aspect-ratio: 4 / 3; }
+.fiche__photo--grande { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+.fiche__photo:last-child { display: none; }
+@media (min-width: 700px) {
+  .fiche__photos { grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px; height: 400px; }
+  .fiche__photo { min-height: 0; }
+  .fiche__photo { aspect-ratio: auto; }
+  .fiche__photo--grande { grid-column: 1; grid-row: 1 / 3; }
+  .fiche__photo:nth-child(2) { grid-column: 2 / 4; }
+  .fiche__photo:last-child { display: block; }
+}
+.fiche__sur { margin-top: 32px; }
+.fiche__titre { margin-top: 10px; font: 600 clamp(1.8rem, 1.2rem + 2.2vw, 2.6rem)/1.1 var(--sans); letter-spacing: -0.02em; color: var(--encre); }
+.fiche__adresse { margin-top: 10px; font-size: .9rem; color: var(--gris); }
+.fiche__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.fiche__tags li { padding: 7px 14px; border-radius: 999px; background: var(--sable); font-size: .85rem; color: var(--gris); }
+.fiche__sous-titre { display: block; margin-top: 36px; padding: 0; font: 600 1.15rem/1.3 var(--sans); color: var(--encre); }
+.fiche__atouts { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 16px; }
+.fiche__atouts li { display: flex; align-items: center; gap: 10px; font-size: .92rem; }
+.fiche__atouts svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--terra); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-.reserver .grid {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  column-gap: var(--gouttiere);
-  max-width: 1360px;
-  margin-inline: auto;
-  padding-inline: var(--marge);
-}
-.reserver .grid > * { min-width: 0; }
-.reserver__aide { grid-column: 1 / -1; }
-.reserver__titre { font-family: var(--f-titre); color: var(--nuit); font-size: clamp(2.75rem, 1.4rem + 6vw, 7rem); line-height: .95; letter-spacing: -0.03em; }
-.reserver__aide p { margin-top: 20px; font-size: var(--t-intro); max-width: 30ch; }
-.reserver__aide p.reserver__note { font-size: 1rem; margin-top: 12px; }
-.reserver__aide p.reserver__tel { margin-top: 32px; font-size: 1rem; line-height: 1.8; }
-.reserver__numero {
-  display: inline-block;
-  font-weight: 700;
-  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-.reserver__numero:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.reserver .lien {
-  display: inline-block;
-  font-weight: 700;
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
-  padding-bottom: 4px;
-  transition: background-size .4s var(--ease);
-}
-.reserver .lien:hover { background-size: 0 1.5px; background-position: 100% 100%; }
-
-.resa { grid-column: 1 / -1; margin-top: 48px; }
-.resa__bloc { margin: 0 0 22px; padding: 0; border: 0; min-width: 0; }
-.resa__label { display: block; font-weight: 700; margin-bottom: 8px; padding: 0; }
-.resa__facultatif { font-weight: 400; }
-.resa__consigne { font-size: var(--t-petit); margin: -2px 0 12px; }
-.resa input[type="text"], .resa input[type="tel"], .resa input[type="email"], .resa input[type="number"],
-.resa select, .resa textarea {
-  display: block; width: 100%;
-  min-height: 52px;
-  padding: 12px 16px;
-  font: inherit; font-size: 1rem;
-  color: var(--nuit);
-  background: var(--lin);
-  border: 1.5px solid var(--nuit);
-  border-radius: 12px;
-  transition: box-shadow .2s ease;
-}
-.resa input:hover, .resa select:hover, .resa textarea:hover { box-shadow: 0 0 0 3px rgba(21, 18, 15, .15); }
-.resa textarea { resize: vertical; }
-.resa [aria-invalid="true"] { border-color: #8E1F1F; border-width: 2.5px; }
-.resa__erreur { color: #7A1616; font-weight: 700; font-size: var(--t-petit); margin-top: 6px; }
-.resa__accord { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
-.resa__accord input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--nuit); }
-.resa__accord .resa__erreur { grid-column: 1 / -1; }
-.resa__resume { margin-top: 12px; font-weight: 700; }
-.resa__total { margin-bottom: 20px; padding: 16px 0; border-block: 1px solid rgba(21, 18, 15, .3); }
-.resa__total:empty { display: none; }
-.resa__total dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
-.resa__total dd { margin: 0; text-align: right; font-weight: 700; }
-.resa__envoi { width: 100%; }
-.resa__piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.resa__statut { margin-top: 16px; padding: 14px 16px; background: var(--lin); border-radius: 12px; }
-.resa__statut:empty { display: none; }
-.resa__statut .bouton { margin-top: 14px; font-size: .85rem; }
-@media (min-width: 768px) {
-  .resa__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gouttiere); }
-  .resa__envoi { width: auto; }
-}
-@media (min-width: 1200px) {
-  .reserver__aide { grid-column: 1 / span 5; position: sticky; top: calc(var(--entete-h) + 40px); align-self: start; }
-  .resa { grid-column: 7 / -1; margin-top: 0; }
-}
+.resa__bloc { margin: 0; padding: 0; border: 0; min-width: 0; }
+.resa__dates { margin-top: 36px; }
+.resa__dates .fiche__sous-titre { margin: 0 0 6px; }
+.resa__consigne { font-size: var(--t-petit); color: var(--gris); margin-bottom: 14px; }
+.resa__dates .cal { padding: 20px; background: #fff; border: 1px solid var(--ligne); border-radius: 20px; }
+.resa__resume { margin-top: 12px; font-weight: 600; font-size: .95rem; }
+.reserver__tel { margin-top: 28px; font-size: .95rem; color: var(--gris); }
+.reserver__numero { font-weight: 600; color: var(--encre); text-decoration: none; }
+.reserver__numero:hover, .reserver .lien:hover { color: var(--terra); }
+.reserver .lien { color: var(--encre); text-underline-offset: 4px; }
 
 /* Calendrier */
-.cal { --case: min(44px, calc((100vw - 2 * var(--marge)) / 7)); }
-.cal__nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.cal__mois-wrap { display: flex; gap: 32px; }
+.cal { --case: min(42px, calc((100vw - 2 * var(--pad) - 42px) / 7)); }
+.cal__nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.cal__mois-wrap { display: flex; gap: 32px; justify-content: space-between; }
 .cal__mois + .cal__mois { display: none; }
-.cal__nom { font-family: var(--f-titre); font-size: 1.25rem; margin: 4px 0 8px; }
+.cal__nom { font: 600 1rem/1.3 var(--sans); margin: 4px 0 8px; text-transform: capitalize; }
 .cal table { border-collapse: collapse; }
-.cal th { width: var(--case); font-size: .875rem; font-weight: 700; padding-bottom: 4px; }
+.cal th { width: var(--case); font-size: .78rem; font-weight: 500; color: var(--gris); padding-bottom: 4px; }
 .cal th abbr { text-decoration: none; }
-.cal td { padding: 0; }
+.cal td { padding: 1px 0; }
 .cal__jour {
   width: var(--case); height: var(--case);
   display: grid; place-items: center;
-  font: 500 1rem/1 var(--f-texte);
-  color: var(--nuit);
+  font: 500 .92rem/1 var(--sans);
+  color: var(--encre);
   background: transparent;
   border: 0; border-radius: 50%;
   cursor: pointer;
   transition: background-color .15s ease, transform .12s ease;
 }
-.cal__jour:not([aria-disabled="true"]):hover { background: var(--lin); }
+.cal__jour:not([aria-disabled="true"]):hover { background: var(--sable); }
 .cal__jour:not([aria-disabled="true"]):active { transform: scale(.9); }
-.cal__jour[aria-disabled="true"] { cursor: default; color: rgba(21, 18, 15, .4); }
+.cal__jour[aria-disabled="true"] { cursor: default; color: rgba(29, 26, 22, .3); }
 .cal__jour.is-pris { text-decoration: line-through; }
-.cal__jour.is-dedans { background: var(--lin); border-radius: 0; }
-.cal__jour.is-debut, .cal__jour.is-fin { background: var(--nuit); color: var(--lin); }
-.cal__jour.is-aujourdhui { box-shadow: inset 0 0 0 1.5px var(--nuit); }
-.cal__legende { margin-top: 8px; font-size: var(--t-petit); }
+.cal__jour.is-dedans { background: var(--sable); border-radius: 0; }
+.cal__jour.is-debut, .cal__jour.is-fin { background: var(--terra); color: #fff; }
+.cal__jour.is-aujourdhui { box-shadow: inset 0 0 0 1.5px var(--terra); }
+.cal__legende { margin-top: 10px; font-size: var(--t-petit); color: var(--gris); }
 .cal__cle--pris { text-decoration: line-through; margin-right: 4px; }
 @media (min-width: 768px) { .cal__mois + .cal__mois { display: block; } }
 
+/* --- Carte de réservation --- */
+.carte-resa {
+  padding: 28px 24px;
+  background: #fff;
+  border: 1px solid var(--ligne);
+  border-radius: 24px;
+  box-shadow: 0 24px 48px -32px rgba(29, 26, 22, .35);
+}
+@media (min-width: 480px) { .carte-resa { padding: 32px 30px; } }
+.carte-resa__prix { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--ligne); }
+.carte-resa__prix strong { font: 600 2rem/1 var(--sans); color: var(--terra); letter-spacing: -0.02em; }
+.carte-resa__prix span { font-size: .85rem; color: var(--gris); }
+.carte-resa__badge { padding: 6px 12px; border-radius: 999px; background: var(--terra); color: #fff !important; font-size: .8rem !important; font-weight: 500; white-space: nowrap; }
+.carte-resa__note { margin-top: 12px; font-size: .82rem; color: var(--gris); }
+.carte-resa__lignes { margin-top: 6px; }
+.carte-resa__ligne {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 48px;
+  padding: 6px 0;
+  background: none; border: 0; border-bottom: 1px solid var(--ligne);
+  font: 400 .92rem/1.3 var(--sans); color: var(--encre); text-align: left;
+}
+button.carte-resa__ligne { cursor: pointer; }
+button.carte-resa__ligne .carte-resa__val::after {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 10px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+}
+button.carte-resa__ligne:hover .carte-resa__val { color: var(--terra); }
+.carte-resa__ligne--fixe { border-bottom: 0; min-height: 36px; }
+.carte-resa__cle { color: var(--gris); }
+.carte-resa__val { font-weight: 600; }
+.carte-resa__ligne input, .carte-resa__ligne select {
+  min-width: 0; max-width: 58%;
+  padding: 6px 4px; border: 0; background: transparent;
+  font: 600 .92rem/1.3 var(--sans); color: var(--encre); text-align: right;
+}
+.carte-resa__ligne input { width: 70px; }
+.carte-resa__ligne select { text-align: right; text-align-last: right; cursor: pointer; }
+.carte-resa__ligne input:focus-visible, .carte-resa__ligne select:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; border-radius: 6px; }
+.carte-resa__titre { margin-top: 22px; font-weight: 600; font-size: .95rem; }
 
-/* Réservation : mêmes couleurs que le reste de la page (fond crème, sans dôme gris) */
-.reserver { background: var(--creme); margin-top: 0; padding-block: 96px 40px; }
-@media (min-width: 768px) { .reserver { margin-top: 0; padding-block: 140px 56px; } }
-.reserver__titre { color: var(--nuit); }
-.resa input[type="text"], .resa input[type="tel"], .resa input[type="email"], .resa input[type="number"],
-.resa select, .resa textarea { background: #FFFFFF; border-color: var(--ligne); }
-.resa input:focus, .resa select:focus, .resa textarea:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(181, 80, 43, .15); }
-.cal__jour:not([aria-disabled="true"]):hover { background: #EDE5D6; }
-.cal__jour.is-dedans { background: #EDE5D6; }
-.cal__jour.is-debut, .cal__jour.is-fin { background: var(--terra); color: #FFFFFF; }
-.cal__jour.is-aujourdhui { box-shadow: inset 0 0 0 1.5px var(--terra); }
-.resa__total { border-color: var(--ligne); }
-.resa__statut { background: #EDE5D6; }
+.resa__total { margin-top: 14px; }
+.resa__vide { padding: 14px 16px; border-radius: 14px; background: var(--creme); font-size: .85rem; color: var(--gris); }
+.resa__detail { padding: 14px 16px; border-radius: 14px; background: var(--creme); }
+.resa__detail p { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: .85rem; color: var(--gris); }
+.resa__detail i { flex: 1; height: 1px; background: var(--ligne); }
+.resa__detail b { font-weight: 500; color: var(--encre); white-space: nowrap; }
+.resa__grandtotal { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--ligne); font-weight: 600; }
+.resa__grandtotal strong { font-size: 1.25rem; }
+
+.carte-resa__champ { margin-top: 12px; }
+.carte-resa__champ label { display: block; font-size: .8rem; color: var(--gris); }
+.carte-resa__champ input, .carte-resa__champ textarea {
+  display: block; width: 100%;
+  padding: 8px 0; border: 0; border-bottom: 1px solid var(--ligne); border-radius: 0;
+  background: transparent; font: 400 1rem/1.4 var(--sans); color: var(--encre);
+}
+.carte-resa__champ textarea { resize: vertical; }
+.carte-resa__champ input:focus, .carte-resa__champ textarea:focus { outline: none; border-bottom: 2px solid var(--terra); }
+.resa__facultatif { font-weight: 400; }
+.resa [aria-invalid="true"] { border-bottom-color: #8E1F1F !important; border-bottom-width: 2px !important; }
+.resa__erreur { color: #7A1616; font-weight: 600; font-size: .82rem; margin-top: 6px; }
+.resa__accord { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin-top: 20px; font-size: .82rem; color: var(--gris); }
+.resa__accord input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--terra); }
+.resa__accord .resa__erreur { grid-column: 1 / -1; }
+.carte-resa__paiement { margin: 18px 0 14px; font-size: .8rem; color: var(--gris); }
+.resa__envoi { width: 100%; }
+.resa__piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.resa__statut { margin-top: 16px; padding: 14px 16px; background: var(--creme); border-radius: 12px; font-size: .9rem; }
+.resa__statut:empty { display: none; }
+.resa__statut .bouton { margin-top: 14px; font-size: .85rem; }
 
 /* Avis : cartes supplémentaires et formulaire « racontez-nous » */
 .avis__sans { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--gris); }

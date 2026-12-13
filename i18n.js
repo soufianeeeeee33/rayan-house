@@ -11,6 +11,7 @@
   'use strict';
   var root = document.documentElement;
   var WA = 'https://wa.me/212628592600';
+  var ATOUT_ICONES = [].map.call(document.querySelectorAll('.fiche__atouts li svg'), function (s) { return s.outerHTML; });
   var TEL_EN = '+212 628 592 600';
   var NV = '<span class="sr-only"> (new tab)</span>';
 
@@ -137,18 +138,27 @@
       'Tourist tax: about €1.01 to €1.02 per person per night, free for children under 12']],
 
     // Réservation (calendrier des disponibilités)
-    ['#reserver-titre', 'html', 'Book direct'],
-    ['.reserver__aide > p:not(.reserver__note):not(.reserver__tel)', 'html', 'Your dates, the number of guests, your details. We reply to confirm.'],
-    ['.reserver__note', 'html', '€210 per night (2,200 MAD) for the whole villa. Cash payment on site.'],
-    ['.reserver__tel', 'html', 'Prefer to call?<br>\n            <a class="reserver__numero" href="tel:+212628592600">' + TEL_EN + '</a><br>\n            <a class="lien" href="' + WA + '" target="_blank" rel="noopener">Message us on WhatsApp' + NV + '</a>'],
-    ['.resa__dates legend', 'html', 'Dates of stay'],
+    ['.fiche__sur', 'html', 'Book direct'],
+    ['#reserver-titre', 'html', 'Rayan House, the whole villa'],
+    ['.fiche__adresse', 'html', 'Tamraght 80023, Morocco'],
+    ['.fiche__tags li', 'html', ['Whole villa', 'Ocean view', 'Rooftop terrace', 'Courtyard']],
+    ['h3.fiche__sous-titre', 'html', 'The villa includes'],
+    ['.fiche__atouts li', 'html', [
+      ATOUT_ICONES[0] + '6 bedrooms', ATOUT_ICONES[1] + '5 bathrooms', ATOUT_ICONES[2] + 'Homemade breakfast',
+      ATOUT_ICONES[3] + 'Housekeeping and linens', ATOUT_ICONES[4] + 'Ocean-view rooftop', ATOUT_ICONES[5] + 'Coworking space']],
+    ['.resa__dates legend', 'html', 'Availability'],
     ['#cal-consigne', 'html', 'Tap your check-in day, then your check-out day.'],
     ['.cal__legende', 'html', '<span class="cal__cle cal__cle--pris">12</span> fully booked'],
     ['#err-dates', 'html', 'Please choose a check-in date and a check-out date.'],
-    ['label[for="f-personnes"]', 'html', 'Guests'],
+    ['.reserver__tel', 'html', 'Prefer to call?\n            <a class="reserver__numero" href="tel:+212628592600">' + TEL_EN + '</a> ·\n            <a class="lien" href="' + WA + '" target="_blank" rel="noopener">Message us on WhatsApp' + NV + '</a>'],
+    ['.carte-resa__prix p', 'html', '<strong>€210</strong><span> / night</span>'],
+    ['.carte-resa__note', 'html', 'The price is for the whole villa, whatever the number of guests.'],
+    ['.carte-resa__lignes .carte-resa__cle', 'html', ['Check-in', 'Check-out', 'Guests', 'Expected arrival']],
     ['#err-personnes', 'html', 'Please enter the number of guests.'],
-    ['label[for="f-heure"]', 'html', 'Expected arrival'],
     ['#f-heure option', 'html', ['I don’t know yet', 'Between 14:30 and 18:00', 'Between 18:00 and 21:00', 'Between 21:00 and 22:00']],
+    ['.carte-resa__titre', 'html', ['Included', 'Your details']],
+    ['.carte-resa__ligne--fixe .carte-resa__cle', 'html', ['Housekeeping and linens', 'Homemade breakfast']],
+    ['.carte-resa__ligne--fixe .carte-resa__val', 'html', ['Included', 'Included']],
     ['label[for="f-nom"]', 'html', 'First and last name'],
     ['#err-nom', 'html', 'Please enter your name.'],
     ['label[for="f-tel"]', 'html', 'Phone or WhatsApp'],
@@ -158,6 +168,7 @@
     ['label[for="f-message"]', 'html', 'Message <span class="resa__facultatif">(optional)</span>'],
     ['label[for="f-accord"]', 'html', 'I accept cash payment and the minimum age of 18 to check in.'],
     ['#err-accord', 'html', 'Please tick this box to continue.'],
+    ['.carte-resa__paiement', 'html', 'Cash payment on site. We reply to confirm.'],
     ['#resa-envoi .btn-shine', 'html', 'Send my request'],
 
     // Bouton flottant et pied de page

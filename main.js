@@ -133,9 +133,9 @@
   function nightsBetween(a, b) { return Math.round((b - a) / 86400000); }
   var FMT = {
     fr: { long: new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
-          mois: new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }), nb: new Intl.NumberFormat('fr-FR') },
+          mois: new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }), court: new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }), nb: new Intl.NumberFormat('fr-FR') },
     en: { long: new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
-          mois: new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }), nb: new Intl.NumberFormat('en-GB') }
+          mois: new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }), court: new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), nb: new Intl.NumberFormat('en-GB') }
   };
   function L() { return EN() ? 'en' : 'fr'; }
   function dateLongue(d) { return FMT[L()].long.format(d); }
@@ -265,6 +265,9 @@
   function majChamps() {
     inArrivee.value = debut ? iso(debut) : '';
     inDepart.value = fin ? iso(fin) : '';
+    var affA = $('aff-arrivee'), affD = $('aff-depart');
+    if (affA) affA.textContent = debut ? FMT[L()].court.format(debut) : T('Choisir', 'Choose');
+    if (affD) affD.textContent = fin ? FMT[L()].court.format(fin) : T('Choisir', 'Choose');
     if (!debut) resume.textContent = T('Aucune date choisie.', 'No dates selected.');
     else if (!fin) resume.textContent = T('Arrivée le ', 'Check-in on ') + dateLongue(debut) + T('. Choisissez maintenant le jour de départ.', '. Now choose your check-out day.');
     else {
@@ -275,15 +278,29 @@
     majTotal();
   }
   function majTotal() {
-    if (!debut || !fin) { totalBox.innerHTML = ''; return; }
+    if (!debut || !fin) {
+      totalBox.innerHTML = '<p class="resa__vide">' + T('Choisissez vos dates dans le calendrier pour voir le total.', 'Choose your dates in the calendar to see the total.') + '</p>';
+      return;
+    }
     var n = nightsBetween(debut, fin);
-    var euros = EN() ? '€' + nombre(n * PRIX_EUR) : nombre(n * PRIX_EUR) + ' €';
-    totalBox.innerHTML = '<dl>' +
-      '<dt>' + n + ' × ' + nombre(PRIX_MAD) + ' MAD' + T(' (villa entière)', ' (whole villa)') + '</dt><dd>' + nombre(n * PRIX_MAD) + ' MAD</dd>' +
-      '<dt>' + T('Soit environ', 'About') + '</dt><dd>' + euros + '</dd>' +
-      '<dt>' + T('Taxe de séjour, en plus', 'Tourist tax, extra') + '</dt><dd>' + T('env. 1,01 à 1,02 € / pers. / nuit', 'approx. €1.01–1.02 / person / night') + '</dd>' +
-      '</dl>';
+    var euros = EN() ? '€' + nombre(n * PRIX_EUR) : nombre(n * PRIX_EUR) + ' €';
+    var ligne = function (a, b) { return '<p><span>' + a + '</span><i></i><b>' + b + '</b></p>'; };
+    totalBox.innerHTML = '<div class="resa__detail">' +
+      ligne(n + (n > 1 ? T(' nuits', ' nights') : T(' nuit', ' night')) + ' × ' + nombre(PRIX_MAD) + ' MAD', nombre(n * PRIX_MAD) + ' MAD') +
+      ligne(T('Soit environ', 'About'), euros) +
+      ligne(T('Taxe de séjour, en plus', 'Tourist tax, extra'), T('env. 1 € / pers. / nuit', 'approx. €1 / person / night')) +
+      '</div><p class="resa__grandtotal"><span>' + T('Total', 'Total') + '</span><strong>' + nombre(n * PRIX_MAD) + ' MAD</strong></p>';
   }
+
+  /* Lignes « Arrivée » / « Départ » de la carte : mènent au calendrier */
+  document.querySelectorAll('[data-vers-cal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var zone = $('resa-dates') || cal;
+      zone.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' });
+      var j = cal.querySelector('.cal__jour[tabindex="0"]');
+      if (j) j.focus({ preventScroll: true });
+    });
+  });
 
   cal.addEventListener('click', function (e) {
     var nav = e.target.closest('[data-nav]');
@@ -311,6 +328,7 @@
   });
   if (mq.addEventListener) mq.addEventListener('change', function () { render(false); });
   render(false);
+  majChamps();
   document.addEventListener('rh:langue', function () { render(false); majChamps(); });
 
   /* ---------- Barre rapide du hero : remplit le calendrier et descend jusqu'à lui ---------- */
@@ -334,7 +352,8 @@
       }
       if (pPers.value) inPers.value = pPers.value;
       majChamps(); render(false);
-      $('reserver').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
+      var zone = debut && fin ? document.querySelector('.carte-resa') : $('resa-dates');
+      (zone || $('reserver')).scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
       setTimeout(function () {
         var cible = debut && fin ? inNom : cal.querySelector('[tabindex="0"]');
         if (cible) cible.focus({ preventScroll: true });
