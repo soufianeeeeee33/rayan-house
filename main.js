@@ -559,23 +559,41 @@
       aStatut.textContent = T('WhatsApp s\'ouvre avec votre avis : il ne reste qu\'à l\'envoyer. Merci !', 'WhatsApp opens with your review: just press send. Thank you!');
     });
 
+    /* Note moyenne de la carte : calculée à partir des avis affichés */
+    var majMoyenne = function () {
+      var notes = [].map.call(aListe.querySelectorAll('.avis__note strong'), function (s) { return parseFloat(s.textContent.replace(',', '.')); })
+        .filter(function (n) { return !isNaN(n); });
+      var moy = $('avis-moyenne'), nb = $('avis-nombre'), det = $('avis-detail');
+      if (!notes.length || !moy) return;
+      var m = notes.reduce(function (s, n) { return s + n; }, 0) / notes.length;
+      moy.textContent = (Math.round(m * 10) / 10).toLocaleString(EN() ? 'en-GB' : 'fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      nb.textContent = notes.length + (notes.length > 1 ? T(' avis', ' reviews') : T(' avis', ' review'));
+      var compte = {};
+      notes.forEach(function (n) { var k = Math.floor(n); compte[k] = (compte[k] || 0) + 1; });
+      det.innerHTML = Object.keys(compte).sort(function (x, y) { return y - x; }).map(function (k) {
+        return '<p><span>' + k + ' / 10</span><i></i><b>' + compte[k] + (compte[k] > 1 ? T(' avis', ' reviews') : T(' avis', ' review')) + '</b></p>';
+      }).join('');
+    };
+    majMoyenne();
+    document.addEventListener('rh:langue', majMoyenne);
+
     /* Avis publiés par l'hôte (Supabase) : ajoutés à la liste, texte inséré sans interprétation HTML */
     var afficherAvis = function (liste) {
       (liste || []).forEach(function (a) {
-        var li = document.createElement('li');
-        li.className = 'avis__carte avis__carte--nouveau';
-        var note = document.createElement('p'); note.className = 'avis__note';
-        var fort = document.createElement('strong'); fort.textContent = String(a.note);
-        note.appendChild(fort); note.appendChild(document.createTextNode(' / 10'));
-        var bq = document.createElement('blockquote'); bq.className = 'avis__texte';
-        var p = document.createElement('p'); p.textContent = a.texte; bq.appendChild(p);
-        var auteur = document.createElement('p'); auteur.className = 'avis__auteur';
-        auteur.textContent = a.prenom + ' · ';
-        var det = document.createElement('span'); det.textContent = (a.pays ? a.pays + ' · ' : '') + a.mois;
-        auteur.appendChild(det);
-        li.appendChild(note); li.appendChild(bq); li.appendChild(auteur);
+        var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+        var li = el('li', 'avis__carte avis__carte--nouveau');
+        var tete = el('div', 'avis__tete');
+        var av = el('span', 'avis__avatar', (a.prenom || '?').charAt(0).toUpperCase()); av.setAttribute('aria-hidden', 'true');
+        var auteur = el('p', 'avis__auteur', a.prenom + ' · ');
+        auteur.appendChild(el('span', null, (a.pays ? a.pays + ' · ' : '') + a.mois));
+        var note = el('p', 'avis__note');
+        note.appendChild(el('strong', null, String(a.note))); note.appendChild(document.createTextNode(' / 10'));
+        tete.appendChild(av); tete.appendChild(auteur); tete.appendChild(note);
+        var bq = el('blockquote', 'avis__texte'); bq.appendChild(el('p', null, a.texte));
+        li.appendChild(tete); li.appendChild(bq);
         aListe.insertBefore(li, aListe.firstChild);
       });
+      majMoyenne();
     };
     if (SB.url && SB.cleAnon) {
       quandBase(function () {

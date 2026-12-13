@@ -316,25 +316,6 @@ body.menu-ouvert { overflow: hidden; }
 .carte__prix span { font-family: var(--sans); font-size: .85rem; color: var(--gris); }
 .carte--activite h3 { font-size: 1.4rem; }
 
-/* Avis */
-.avis__liste { display: grid; gap: 16px; margin-top: 40px; }
-.avis__carte {
-  display: flex; flex-direction: column; gap: 18px;
-  background: var(--blanc);
-  border: 1px solid var(--ligne);
-  border-radius: 22px;
-  padding: 28px;
-}
-.avis__note { font-size: .85rem; color: var(--gris); }
-.avis__note strong { font-family: var(--serif); font-size: 2.2rem; font-weight: 500; line-height: 1; color: var(--terra); }
-.avis__note span { font-weight: 500; color: var(--nuit); }
-.avis__texte { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: var(--encre); }
-.avis__texte p + p { margin-top: 10px; }
-.avis__signe { font-family: var(--sans); font-style: normal; font-weight: 600; color: var(--terra); margin-right: 6px; }
-.avis__auteur { margin-top: auto; font-size: .88rem; font-weight: 500; color: var(--nuit); }
-.avis__auteur span { font-weight: 400; color: var(--gris); }
-@media (min-width: 900px) {
-  .avis__liste { grid-template-columns: 1.4fr 1fr 1fr; gap: 18px; }
 }
 
 /* Accès */
@@ -699,43 +680,100 @@ button.carte-resa__ligne:hover .carte-resa__val { color: var(--terra); }
 .resa__statut:empty { display: none; }
 .resa__statut .bouton { margin-top: 14px; font-size: .85rem; }
 
-/* Avis : cartes supplémentaires et formulaire « racontez-nous » */
-.avis__sans { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--gris); }
-.avis__points { font-size: .85rem; color: var(--gris); }
-.avis__carte--long .avis__texte { font-size: 1.12rem; }
-@media (min-width: 900px) {
-  .avis__liste { grid-template-columns: repeat(3, 1fr); grid-auto-flow: row dense; }
-  .avis__carte--long { grid-column: 1 / -1; }
+/* ==========================================================
+   AVIS : liste à gauche, carte « note moyenne + racontez-nous » à droite
+   (même mise en page que la réservation, inspirée de « Hotel Booking Dashboard UI » d'Istiak Ahmed)
+   ========================================================== */
+.avis { padding-block: 72px 96px; }
+.avis__cadre {
+  display: grid; gap: 28px;
+  max-width: var(--max); margin-inline: auto; padding-inline: var(--pad);
 }
+.avis__cadre > * { min-width: 0; }
+@media (min-width: 1100px) {
+  .avis__cadre { grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; align-items: start; }
+  .carte-avis { position: sticky; top: calc(var(--entete-h) + 24px); }
+}
+.avis__titre { margin-top: 10px; font: 600 clamp(1.8rem, 1.2rem + 2.2vw, 2.6rem)/1.1 var(--sans); letter-spacing: -0.02em; color: var(--encre); }
+.avis__intro { margin-top: 10px; font-size: .95rem; color: var(--gris); }
+.avis__tags { margin-top: 18px; }
+
+/* Liste des avis */
+.avis__liste { display: grid; gap: 14px; margin-top: 28px; }
+.avis__carte {
+  padding: 22px 22px 24px;
+  background: #fff;
+  border: 1px solid var(--ligne);
+  border-radius: 20px;
+}
+@media (min-width: 600px) { .avis__carte { padding: 26px 28px 28px; } }
 .avis__carte--nouveau { border-color: var(--terra); }
-.avis-form__bloc { margin-top: 56px; background: var(--sable); border-radius: 28px; padding: 32px 22px; }
-.avis-form__bloc h3 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem); }
-.avis-form__intro { margin-top: 8px; color: var(--gris); }
-.avis-form { margin-top: 24px; }
-.avis-form__grille { display: grid; gap: 14px; }
-.avis-form__champ { min-width: 0; }
-.avis-form__champ label { display: block; margin-bottom: 6px; font-size: .7rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
-.avis-form__champ .facultatif { text-transform: none; letter-spacing: 0; }
+.avis__tete { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; row-gap: 4px; }
+.avis__avatar {
+  grid-row: span 2;
+  display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--sable); color: var(--terra);
+  font: 600 1.1rem/1 var(--sans);
+}
+.avis__auteur { font-size: .95rem; font-weight: 600; color: var(--encre); }
+.avis__auteur span { font-weight: 400; color: var(--gris); font-size: .85rem; }
+.avis__note { font-size: .82rem; color: var(--gris); }
+.avis__note strong { font-size: .95rem; font-weight: 600; color: var(--terra); }
+.avis__note span { font-weight: 500; color: var(--encre); }
+@media (min-width: 600px) {
+  .avis__tete { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .avis__avatar { grid-row: auto; }
+  .avis__note { padding: 6px 12px; border-radius: 999px; background: var(--creme); white-space: nowrap; }
+}
+.avis__points { margin-top: 16px; font-size: .85rem; color: var(--gris); }
+.avis__texte { margin: 16px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.5; color: var(--encre); }
+.avis__texte p + p { margin-top: 8px; }
+.avis__signe { font-family: var(--sans); font-style: normal; font-weight: 600; color: var(--terra); margin-right: 6px; }
+
+/* Carte de droite */
+.carte-avis {
+  padding: 28px 24px;
+  background: #fff;
+  border: 1px solid var(--ligne);
+  border-radius: 24px;
+  box-shadow: 0 24px 48px -32px rgba(29, 26, 22, .35);
+}
+@media (min-width: 480px) { .carte-avis { padding: 32px 30px; } }
+.carte-avis__score { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--ligne); }
+.carte-avis__score strong { font: 600 2rem/1 var(--sans); color: var(--terra); letter-spacing: -0.02em; }
+.carte-avis__score span { font-size: .85rem; color: var(--gris); }
+.carte-avis__badge { padding: 6px 12px; border-radius: 999px; background: var(--terra); color: #fff !important; font-size: .8rem !important; font-weight: 500; white-space: nowrap; }
+.carte-avis__note { margin-top: 12px; font-size: .82rem; color: var(--gris); }
+.carte-avis__detail { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--creme); }
+.carte-avis__detail:empty { display: none; }
+.carte-avis__detail p { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: .85rem; color: var(--gris); }
+.carte-avis__detail i { flex: 1; height: 1px; background: var(--ligne); }
+.carte-avis__detail b { font-weight: 500; color: var(--encre); white-space: nowrap; }
+.carte-avis__titre { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--ligne); font: 600 1.05rem/1.35 var(--sans); color: var(--encre); }
+
+/* Formulaire « racontez-nous » */
+.avis-form__intro { margin-top: 6px; font-size: .82rem; color: var(--gris); }
+.avis-form { margin-top: 6px; }
+.avis-form__champ { margin-top: 12px; min-width: 0; }
+.avis-form__champ label { display: block; font-size: .8rem; color: var(--gris); }
+.avis-form__champ .facultatif { font-size: inherit; }
+.avis-form__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 .avis-form input[type="text"], .avis-form select, .avis-form textarea {
-  display: block; width: 100%; min-height: 50px; padding: 12px 14px;
-  font: 400 1rem var(--sans); color: var(--encre);
-  background: var(--blanc); border: 1px solid var(--ligne); border-radius: 12px;
+  display: block; width: 100%;
+  padding: 8px 0; border: 0; border-bottom: 1px solid var(--ligne); border-radius: 0;
+  background: transparent; font: 400 1rem/1.4 var(--sans); color: var(--encre);
 }
-.avis-form textarea { resize: vertical; min-height: 120px; }
-.avis-form input:focus, .avis-form select:focus, .avis-form textarea:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(181, 80, 43, .15); }
-.avis-form [aria-invalid="true"] { border-color: #8E1F1F; border-width: 2px; }
-.avis-form__accord { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin-top: 18px; font-size: .9rem; }
-.avis-form__accord input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--terra); }
-.avis-form__erreur { margin-top: 14px; color: #7A1616; font-weight: 600; font-size: .9rem; }
-.avis-form__envoi { margin-top: 22px; }
-.avis-form__statut { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--blanc); }
+.avis-form select { cursor: pointer; }
+.avis-form textarea { resize: vertical; }
+.avis-form input:focus, .avis-form select:focus, .avis-form textarea:focus { outline: none; border-bottom: 2px solid var(--terra); }
+.avis-form [aria-invalid="true"] { border-bottom: 2px solid #8E1F1F; }
+.avis-form__accord { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; margin-top: 20px; font-size: .82rem; color: var(--gris); }
+.avis-form__accord input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--terra); }
+.avis-form__erreur { margin-top: 14px; color: #7A1616; font-weight: 600; font-size: .85rem; }
+.avis-form__envoi { width: 100%; margin-top: 20px; }
+.avis-form__statut { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--creme); font-size: .9rem; }
 .avis-form__statut:empty { display: none; }
-@media (min-width: 700px) {
-  .avis-form__bloc { padding: 48px 48px 40px; }
-  .avis-form__grille { grid-template-columns: repeat(2, 1fr); }
-  .avis-form__champ--large { grid-column: 1 / -1; }
-}
-@media (min-width: 1000px) { .avis-form__grille { grid-template-columns: 1fr 1fr 1fr 1fr; } }
 
 /* ==========================================================
    BOUTON WHATSAPP FLOTTANT (en bas à gauche, en face de « Réserver »)
