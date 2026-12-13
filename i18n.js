@@ -161,7 +161,7 @@
     ['#resa-envoi .btn-shine', 'html', 'Send my request'],
 
     // Bouton flottant et pied de page
-    ['.resa-flottant span', 'html', 'Book'],
+    ['.resa-flottant .btn-shine', 'html', 'Book'],
     ['.pied > p:nth-child(2)', 'html', 'Tamraght 80023, Morocco'],
     ['.pied > p:nth-child(3)', 'html', '<a href="tel:+212682094620">' + TEL_EN + '</a> · <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp' + NV + '</a>'],
     ['.pied__bas', 'html', '© 2026 Rayan House · Tamraght, Morocco']
@@ -198,7 +198,7 @@
     var md = document.querySelector('meta[name="description"]');
     if (md) md.content = META[langue].desc;
     if (bouton) {
-      bouton.textContent = langue === 'en' ? 'FR' : 'EN';
+      (bouton.querySelector('.btn-shine') || bouton).textContent = langue === 'en' ? 'FR' : 'EN';
       bouton.setAttribute('lang', langue === 'en' ? 'fr' : 'en');
       bouton.setAttribute('aria-label', langue === 'en' ? 'Passer en français' : 'Switch to English');
     }

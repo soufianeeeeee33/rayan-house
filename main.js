@@ -15,6 +15,52 @@
   function T(fr, en) { return EN() ? en : fr; }
   var $ = function (id) { return document.getElementById(id); };
 
+  /* ---------- Boutons à lettres (From Uiverse.io by doniaskima - https://uiverse.io/doniaskima/happy-turtle-32)
+     La face blanche (.btn-shine) garde le vrai texte ; les lettres animées sont une copie
+     masquée aux lecteurs d'écran, refaite à chaque changement de texte (langue, « Envoi… »). ---------- */
+  var SEL_B53 = '.bouton, .langue, .menu-toggle, .cal__nav button';
+  function lettrer(btn) {
+    if (btn.classList.contains('b53')) return;
+    var label = btn.querySelector(':scope > .btn-shine');
+    if (!label) return;
+    btn.classList.add('b53');
+    var ico = btn.querySelector(':scope > svg');
+    var box = document.createElement('span');
+    box.className = 'b53__lettres';
+    box.setAttribute('aria-hidden', 'true');
+    btn.appendChild(box);
+    var remplir = function () {
+      if (ico && !label.querySelector('svg')) label.insertBefore(ico.cloneNode(true), label.firstChild);
+      var mots = label.textContent.trim().split(/\s+/);
+      var n = mots.join(' ').length;
+      var pas = n > 1 ? Math.min(0.1, 0.5 / (n - 1)) : 0;
+      var i = 0;
+      box.textContent = '';
+      mots.forEach(function (mot, k) {
+        if (k) {
+          var esp = document.createElement('span');
+          esp.className = 'b53__espace'; esp.textContent = ' ';
+          box.appendChild(esp); i++;
+        }
+        var m = document.createElement('span');
+        m.className = 'b53__mot';
+        Array.from(mot).forEach(function (c) {
+          var s = document.createElement('span');
+          s.textContent = c;
+          if (i % 2) s.className = 'b53--bas';
+          s.style.setProperty('--d', (i * pas).toFixed(3) + 's');
+          m.appendChild(s); i++;
+        });
+        box.appendChild(m);
+      });
+    };
+    remplir();
+    new MutationObserver(remplir).observe(label, { childList: true, characterData: true, subtree: true });
+  }
+  function lettrerTout() { document.querySelectorAll(SEL_B53).forEach(lettrer); }
+  lettrerTout();
+  new MutationObserver(lettrerTout).observe(document.body, { childList: true, subtree: true });
+
   /* ---------- En-tête : léger filet après le haut de page ---------- */
   var entete = $('entete');
   function surDefilement() { if (entete) entete.classList.toggle('is-solide', window.scrollY > 10); }
@@ -27,7 +73,7 @@
   if (toggle && menu) {
     var ouvrir = function (oui) {
       toggle.setAttribute('aria-expanded', String(oui));
-      toggle.textContent = oui ? T('Fermer', 'Close') : 'Menu';
+      (toggle.querySelector('.btn-shine') || toggle).textContent = oui ? T('Fermer', 'Close') : 'Menu';
       menu.hidden = !oui;
       document.body.classList.toggle('menu-ouvert', oui);
       if (oui) { var a = menu.querySelector('a'); if (a) a.focus(); }
@@ -39,7 +85,7 @@
     });
     window.addEventListener('resize', function () { if (window.innerWidth >= 980 && !menu.hidden) ouvrir(false); });
     document.addEventListener('rh:langue', function () {
-      toggle.textContent = toggle.getAttribute('aria-expanded') === 'true' ? T('Fermer', 'Close') : 'Menu';
+      (toggle.querySelector('.btn-shine') || toggle).textContent = toggle.getAttribute('aria-expanded') === 'true' ? T('Fermer', 'Close') : 'Menu';
     });
   }
 
@@ -160,8 +206,8 @@
   function render(garderFocus) {
     var n = mq.matches ? 2 : 1;
     var html = '<div class="cal__nav">' +
-      '<button type="button" data-nav="-1"' + (vue <= premierMois ? ' disabled' : '') + '>' + T('Mois précédent', 'Previous month') + '</button>' +
-      '<button type="button" data-nav="1"' + (vue >= dernierMois ? ' disabled' : '') + '>' + T('Mois suivant', 'Next month') + '</button>' +
+      '<button type="button" data-nav="-1"' + (vue <= premierMois ? ' disabled' : '') + '><span class="btn-shine">' + T('Mois précédent', 'Previous month') + '</span></button>' +
+      '<button type="button" data-nav="1"' + (vue >= dernierMois ? ' disabled' : '') + '><span class="btn-shine">' + T('Mois suivant', 'Next month') + '</span></button>' +
       '</div><div class="cal__mois-wrap">';
     for (var m = 0; m < 2; m++) {
       var mois = new Date(vue.getFullYear(), vue.getMonth() + m, 1);

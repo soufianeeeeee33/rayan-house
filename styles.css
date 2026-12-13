@@ -408,55 +408,115 @@ html:not(.js) .resa-flottant { opacity: 1; visibility: visible; translate: 0 0; 
 }
 
 /* ==========================================================
-   BOUTONS : même design que la version précédente
-   Relief (neumorphisme) — From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/lucky-donkey-6
-   MIT License, Copyright (c) adamgiebl (Adam Giebl)
-   Reflet du texte — From Uiverse.io by neerajbaniwal - https://uiverse.io/neerajbaniwal/hungry-mule-59
-   MIT License, Copyright (c) neerajbaniwal (Neeraj)
-   Adapté : bouton brun, texte sable à reflet, ombres translucides pour ressortir
-   aussi bien sur le fond crème que sur le bleu nuit.
+   BOUTONS (toute la page)
+   From Uiverse.io by doniaskima - https://uiverse.io/doniaskima/happy-turtle-32
+   MIT License, Copyright (c) doniaskima (doniaskima)
+   Adapté : .b53 est ajoutée par main.js ; .btn-shine joue le rôle de la face « original »,
+   .b53__lettres contient les lettres générées par main.js (masquées aux lecteurs d'écran).
+   Noir = --encre de la page ; bord foncé pour que la face blanche ressorte sur le crème ;
+   lettres groupées par mot (retour à la ligne propre) et délai réparti selon la longueur.
    ========================================================== */
-.bouton, .pilule__envoi, .menu-toggle {
-  --btn-fond: #34302B;
-  --btn-ombre: rgba(29, 26, 22, .38);
-  --btn-lumiere: rgba(255, 255, 255, .55);
-  background: var(--btn-fond);
-  color: #DBC5B0;
-  border: 1px solid var(--btn-fond);
-  border-radius: .5em;
-  box-shadow: 6px 6px 12px var(--btn-ombre), -6px -6px 12px var(--btn-lumiere);
-  transition: all .3s;
+.bouton, .langue, .menu-toggle, .cal__nav button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: button;
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  box-sizing: border-box;
+  min-height: 48px;
+  max-width: 100%;
+  margin: 0;
+  padding: 1.2rem 3rem;
+  background: var(--encre);
+  color: #fff;
+  border: 1px solid var(--encre);
+  border-radius: 999px;
+  box-shadow: none;
+  overflow: hidden;
+  -webkit-mask-image: -webkit-radial-gradient(#000, #fff);
+  font: 900 1rem/1.5 var(--sans);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: none;
 }
-.bouton { padding: .7em 1.7em; min-height: 48px; font-size: 18px; font-weight: 600; }
-.bouton--petit { font-size: 16px; min-height: 44px; }
-.bouton--grand { font-size: 18px; min-height: 54px; }
-.bouton:hover, .pilule__envoi:hover, .menu-toggle:hover { background: var(--btn-fond); border-color: #DBC5B0; color: #DBC5B0; }
-.bouton:active, .pilule__envoi:active, .menu-toggle:active {
-  transform: none;
-  box-shadow: 4px 4px 12px var(--btn-ombre), -4px -4px 12px var(--btn-lumiere);
+.bouton:hover, .langue:hover, .menu-toggle:hover, .cal__nav button:hover,
+.bouton:active, .langue:active, .menu-toggle:active, .cal__nav button:active {
+  background: var(--encre); color: #fff; border-color: var(--encre); transform: none; box-shadow: none;
 }
-.pilule__envoi { border-radius: 50%; }
-.menu-toggle { color: #DBC5B0; }
-.bouton:disabled { opacity: .6; cursor: default; }
+.bouton:focus-visible, .langue:focus-visible, .menu-toggle:focus-visible, .cal__nav button:focus-visible {
+  outline: 2px solid var(--terra); outline-offset: 3px;
+}
 
-.btn-shine {
-  background: linear-gradient(to right, #DBC5B0 0, #FFFFFF 10%, #DBC5B0 20%);
-  background-position: 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: btn-shine 3s infinite linear;
-  animation-fill-mode: forwards;
-  white-space: nowrap;
+/* Face blanche d'origine */
+.b53 > .btn-shine {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 0 .75em;
+  background: #fff;
+  color: var(--encre);
+  text-align: center;
+  transition: transform .2s cubic-bezier(.87, 0, .13, 1);
 }
-@keyframes btn-shine {
-  0% { background-position: 0; }
-  60% { background-position: 180px; }
-  100% { background-position: 180px; }
+.b53 > .btn-shine svg { width: 20px; height: 20px; flex: none; }
+.b53:hover > .btn-shine, .b53:focus-visible > .btn-shine { transform: translateY(100%); }
+
+/* Lettres révélées au survol */
+.b53__lettres { display: inline-flex; flex-wrap: wrap; justify-content: center; }
+.b53__mot { display: inline-flex; }
+.b53__espace { white-space: pre; }
+.b53__lettres span span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-15px);
+  transition: transform .2s cubic-bezier(.87, 0, .13, 1), opacity .2s;
 }
+.b53__lettres span span.b53--bas { transform: translateY(15px); }
+.b53:hover .b53__lettres span span, .b53:focus-visible .b53__lettres span span {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: var(--d, 0s);
+}
+
+.b53:disabled { cursor: default; opacity: .55; }
+.b53:disabled:hover > .btn-shine { transform: none; }
+
+/* Tailles */
+.bouton--petit { min-height: 44px; padding: .7rem 1.6rem; font-size: .8rem; }
+.bouton--grand { min-height: 54px; }
+.langue, .menu-toggle { min-height: 42px; min-width: 44px; padding: .6rem 1rem; font-size: .78rem; }
+.langue, .menu-toggle, .entete__cta { flex: none; }
+.entete__cta { display: none; }
+.bouton.resa-flottant, .bouton.resa-flottant:hover {
+  position: fixed;
+  box-shadow: 0 14px 30px -10px rgba(40, 25, 10, .45);
+  transition: opacity .35s ease, translate .45s var(--ease), visibility 0s linear .45s;
+}
+.bouton.resa-flottant.is-visible { transition: opacity .35s ease, translate .45s var(--ease), visibility 0s; }
+@media (min-width: 980px) {
+  .entete__cta { display: inline-flex; }
+  .menu-toggle { display: none; }
+}
+.cal__nav button { min-height: 44px; padding: .7rem 1.2rem; font-size: .78rem; }
+.cal__nav button:disabled { opacity: .35; }
+@media (max-width: 599px) {
+  .bouton:not(.bouton--petit) { padding: 1.1rem 1.8rem; font-size: .92rem; }
+}
+
+/* Bouton rond de la barre de réservation (icône seule) : mêmes couleurs */
+.pilule__envoi {
+  background: #fff; color: var(--encre);
+  border: 1px solid var(--encre); border-radius: 50%;
+  box-shadow: none;
+  transition: background-color .2s cubic-bezier(.87, 0, .13, 1), color .2s;
+}
+.pilule__envoi:hover, .pilule__envoi:focus-visible { background: var(--encre); color: #fff; }
+.pilule__envoi:active { transform: scale(.94); }
+
 @media (prefers-reduced-motion: reduce) {
-  .btn-shine { background: none; -webkit-text-fill-color: currentColor; }
+  .b53 > .btn-shine { transition: none !important; }
+  .b53__lettres span span { transition: none !important; }
 }
+
 
 /* ---------- Correctif Safari iPhone : champs de date ----------
    iOS donne aux <input type="date"> une largeur minimale propre et centre la valeur :
@@ -566,7 +626,7 @@ input[type="date"]::-webkit-datetime-edit { padding: 0; }
 .resa__piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .resa__statut { margin-top: 16px; padding: 14px 16px; background: var(--lin); border-radius: 12px; }
 .resa__statut:empty { display: none; }
-.resa__statut .bouton { margin-top: 14px; font-size: 16px; }
+.resa__statut .bouton { margin-top: 14px; font-size: .85rem; }
 @media (min-width: 768px) {
   .resa__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gouttiere); }
   .resa__envoi { width: auto; }
@@ -607,27 +667,6 @@ input[type="date"]::-webkit-datetime-edit { padding: 0; }
 .cal__cle--pris { text-decoration: line-through; margin-right: 4px; }
 @media (min-width: 768px) { .cal__mois + .cal__mois { display: block; } }
 
-/* Boutons de cette section : relief écru, comme avant (ombres translucides sur le fond sable) */
-.reserver .bouton, .cal__nav button {
-  --btn-fond: var(--lin);
-  --btn-ombre: rgba(21, 18, 15, .28);
-  --btn-lumiere: rgba(255, 255, 255, .55);
-  background: var(--btn-fond);
-  color: var(--nuit);
-  font-family: var(--f-texte);
-  font-weight: 700;
-  border: 1px solid var(--btn-fond);
-  border-radius: .5em;
-  box-shadow: 6px 6px 12px var(--btn-ombre), -6px -6px 12px var(--btn-lumiere);
-  cursor: pointer;
-  transition: all .3s;
-}
-.reserver .bouton { padding: .7em 1.7em; font-size: 18px; min-height: 52px; }
-.cal__nav button { font-size: 15px; min-height: 44px; padding: .7em 1.7em; }
-.reserver .bouton:hover, .cal__nav button:not(:disabled):hover { background: var(--btn-fond); border-color: #FFFFFF; color: var(--nuit); }
-.reserver .bouton:active, .cal__nav button:not(:disabled):active { transform: none; box-shadow: 4px 4px 12px var(--btn-ombre), -4px -4px 12px var(--btn-lumiere); }
-.cal__nav button:disabled { opacity: .35; cursor: default; box-shadow: none; }
-.reserver .btn-shine { background-image: linear-gradient(to right, #15120F 0, #8C7A68 10%, #15120F 20%); }
 
 /* Réservation : mêmes couleurs que le reste de la page (fond crème, sans dôme gris) */
 .reserver { background: var(--creme); margin-top: 0; padding-block: 96px 40px; }
@@ -642,7 +681,6 @@ input[type="date"]::-webkit-datetime-edit { padding: 0; }
 .cal__jour.is-aujourdhui { box-shadow: inset 0 0 0 1.5px var(--terra); }
 .resa__total { border-color: var(--ligne); }
 .resa__statut { background: #EDE5D6; }
-.reserver .bouton, .cal__nav button { --btn-fond: #FFFFFF; --btn-ombre: rgba(29, 26, 22, .18); --btn-lumiere: rgba(255, 255, 255, .9); }
 
 /* Avis : cartes supplémentaires et formulaire « racontez-nous » */
 .avis__sans { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--gris); }
