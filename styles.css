@@ -687,7 +687,7 @@ input[type="date"]::-webkit-datetime-edit { padding: 0; }
 .avis__points { font-size: .85rem; color: var(--gris); }
 .avis__carte--long .avis__texte { font-size: 1.12rem; }
 @media (min-width: 900px) {
-  .avis__liste { grid-template-columns: repeat(3, 1fr); }
+  .avis__liste { grid-template-columns: repeat(3, 1fr); grid-auto-flow: row dense; }
   .avis__carte--long { grid-column: span 2; }
 }
 .avis__carte--nouveau { border-color: var(--terra); }
