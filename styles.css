@@ -705,7 +705,7 @@ button.carte-resa__ligne:hover .carte-resa__val { color: var(--terra); }
 .avis__carte--long .avis__texte { font-size: 1.12rem; }
 @media (min-width: 900px) {
   .avis__liste { grid-template-columns: repeat(3, 1fr); grid-auto-flow: row dense; }
-  .avis__carte--long { grid-column: span 2; }
+  .avis__carte--long { grid-column: 1 / -1; }
 }
 .avis__carte--nouveau { border-color: var(--terra); }
 .avis-form__bloc { margin-top: 56px; background: var(--sable); border-radius: 28px; padding: 32px 22px; }
