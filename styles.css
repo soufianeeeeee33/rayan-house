@@ -316,8 +316,6 @@ body.menu-ouvert { overflow: hidden; }
 .carte__prix span { font-family: var(--sans); font-size: .85rem; color: var(--gris); }
 .carte--activite h3 { font-size: 1.4rem; }
 
-}
-
 /* Accès */
 .acces { display: grid; gap: 40px; }
 .acces__adresse { margin-top: 10px; font-family: var(--serif); font-size: 1.2rem; color: var(--gris); }
